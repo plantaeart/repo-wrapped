@@ -9,7 +9,8 @@ import {
 import styles from '@/shared/ui/base/BaseModal.module.css';
 import { BaseButton } from '@/shared/ui/base/BaseButton';
 import { BaseButtonVariant } from '@/shared/ui/base/baseButtonVariant';
-import { CloseIcon } from '@/shared/ui/base/CloseIcon';
+import { BaseIcon } from '@/shared/ui/base/BaseIcon';
+import { IconName } from '@/shared/ui/base/iconName';
 import { Key } from '@/shared/constants/htmlAttributes';
 
 /**
@@ -73,7 +74,7 @@ export function BaseModal({
 					{children}
 					<div className={styles.close}>
 						<BaseButton variant={BaseButtonVariant.ICON} label={closeLabel} onClick={onClose}>
-							<CloseIcon />
+							<BaseIcon name={IconName.CLOSE} />
 						</BaseButton>
 					</div>
 				</div>

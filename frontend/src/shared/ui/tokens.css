@@ -1,4 +1,4 @@
-/* Layout switches at 48rem (media queries cannot read custom properties, so the literal is repeated in the CSS modules). */
+/* Layouts switch at 48rem (hero) and 64rem (the search bar row); media queries cannot read custom properties, so the literals are repeated in the CSS modules. */
 :root {
 	--color-bg: #0f1020;
 	--color-surface: #1b1d36;

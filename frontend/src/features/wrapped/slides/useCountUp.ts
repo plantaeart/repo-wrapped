@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useReducedMotion } from '@/features/wrapped/hooks/useReducedMotion';
+import { useReducedMotion } from '@/shared/ui/useReducedMotion';
 import { COUNT_UP_MS } from '@/shared/constants/story';
 
 /** Counts from 0 to `target` over `COUNT_UP_MS`; the final figure at once with reduced motion. */

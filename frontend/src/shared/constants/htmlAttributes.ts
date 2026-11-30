@@ -17,6 +17,7 @@ export const Role = {
 	STATUS: 'status'
 } as const;
 export const AriaHasPopup = { LISTBOX: 'listbox' } as const;
+export const NO_ALT = '';
 export const Key = {
 	ARROW_DOWN: 'ArrowDown',
 	ARROW_UP: 'ArrowUp',

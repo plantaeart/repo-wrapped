@@ -120,6 +120,7 @@ frontend/src/shared/{api,constants,enums,format,i18n,ui}   cross-feature code
 
 - Containers (pages, hooks) own data and state; presentational components take props only.
 - Screens never use a raw `button`, `input`, `dialog` or dropdown: they compose the `Base*` kit in `shared/ui/base/` (`BaseButton`, `BaseInput`, `BaseChip`, `BaseSelect`, `BaseModal`, `BasePanel`), hand-written on native elements, styled by the tokens in `shared/ui/tokens.css`. The kit takes every text as a prop.
+- The home page is a hero over the animated `GitGraphBackground` (a pure seeded graph from `buildGitGraph`, animated with Motion, still on reduced motion) and one floating `RepoSearchBar`: URL, `ContributorSelect`, token modal, Wrap it.
 - Server state is TanStack Query; the job stream is `features/wrapped/hooks/useJobStream.ts` over `EventSource`; local state stays in components. No global store.
 - Every boundary is parsed: zod schemas in `shared/api/` for the envelopes (problem, job, event, contributors, the Wrapped header); highlight payloads are typed by `schema.d.ts`, generated from the OpenAPI file.
 - Domain values are `as const` objects plus a derived type (`shared/enums/`), never a TS `enum`. Limits and paths are named constants (`shared/constants/`).

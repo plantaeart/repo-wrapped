@@ -8,7 +8,8 @@ import {
 	type KeyboardEvent
 } from 'react';
 import styles from '@/shared/ui/base/BaseSelect.module.css';
-import { ChevronIcon } from '@/shared/ui/base/ChevronIcon';
+import { BaseIcon } from '@/shared/ui/base/BaseIcon';
+import { IconName } from '@/shared/ui/base/iconName';
 import { joinTokens } from '@/shared/ui/base/joinTokens';
 import { filterSelectOptions } from '@/shared/ui/base/filterSelectOptions';
 import type { BaseSelectOption } from '@/shared/ui/base/BaseSelectOption';
@@ -144,7 +145,7 @@ export function BaseSelect({
 				<span id={valueId} className={selected ? styles.value : styles.placeholder}>
 					{selected?.label ?? placeholder}
 				</span>
-				<ChevronIcon />
+				<BaseIcon name={IconName.CHEVRON} />
 			</button>
 			{open && (
 				<div

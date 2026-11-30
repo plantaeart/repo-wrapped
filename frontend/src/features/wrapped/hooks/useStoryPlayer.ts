@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useReducedMotion } from '@/features/wrapped/hooks/useReducedMotion';
+import { useReducedMotion } from '@/shared/ui/useReducedMotion';
 import { PROGRESS_TICK_MS, SLIDE_DURATION_MS } from '@/shared/constants/story';
 import { PlayerKey } from '@/shared/enums/playerKey';
 

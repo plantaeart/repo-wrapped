@@ -7,7 +7,7 @@ summary: "Slides advance on a timer with segmented progress bars; click, keys an
 refs:
   - frontend/src/features/wrapped/components/StoryPlayer.tsx
   - frontend/src/features/wrapped/hooks/useStoryPlayer.ts
-  - frontend/src/features/wrapped/hooks/useReducedMotion.ts
+  - frontend/src/shared/ui/useReducedMotion.ts
 related:
   - S-RW-WEB-007
 tests:

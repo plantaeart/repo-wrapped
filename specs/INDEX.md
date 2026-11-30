@@ -17,10 +17,10 @@ title). The rules are in `specs/spec-template.yaml`; the method is in the `rw-sp
 | ANALYSIS | 0 | 0 | 5 | 0 | 0 | 5 |
 | JOB | 0 | 0 | 4 | 0 | 0 | 4 |
 | WEB | 0 | 0 | 7 | 0 | 0 | 7 |
-| UI | 0 | 0 | 7 | 0 | 0 | 7 |
+| UI | 0 | 0 | 10 | 0 | 0 | 10 |
 | DEV | 0 | 0 | 6 | 0 | 0 | 6 |
 
-Test codes in titles: GO 138, WEB 73, DEV 15. Test files carrying at least one: 80 of 92.
+Test codes in titles: GO 138, WEB 86, DEV 15. Test files carrying at least one: 83 of 95.
 
 ## API
 
@@ -91,8 +91,8 @@ Frontend flows - home form, contributor picker, story player, data fetching.
 | `S-RW-WEB-002` | The API client sends typed requests and turns problems into errors | implemented | apiClient calls the backend with generated types, and a problem+json answer becomes a ProblemError carrying its stable code. |
 | `S-RW-WEB-003` | A job-stream hook follows the SSE events of a job | implemented | useJobStream(id) opens an EventSource, exposes stage progress, the result or the failure, and closes the stream when done or unmounted. |
 | `S-RW-WEB-004` | The home form checks the repo URL and loads the contributors | implemented | Pasting a repo URL and submitting loads the contributors; a bad URL is flagged before any call and API problems show a mapped message. |
-| `S-RW-WEB-005` | The contributor picker chooses global or one user, then starts the job | implemented | Global is the default choice; a contributor can be searched and picked; Start posts the job and opens its page. |
-| `S-RW-WEB-006` | An optional GitHub token is kept for the session only | implemented | A token field sends the token with the API calls that start work; it lives in sessionStorage and can be cleared. |
+| `S-RW-WEB-005` | The contributor select chooses global or one user, then starts the job | implemented | Global is the default choice; a contributor can be searched and picked; Start posts the job and opens its page. |
+| `S-RW-WEB-006` | An optional GitHub token is kept for the session only | implemented | A token field in a modal sends the token with the API calls that start work; it lives in sessionStorage and can be cleared. |
 | `S-RW-WEB-007` | The wrapped page shows loading, failure and the story | implemented | The page follows the job: stage progress while it runs, a mapped message and a way back on failure, the story player on success. |
 
 ## UI
@@ -108,6 +108,9 @@ Slides, animation, layout, accessibility, messages.
 | `S-RW-UI-005` | Base button, input and chip are accessible building blocks | implemented | BaseButton, BaseInput and BaseChip wrap the native controls with variants, a loading state, linked labels, hints and errors. |
 | `S-RW-UI-006` | BaseSelect is a searchable listbox with keyboard support | implemented | BaseSelect opens a listbox of options with an optional search, arrow keys, Enter, Escape and outside click, following the combobox pattern. |
 | `S-RW-UI-007` | BaseModal and BasePanel give dialogs and surfaces one look | implemented | BaseModal is a native dialog with title, close, Escape, backdrop dismissal and focus return; BasePanel is a labelled surface. |
+| `S-RW-UI-008` | The animated git-graph background is decorative and calm | implemented | Branches and commit dots animate slowly behind the page; hidden from assistive tech, still on reduced motion, paused when hidden. |
+| `S-RW-UI-009` | The home hero presents the product | implemented | The home page opens with one headline whose last word is the accent, three feature pills and a static line of what the story holds. |
+| `S-RW-UI-010` | The search bar loads a repository, picks a contributor and starts | implemented | One bar holds the URL, the contributor select and the Wrap it button; the token lives in a modal that opens when GitHub needs it. |
 
 ## DEV
 

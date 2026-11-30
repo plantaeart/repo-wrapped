@@ -1,7 +1,7 @@
 import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { TokenField } from '@/features/home/components/TokenField';
+import { TokenModal } from '@/features/home/components/TokenModal';
 import { getContributors } from '@/shared/api/getContributors';
 import { clearProviderToken, getProviderToken } from '@/shared/api/providerToken';
 import { HttpHeader } from '@/shared/constants/httpHeaders';
@@ -19,7 +19,10 @@ function stubFetch() {
 const headersOfCall = (fetchMock: ReturnType<typeof stubFetch>, call: number) =>
 	fetchMock.mock.calls[call]?.[1].headers;
 
-describe('TokenField', () => {
+const mount = (authRequired = false) =>
+	render(<TokenModal open authRequired={authRequired} onClose={() => {}} />);
+
+describe('TokenModal', () => {
 	afterEach(() => {
 		cleanup();
 		vi.unstubAllGlobals();
@@ -28,7 +31,7 @@ describe('TokenField', () => {
 
 	it('T-RW-WEB-024 keeps the token in sessionStorage and sends it with the next call', async () => {
 		const fetchMock = stubFetch();
-		render(<TokenField open />);
+		mount();
 		await userEvent.setup().type(screen.getByLabelText(messages.home.token.label), TOKEN);
 		expect(sessionStorage.getItem('repoWrapped.providerToken')).toBe(TOKEN);
 		await getContributors(REPO_URL);
@@ -37,7 +40,7 @@ describe('TokenField', () => {
 
 	it('T-RW-WEB-025 empties the storage on Clear and stops sending the header', async () => {
 		const fetchMock = stubFetch();
-		render(<TokenField open />);
+		mount();
 		const user = userEvent.setup();
 		await user.type(screen.getByLabelText(messages.home.token.label), TOKEN);
 		await user.click(screen.getByRole('button', { name: messages.home.token.clear }));
@@ -46,8 +49,14 @@ describe('TokenField', () => {
 		expect(headersOfCall(fetchMock, 0)).not.toHaveProperty(HttpHeader.PROVIDER_TOKEN);
 	});
 
+	it('T-RW-WEB-026 shows the explanation and the help text when the provider needs auth', () => {
+		mount(true);
+		expect(screen.getByText(messages.home.token.authRequired)).toBeVisible();
+		expect(screen.getByText(messages.home.token.help)).toBeVisible();
+	});
+
 	it('T-RW-WEB-027 renders a password input and never touches localStorage', async () => {
-		render(<TokenField open />);
+		mount();
 		const input = screen.getByLabelText(messages.home.token.label);
 		await userEvent.setup().type(input, TOKEN);
 		expect(input).toHaveAttribute('type', 'password');

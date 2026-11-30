@@ -17,7 +17,11 @@ describe('App routes', () => {
 
 	it('T-RW-WEB-001 shows the home page title at /', () => {
 		renderAt('/');
-		expect(screen.getByRole('heading', { name: messages.home.title })).toBeInTheDocument();
+		expect(
+			screen.getByRole('heading', {
+				name: `${messages.home.hero.lead} ${messages.home.hero.accent}`
+			})
+		).toBeInTheDocument();
 	});
 
 	it('T-RW-WEB-002 gives the id to the wrapped page', () => {

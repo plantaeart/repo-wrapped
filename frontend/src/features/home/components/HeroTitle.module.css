@@ -1,0 +1,17 @@
+.title {
+	margin: 0;
+	font-size: var(--font-4);
+	font-weight: var(--font-display-weight);
+	line-height: 1.05;
+	letter-spacing: -0.03em;
+}
+
+.accent {
+	color: var(--color-accent);
+}
+
+.tagline {
+	margin: var(--space-3) auto 0;
+	max-width: 32rem;
+	color: var(--color-muted);
+}

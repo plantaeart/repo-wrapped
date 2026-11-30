@@ -1,25 +1,40 @@
 export const messages = {
 	home: {
 		title: 'Repo Wrapped',
-		tagline: 'Your repository, wrapped.',
+		hero: {
+			lead: 'Your Repo,',
+			accent: 'Wrapped',
+			tagline: 'Paste a GitHub repository and watch its story unfold.',
+			stat: '{count} highlights, one story'
+		},
+		pills: {
+			streak: 'Longest streak',
+			busiest: 'Busiest day',
+			chronotype: 'Night owl or early bird'
+		},
 		urlLabel: 'Repository URL',
 		urlPlaceholder: 'https://github.com/owner/name',
-		submit: 'Load contributors',
+		submit: 'Load',
 		loading: 'Loading…',
 		invalidUrl: 'Enter a repository URL such as https://github.com/owner/name.',
 		retryIn: 'Retry in {seconds} s.',
-		pickerTitle: 'Who is this Wrapped for?',
+		contributorLabel: 'Wrapped for',
+		selectPlaceholder: 'Load a repository first',
 		global: 'Whole repository',
 		searchLabel: 'Search contributors',
 		searchPlaceholder: 'Search by name or login',
+		noMatch: 'No contributor matches.',
 		repoName: '{owner}/{name}',
 		contributorName: '{name} ({login})',
 		avatarAlt: 'Avatar of {login}',
 		commits: '{count} commits',
-		start: 'Start',
+		start: 'Wrap it',
 		starting: 'Starting…',
 		token: {
 			label: 'GitHub token (optional)',
+			title: 'GitHub token',
+			open: 'Set a GitHub token',
+			close: 'Close',
 			help: 'Stored for this session only, sent with requests that start work, never shown back.',
 			authRequired: 'GitHub needs a token for this repository.',
 			clear: 'Clear token'

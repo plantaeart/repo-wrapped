@@ -1,0 +1,5 @@
+.stat {
+	margin: var(--space-4) 0 0;
+	color: var(--color-accent);
+	font-weight: 700;
+}

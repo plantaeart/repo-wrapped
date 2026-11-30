@@ -12,8 +12,8 @@ export function BaseInput({
 	...rest
 }: Omit<ComponentProps<'input'>, 'className' | 'id' | 'onChange' | 'type'> & {
 	label: string;
-	hint?: string;
-	error?: string;
+	hint?: string | undefined;
+	error?: string | undefined;
 	type?: string;
 	onChange: (value: string) => void;
 }) {

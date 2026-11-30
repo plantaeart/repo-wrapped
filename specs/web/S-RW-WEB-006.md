@@ -3,7 +3,7 @@ code: S-RW-WEB-006
 title: "An optional GitHub token is kept for the session only"
 type: WEB
 status: implemented
-summary: "A token field sends the token with the API calls that start work; it lives in sessionStorage and can be cleared."
+summary: "A token field in a modal sends the token with the API calls that start work; it lives in sessionStorage and can be cleared."
 refs:
   - AGENTS.md
 related:
@@ -24,7 +24,7 @@ GitHub needs a token. The server may have one; a user may bring theirs (private 
 
 - R1 When a token is entered, the app shall keep it in `sessionStorage` and send it with the following API calls.
 - R2 When the token is cleared, the app shall remove it from `sessionStorage` and stop sending it.
-- R3 If the API answers `provider.authRequired`, the app shall show the token field with an explanation.
+- R3 If the API answers `provider.authRequired`, the app shall open the token modal with an explanation.
 
 ## Invariants
 
@@ -34,5 +34,5 @@ GitHub needs a token. The server may have one; a user may bring theirs (private 
 
 - A1 (R1) Given a token entered, When contributors are loaded, Then the header carries it and `sessionStorage` holds it. [T-RW-WEB-024]
 - A2 (R2) Given a stored token, When Clear is pressed, Then storage is empty and the next call has no header. [T-RW-WEB-025]
-- A3 (R3) Given that problem, When the home form receives it, Then the token field and its help text are visible. [T-RW-WEB-026]
+- A3 (R3) Given that problem, When the token modal receives it, Then the token modal opens and shows its help text. [T-RW-WEB-026]
 - A4 (I1) Given a stored token, When the page renders, Then the input type is `password` and `localStorage` is empty. [T-RW-WEB-027]
