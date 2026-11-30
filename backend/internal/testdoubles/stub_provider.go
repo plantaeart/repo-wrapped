@@ -17,6 +17,7 @@ type StubProvider struct {
 	History   domain.CommitHistory
 	PRs       domain.PullRequestHistory
 	Langs     []domain.LanguageShare
+	Contribs  []domain.Contributor
 	Err       error
 	Gate      chan struct{}
 	Entered   chan struct{}
@@ -66,4 +67,9 @@ func (s *StubProvider) PullRequests(context.Context, domain.RepoRef, port.Creden
 
 func (s *StubProvider) Languages(context.Context, domain.RepoRef, port.Credentials) ([]domain.LanguageShare, error) {
 	return s.Langs, nil
+}
+
+// TopContributors returns the first limit canned contributors.
+func (s *StubProvider) TopContributors(_ context.Context, _ domain.RepoRef, _ port.Credentials, limit int) ([]domain.Contributor, error) {
+	return s.Contribs[:min(limit, len(s.Contribs))], nil
 }

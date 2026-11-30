@@ -32,3 +32,7 @@ Go has no enum type. The project convention is `type X string`, a `const` block,
 - A2 (R2) Given `GitHub`, an empty string and `gitlab`, When each is parsed, Then each fails with `ErrUnknownProvider`. [T-RW-GO-022]
 - A3 (R3) Given the JSON `"gitlab"`, When it is decoded into a Provider, Then decoding fails; given `"github"` it succeeds. [T-RW-GO-023]
 - A4 (R4) Given the declared providers, When `ProviderValues()` is called, Then it lists exactly them in order. [T-RW-GO-024]
+
+## Decisions
+
+- D1 `HighlightKind`, `JobStatus`, `JobStage`, `JobEventType` and `ErrorCode` follow the same pattern; the tagged tests live in S-RW-ANALYSIS-001 and S-RW-JOB-002. Why: one enum convention, tested where the enum is used.

@@ -29,6 +29,12 @@ func ErrorCodeOf(err error) domain.ErrorCode {
 		return domain.ErrorCodeJobNotFound
 	case errors.Is(err, domain.ErrCapacity):
 		return domain.ErrorCodeJobCapacity
+	case errors.Is(err, domain.ErrInvalidBody):
+		return domain.ErrorCodeRequestInvalidBody
+	case errors.Is(err, domain.ErrBodyTooLarge):
+		return domain.ErrorCodeRequestTooLarge
+	case errors.Is(err, domain.ErrInvalidLogin):
+		return domain.ErrorCodeRequestInvalidLogin
 	default:
 		return domain.ErrorCodeServerInternal
 	}

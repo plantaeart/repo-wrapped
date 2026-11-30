@@ -30,6 +30,9 @@ func (s *StartWrapped) Execute(req domain.WrappedRequest, creds port.Credentials
 	if err != nil {
 		return "", err
 	}
+	if err := req.Validate(); err != nil {
+		return "", err
+	}
 	job := domain.Job{ID: s.ids.NewJobID(), Request: req, Status: domain.JobStatusQueued, CreatedAt: s.clock.Now()}
 
 	var key string

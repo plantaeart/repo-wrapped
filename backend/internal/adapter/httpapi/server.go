@@ -32,6 +32,10 @@ func NewServer(ln net.Listener, handler http.Handler, logger *slog.Logger) *Serv
 	}
 }
 
+// OnShutdown registers fn to run when the shutdown starts, before in-flight requests are awaited: it lets
+// long-lived streams end (their jobs get cancelled) instead of holding the shutdown until its timeout.
+func (s *Server) OnShutdown(fn func()) { s.srv.RegisterOnShutdown(fn) }
+
 // Run blocks until ctx is cancelled and the shutdown is done, or until serving fails.
 func (s *Server) Run(ctx context.Context) error {
 	errc := make(chan error, 1)

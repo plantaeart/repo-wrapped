@@ -50,6 +50,16 @@ func TestJobStore(t *testing.T) {
 		}
 	})
 
+	t.Run("keeps the stage and count of the last progress event on the job", func(t *testing.T) {
+		store := memory.NewJobStore(&testdoubles.FixedClock{Time: epoch()})
+		store.Create(domain.Job{ID: "a", CreatedAt: epoch()})
+		_ = store.Append("a", domain.JobEvent{Type: domain.JobEventTypeProgress, Stage: domain.JobStageCommits, Count: 42})
+		job, _ := store.Get("a")
+		if job.Stage != domain.JobStageCommits || job.Count != 42 {
+			t.Fatalf("stage=%q count=%d", job.Stage, job.Count)
+		}
+	})
+
 	t.Run("drops a subscriber that stops reading instead of blocking the publisher", func(t *testing.T) {
 		store := memory.NewJobStore(&testdoubles.FixedClock{Time: epoch()})
 		store.Create(domain.Job{ID: "a", CreatedAt: epoch()})

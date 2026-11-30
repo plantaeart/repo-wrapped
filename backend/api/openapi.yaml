@@ -1,0 +1,502 @@
+openapi: 3.1.0
+info:
+  title: Repo Wrapped API
+  version: 1.0.0
+  description: |
+    Start a Wrapped job for a repository, follow it over Server-Sent Events, read or cancel it.
+    Hand-written; backend/internal/adapter/httpapi/openapi_test.go keeps it equal to the registered routes
+    and to the Go error codes.
+servers:
+  - url: /
+paths:
+  /api/v1/health:
+    get:
+      operationId: getHealth
+      summary: Liveness probe
+      responses:
+        '200':
+          description: The server is up.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status:
+                    type: string
+                    const: ok
+  /api/v1/repos/contributors:
+    get:
+      operationId: listContributors
+      summary: Top contributors of a repository (also proves it is readable)
+      parameters:
+        - name: url
+          in: query
+          required: true
+          schema: { type: string, maxLength: 2048 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - $ref: '#/components/parameters/ProviderToken'
+      responses:
+        '200':
+          description: The repository and its contributors.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContributorsResponse'
+        '401':
+        content:
+          application/problem+json:
+            schema:
+              $ref: '#/components/schemas/Problem'
+        description: provider.authRequired
+        '404':
+        content:
+          application/problem+json:
+            schema:
+              $ref: '#/components/schemas/Problem'
+        description: repo.notFound
+        '422':
+        content:
+          application/problem+json:
+            schema:
+              $ref: '#/components/schemas/Problem'
+        description: repo.url.invalid, repo.url.unsupported
+        '429':
+          headers:
+            Retry-After:
+              $ref: '#/components/headers/RetryAfter'
+        content:
+          application/problem+json:
+            schema:
+              $ref: '#/components/schemas/Problem'
+        description: provider.rateLimited
+        '502':
+        content:
+          application/problem+json:
+            schema:
+              $ref: '#/components/schemas/Problem'
+        description: provider.unavailable
+        '500':
+        content:
+          application/problem+json:
+            schema:
+              $ref: '#/components/schemas/Problem'
+        description: server.internal
+  /api/v1/wrapped:
+    post:
+      operationId: startWrapped
+      summary: Start a Wrapped job
+      parameters:
+        - $ref: '#/components/parameters/ProviderToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StartWrappedRequest'
+      responses:
+        '202':
+          description: The job started (or answered from the cache).
+          headers:
+            Location:
+              description: /api/v1/wrapped/{id}
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StartWrappedResponse'
+        '400':
+        content:
+          application/problem+json:
+            schema:
+              $ref: '#/components/schemas/Problem'
+        description: request.invalidBody
+        '413':
+        content:
+          application/problem+json:
+            schema:
+              $ref: '#/components/schemas/Problem'
+        description: request.tooLarge
+        '422':
+        content:
+          application/problem+json:
+            schema:
+              $ref: '#/components/schemas/Problem'
+        description: repo.url.invalid, repo.url.unsupported, request.invalidLogin
+        '503':
+          headers:
+            Retry-After:
+              $ref: '#/components/headers/RetryAfter'
+        content:
+          application/problem+json:
+            schema:
+              $ref: '#/components/schemas/Problem'
+        description: job.capacity
+        '500':
+        content:
+          application/problem+json:
+            schema:
+              $ref: '#/components/schemas/Problem'
+        description: server.internal
+  /api/v1/wrapped/{id}:
+    parameters:
+      - $ref: '#/components/parameters/JobId'
+    get:
+      operationId: getJob
+      summary: State of a job, with the result or failure once it ended
+      responses:
+        '200':
+          description: The job.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '404':
+        content:
+          application/problem+json:
+            schema:
+              $ref: '#/components/schemas/Problem'
+        description: job.notFound
+    delete:
+      operationId: cancelJob
+      summary: Cancel a job (idempotent once it ended)
+      responses:
+        '204':
+          description: The job is cancelled or already ended.
+        '404':
+        content:
+          application/problem+json:
+            schema:
+              $ref: '#/components/schemas/Problem'
+        description: job.notFound
+  /api/v1/wrapped/{id}/events:
+    parameters:
+      - $ref: '#/components/parameters/JobId'
+    get:
+      operationId: streamJobEvents
+      summary: Follow a job over Server-Sent Events
+      description: |
+        Replays the events already published (only the later ones when Last-Event-ID is sent), then the live ones.
+        The SSE event name is the event type and its id the sequence number; the stream ends after a result,
+        failed or cancelled event. Idle periods send `: heartbeat` comment lines.
+      parameters:
+        - name: Last-Event-ID
+          in: header
+          schema: { type: integer, minimum: 0 }
+      responses:
+        '200':
+          description: An event stream whose data lines are JobEvent JSON.
+          content:
+            text/event-stream:
+              schema:
+                $ref: '#/components/schemas/JobEvent'
+        '404':
+        content:
+          application/problem+json:
+            schema:
+              $ref: '#/components/schemas/Problem'
+        description: job.notFound
+components:
+  parameters:
+    JobId:
+      name: id
+      in: path
+      required: true
+      schema: { type: string }
+    ProviderToken:
+      name: X-Provider-Token
+      in: header
+      description: The caller's provider token; used for this call only, never stored or logged.
+      schema: { type: string }
+  headers:
+    RetryAfter:
+      description: Seconds to wait before retrying.
+      schema: { type: integer, minimum: 1 }
+  schemas:
+    ErrorCode:
+      type: string
+      enum:
+        - route.notFound
+        - route.methodNotAllowed
+        - server.internal
+        - repo.url.invalid
+        - repo.url.unsupported
+        - repo.notFound
+        - provider.authRequired
+        - provider.rateLimited
+        - provider.unavailable
+        - request.invalidBody
+        - request.tooLarge
+        - request.invalidLogin
+        - contributor.notFound
+        - wrapped.empty
+        - job.notFound
+        - job.capacity
+    Problem:
+      type: object
+      required: [type, title, status, code]
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        code: { $ref: '#/components/schemas/ErrorCode' }
+        detail: { type: string }
+    StartWrappedRequest:
+      type: object
+      additionalProperties: false
+      required: [url]
+      properties:
+        url: { type: string }
+        login:
+          type: string
+          maxLength: 39
+          pattern: '^[A-Za-z0-9-]*$'
+          description: Restricts the story to one contributor; empty for the whole repository.
+    StartWrappedResponse:
+      type: object
+      required: [id]
+      properties:
+        id: { type: string }
+    JobStatus:
+      type: string
+      enum: [queued, running, succeeded, failed, cancelled]
+    JobStage:
+      type: string
+      enum: [resolving, repository, commits, pull_requests, languages, analysing]
+    JobEventType:
+      type: string
+      enum: [progress, result, failed, cancelled]
+    Failure:
+      type: object
+      required: [code, message]
+      properties:
+        code: { $ref: '#/components/schemas/ErrorCode' }
+        message: { type: string }
+    Job:
+      type: object
+      required: [id, status, count, createdAt]
+      properties:
+        id: { type: string }
+        status: { $ref: '#/components/schemas/JobStatus' }
+        stage: { $ref: '#/components/schemas/JobStage' }
+        count: { type: integer, description: Items fetched so far in the stage. }
+        result: { $ref: '#/components/schemas/Wrapped' }
+        failure: { $ref: '#/components/schemas/Failure' }
+        createdAt: { type: string, format: date-time }
+    JobEvent:
+      type: object
+      required: [seq, type]
+      properties:
+        seq: { type: integer, minimum: 1 }
+        type: { $ref: '#/components/schemas/JobEventType' }
+        stage: { $ref: '#/components/schemas/JobStage' }
+        count: { type: integer }
+        result: { $ref: '#/components/schemas/Wrapped' }
+        failure: { $ref: '#/components/schemas/Failure' }
+    Provider:
+      type: string
+      enum: [github]
+    RepoRef:
+      type: object
+      required: [provider, owner, name]
+      properties:
+        provider: { $ref: '#/components/schemas/Provider' }
+        owner: { type: string }
+        name: { type: string }
+    Repository:
+      type: object
+      required: [ref, description, url, defaultBranch, stars, createdAt]
+      properties:
+        ref: { $ref: '#/components/schemas/RepoRef' }
+        description: { type: string }
+        url: { type: string }
+        defaultBranch: { type: string }
+        stars: { type: integer }
+        createdAt: { type: string, format: date-time }
+    Contributor:
+      type: object
+      required: [id, login, displayName, avatarUrl, commits]
+      properties:
+        id: { type: string }
+        login: { type: string }
+        displayName: { type: string }
+        avatarUrl: { type: string }
+        commits: { type: integer }
+    ContributorsResponse:
+      type: object
+      required: [repo, contributors]
+      properties:
+        repo: { $ref: '#/components/schemas/Repository' }
+        contributors:
+          type: array
+          items: { $ref: '#/components/schemas/Contributor' }
+    Filter:
+      type: object
+      properties:
+        login: { type: string }
+    Wrapped:
+      type: object
+      required: [repo, filter, generatedAt, partial, highlights]
+      properties:
+        repo: { $ref: '#/components/schemas/Repository' }
+        filter: { $ref: '#/components/schemas/Filter' }
+        generatedAt: { type: string, format: date-time }
+        partial: { type: boolean, description: The history window was capped. }
+        highlights:
+          type: array
+          items: { $ref: '#/components/schemas/Highlight' }
+    Highlight:
+      oneOf:
+        - $ref: '#/components/schemas/OverviewHighlight'
+        - $ref: '#/components/schemas/TopContributorsHighlight'
+        - $ref: '#/components/schemas/BusiestDayHighlight'
+        - $ref: '#/components/schemas/LongestStreakHighlight'
+        - $ref: '#/components/schemas/ActivityClockHighlight'
+        - $ref: '#/components/schemas/BiggestCommitHighlight'
+        - $ref: '#/components/schemas/PullRequestsHighlight'
+        - $ref: '#/components/schemas/LanguagesHighlight'
+      discriminator:
+        propertyName: kind
+        mapping:
+          overview: '#/components/schemas/OverviewHighlight'
+          top_contributors: '#/components/schemas/TopContributorsHighlight'
+          busiest_day: '#/components/schemas/BusiestDayHighlight'
+          longest_streak: '#/components/schemas/LongestStreakHighlight'
+          activity_clock: '#/components/schemas/ActivityClockHighlight'
+          biggest_commit: '#/components/schemas/BiggestCommitHighlight'
+          pull_requests: '#/components/schemas/PullRequestsHighlight'
+          languages: '#/components/schemas/LanguagesHighlight'
+    OverviewHighlight:
+      type: object
+      required: [kind, data]
+      properties:
+        kind: { type: string, const: overview }
+        data: { $ref: '#/components/schemas/OverviewData' }
+    TopContributorsHighlight:
+      type: object
+      required: [kind, data]
+      properties:
+        kind: { type: string, const: top_contributors }
+        data: { $ref: '#/components/schemas/TopContributorsData' }
+    BusiestDayHighlight:
+      type: object
+      required: [kind, data]
+      properties:
+        kind: { type: string, const: busiest_day }
+        data: { $ref: '#/components/schemas/BusiestDayData' }
+    LongestStreakHighlight:
+      type: object
+      required: [kind, data]
+      properties:
+        kind: { type: string, const: longest_streak }
+        data: { $ref: '#/components/schemas/LongestStreakData' }
+    ActivityClockHighlight:
+      type: object
+      required: [kind, data]
+      properties:
+        kind: { type: string, const: activity_clock }
+        data: { $ref: '#/components/schemas/ActivityClockData' }
+    BiggestCommitHighlight:
+      type: object
+      required: [kind, data]
+      properties:
+        kind: { type: string, const: biggest_commit }
+        data: { $ref: '#/components/schemas/BiggestCommitData' }
+    PullRequestsHighlight:
+      type: object
+      required: [kind, data]
+      properties:
+        kind: { type: string, const: pull_requests }
+        data: { $ref: '#/components/schemas/PullRequestsData' }
+    LanguagesHighlight:
+      type: object
+      required: [kind, data]
+      properties:
+        kind: { type: string, const: languages }
+        data: { $ref: '#/components/schemas/LanguagesData' }
+    OverviewData:
+      type: object
+      required: [commits, additions, deletions, contributors, firstCommitAt, ageDays, sharePercent]
+      properties:
+        commits: { type: integer }
+        additions: { type: integer }
+        deletions: { type: integer }
+        contributors: { type: integer }
+        firstCommitAt: { type: string, format: date-time }
+        ageDays: { type: integer }
+        sharePercent: { type: number }
+    RankedContributor:
+      type: object
+      required: [name, commits, sharePercent]
+      properties:
+        name: { type: string }
+        commits: { type: integer }
+        sharePercent: { type: number }
+    TopContributorsData:
+      type: object
+      required: [contributors]
+      properties:
+        contributors: { type: integer }
+        top:
+          type: array
+          items: { $ref: '#/components/schemas/RankedContributor' }
+        rank: { type: integer, description: Place among all contributors; only for a single contributor. }
+    BusiestDayData:
+      type: object
+      required: [date, commits]
+      properties:
+        date: { type: string, format: date-time }
+        commits: { type: integer }
+    LongestStreakData:
+      type: object
+      required: [days, start, end]
+      properties:
+        days: { type: integer }
+        start: { type: string, format: date-time }
+        end: { type: string, format: date-time }
+    Chronotype:
+      type: string
+      enum: [early_bird, day_walker, night_owl]
+    ActivityClockData:
+      type: object
+      required: [hours, peakHour, chronotype]
+      properties:
+        hours:
+          type: array
+          description: Commits per UTC hour, 24 entries.
+          items: { type: integer }
+        peakHour: { type: integer }
+        chronotype: { $ref: '#/components/schemas/Chronotype' }
+    BiggestCommitData:
+      type: object
+      required: [sha, headline, author, additions, deletions, committedAt]
+      properties:
+        sha: { type: string }
+        headline: { type: string }
+        author: { type: string }
+        additions: { type: integer }
+        deletions: { type: integer }
+        committedAt: { type: string, format: date-time }
+    PullRequestsData:
+      type: object
+      required: [opened, merged, medianMergeHours]
+      properties:
+        opened: { type: integer }
+        merged: { type: integer }
+        medianMergeHours: { type: number }
+    LanguageShare:
+      type: object
+      required: [name, bytes, percent]
+      properties:
+        name: { type: string }
+        bytes: { type: integer, format: int64 }
+        percent: { type: number }
+    LanguagesData:
+      type: object
+      required: [languages]
+      properties:
+        languages:
+          type: array
+          items: { $ref: '#/components/schemas/LanguageShare' }

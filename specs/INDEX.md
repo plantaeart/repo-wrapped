@@ -11,16 +11,16 @@ title). The rules are in `specs/spec-template.yaml`; the method is in the `rw-sp
 
 | Type | draft | approved | implemented | deprecated | removed | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| API | 0 | 0 | 1 | 0 | 0 | 1 |
+| API | 0 | 0 | 5 | 0 | 0 | 5 |
 | DOMAIN | 0 | 0 | 2 | 0 | 0 | 2 |
 | PROVIDER | 0 | 0 | 7 | 0 | 0 | 7 |
 | ANALYSIS | 0 | 0 | 5 | 0 | 0 | 5 |
-| JOB | 0 | 0 | 3 | 0 | 0 | 3 |
+| JOB | 0 | 0 | 4 | 0 | 0 | 4 |
 | WEB | 0 | 0 | 0 | 0 | 0 | 0 |
 | UI | 0 | 0 | 0 | 0 | 0 | 0 |
 | DEV | 0 | 0 | 4 | 0 | 0 | 4 |
 
-Test codes in titles: GO 101, WEB 0, DEV 9. Test files carrying at least one: 38 of 48.
+Test codes in titles: GO 129, WEB 0, DEV 9. Test files carrying at least one: 46 of 57.
 
 ## API
 
@@ -29,6 +29,10 @@ HTTP endpoints and event streams (SSE) - shapes, status codes, validation, error
 | Code | Title | Status | Summary |
 | --- | --- | --- | --- |
 | `S-RW-API-001` | The server answers health, shapes errors and shuts down cleanly | implemented | GET /api/v1/health, problem+json errors with a stable code, a request id on every response, graceful shutdown, config validated at start. |
+| `S-RW-API-002` | POST /api/v1/wrapped validates the request and starts a job | implemented | A valid body gives 202 with the job id and a Location; invalid JSON, a bad URL, a bad login or a big body get a stable problem code. |
+| `S-RW-API-003` | GET /api/v1/repos/contributors lists the top contributors of a repo | implemented | Takes a repo URL, returns the most active contributors, and maps every provider failure to a stable status and code. |
+| `S-RW-API-004` | The OpenAPI contract matches the routes and carries every error code | implemented | backend/api/openapi.yaml lists exactly the registered routes; a Go test fails on a missing, extra or undocumented-code route. |
+| `S-RW-API-006` | GET and DELETE /api/v1/wrapped/{id} read and cancel a job | implemented | GET returns the job state, stage and counter, and the result or failure once ended; DELETE cancels it; unknown ids give job.notFound. |
 
 ## DOMAIN
 
@@ -72,6 +76,7 @@ Wrapped jobs - lifecycle, progress events, cancellation, the in-memory store.
 | Code | Title | Status | Summary |
 | --- | --- | --- | --- |
 | `S-RW-JOB-001` | A job runs an analysis in the background and exposes its state | implemented | Starting a job returns an id at once; the job moves queued, running, then succeeded, failed or cancelled, and is kept for a limited time. |
+| `S-RW-JOB-002` | Job events stream over SSE and a late client replays them | implemented | GET /api/v1/wrapped/{id}/events sends progress, result, failed and cancelled events, replays history, heartbeats, ends after the last. |
 | `S-RW-JOB-003` | Cancelling a job stops its work, and shutdown cancels all jobs | implemented | Cancelling a job cancels its context; a finished job is left untouched; server shutdown cancels every running job and waits for them. |
 | `S-RW-JOB-004` | Results are cached per repository and user, never for token requests | implemented | An identical anonymous request within the cache time returns the cached Wrapped at once; requests carrying a token bypass the cache. |
 

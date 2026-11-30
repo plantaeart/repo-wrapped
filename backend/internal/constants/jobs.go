@@ -4,11 +4,12 @@ import "time"
 
 // Jobs, caches and the history window read from a provider.
 const (
-	JobRetention              = time.Hour
-	ResultCacheTTL            = 15 * time.Minute
-	MaxConcurrentJobs         = 4
-	SubscriberBuffer          = 64
-	CapacityRetryAfterSeconds = 5
-	MaxCommits                = 5000
-	MaxPullRequests           = 2000
+	JobRetention               = time.Hour
+	ResultCacheTTL             = 15 * time.Minute
+	MaxConcurrentJobs          = 4
+	SubscriberBuffer           = 64
+	CapacityRetryAfterSeconds  = 5
+	RateLimitRetryAfterSeconds = 60 // when the provider does not say when the limit resets
+	MaxCommits                 = 5000
+	MaxPullRequests            = 2000
 )

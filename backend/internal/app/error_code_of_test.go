@@ -21,6 +21,9 @@ func TestErrorCodeOf(t *testing.T) {
 		domain.ErrNotEnoughData:            domain.ErrorCodeWrappedEmpty,
 		domain.ErrJobNotFound:              domain.ErrorCodeJobNotFound,
 		domain.ErrCapacity:                 domain.ErrorCodeJobCapacity,
+		domain.ErrInvalidBody:              domain.ErrorCodeRequestInvalidBody,
+		domain.ErrBodyTooLarge:             domain.ErrorCodeRequestTooLarge,
+		domain.ErrInvalidLogin:             domain.ErrorCodeRequestInvalidLogin,
 		errors.New("something unexpected"): domain.ErrorCodeServerInternal,
 	}
 	for err, want := range cases {
