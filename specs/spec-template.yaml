@@ -1,0 +1,96 @@
+# The rules every spec in specs/ must follow. `just spec check` validates the specs against this file (and this file
+# against its own schema, scripts/spec/template.ts). Change it here, never in the checker: types, statuses, sections
+# and test kinds are data. Guide: the rw-spec skill.
+
+version: 1
+
+# S-RW-<TYPE>-NNN: NNN has at least `minDigits` digits, is unique per type and a code is never reused (removed specs stay).
+specCode:
+  prefix: S-RW
+  minDigits: 3
+
+# Closed set of spec types. `dir` is the folder under specs/; `description` tells where behavior of this type lives.
+types:
+  API:
+    dir: api
+    description: HTTP endpoints and event streams (SSE) - shapes, status codes, validation, error mapping.
+  DOMAIN:
+    dir: domain
+    description: Domain entities and enums - repo references, providers, URL parsing, value rules.
+  PROVIDER:
+    dir: provider
+    description: Repository providers (GitHub first) - what is fetched, auth, rate limits, error translation.
+  ANALYSIS:
+    dir: analysis
+    description: Highlights - each computation of the Wrapped, the user filter, the partial-data flag.
+  JOB:
+    dir: job
+    description: Wrapped jobs - lifecycle, progress events, cancellation, the in-memory store.
+  WEB:
+    dir: web
+    description: Frontend flows - home form, contributor picker, story player, data fetching.
+  UI:
+    dir: ui
+    description: Slides, animation, layout, accessibility, messages.
+  DEV:
+    dir: dev
+    description: Developer workflow - nix, just, lint rules, the spec tooling itself.
+
+# Lifecycle. `next` = allowed transitions (`just spec status`); `removed` is reached by `just spec remove`.
+#   coverage    every rule/invariant is covered by an acceptance item, every acceptance item names a test
+#   testsExist  every named test code exists as a test title in the right kind of file
+#   tombstone   only the frontmatter is kept (reason, replaced_by); no tests, refs or related
+statuses:
+  draft: { next: [approved, removed] }
+  approved: { next: [draft, implemented, removed], coverage: true }
+  implemented: { next: [approved, deprecated, removed], coverage: true, testsExist: true }
+  deprecated: { next: [implemented, removed], coverage: true, testsExist: true }
+  removed: { next: [], tombstone: true }
+
+# T-RW-<KIND>-NNN: the code starts a test title (Go `t.Run("T-RW-GO-014 ...")`, web `it('T-RW-WEB-004 ...')`). A code is
+# defined once, in a file under one of `roots` whose name ends with `suffix` (and not with `excludeSuffix`).
+testCode:
+  prefix: T-RW
+  minDigits: 3
+  kinds:
+    GO:
+      description: Go tests (go test)
+      roots: [backend]
+      suffix: _test.go
+    WEB:
+      description: frontend tests (vitest)
+      roots: [frontend/src]
+      suffix: .test.ts
+    DEV:
+      description: spec tooling tests (vitest)
+      roots: [scripts]
+      suffix: .dev.spec.ts
+
+frontmatter:
+  titleMax: 80
+  summaryMax: 140
+
+# Fixed order of the `##` sections. `prefix` = item ids (`- R1 ...`); `kind` says how the body is read:
+#   text   at least one non-empty line
+#   items  list items `- <prefix><n> ...`, ids unique
+#   keys   list items starting with an error key (`repo.url.unsupported`), each key must appear as a string literal in the code
+#   list   free bullets or text
+sections:
+  - { id: intent, heading: Intent, required: true, kind: text }
+  - { id: rules, heading: Rules, required: true, kind: items, prefix: R }
+  - { id: invariants, heading: Invariants, required: false, kind: items, prefix: I }
+  - { id: acceptance, heading: Acceptance, required: true, kind: items, prefix: A }
+  - { id: decisions, heading: Decisions, required: false, kind: items, prefix: D }
+  - { id: errors, heading: Errors, required: false, kind: keys }
+  - { id: outOfScope, heading: Out of scope, required: false, kind: list }
+
+# `just spec audit`: what to look at beyond the hard rules of `just spec check` (warnings and coverage, never a gate).
+#   maxRules        a spec with more rules than this should be split
+#   sourceRoots     code that some spec should cover through its `refs` (files with a `sourceExts` extension, minus `ignoreSuffixes`)
+#   docsDir         the concept docs: each should be a ref of some spec
+audit:
+  maxRules: 10
+  sourceRoots: [backend/internal, backend/cmd, frontend/src]
+  sourceExts: [.go, .ts, .tsx]
+  ignoreSuffixes: [_test.go, .test.ts, .test.tsx, .d.ts]
+  docsDir: docs
