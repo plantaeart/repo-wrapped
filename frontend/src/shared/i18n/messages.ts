@@ -84,6 +84,60 @@ export const messages = {
 		replay: 'Replay',
 		close: 'Close'
 	},
+	slides: {
+		intro: {
+			global: 'The story of {repo}',
+			user: '{login}, this is your story in {repo}'
+		},
+		outro: {
+			global: 'That was {repo}, wrapped.',
+			user: 'That was your Wrapped of {repo}, {login}.',
+			again: 'Wrap another repository'
+		},
+		percent: '{value}%',
+		overview: {
+			commits: 'commits',
+			additions: 'lines added',
+			deletions: 'lines removed',
+			contributors: 'contributors',
+			share: 'of all commits are yours'
+		},
+		topContributors: {
+			title: 'Top contributors',
+			entry: '{name}: {count} commits',
+			rank: 'You rank {rank} of {total} contributors'
+		},
+		busiestDay: { title: 'The busiest day', commits: 'commits in a single day' },
+		longestStreak: {
+			title: 'The longest streak',
+			days: 'days in a row',
+			range: '{start} to {end}'
+		},
+		activityClock: {
+			title: 'Around the clock',
+			peak: 'Most active at {hour}:00 UTC',
+			bar: '{hour}:00 UTC, {count} commits',
+			chronotype: { early_bird: 'Early bird', day_walker: 'Day walker', night_owl: 'Night owl' }
+		},
+		biggestCommit: {
+			title: 'The biggest commit',
+			author: 'by {author}',
+			lines: '{additions} added, {deletions} removed',
+			sha: 'Commit {sha}'
+		},
+		pullRequests: {
+			title: 'Pull requests',
+			opened: 'opened',
+			merged: 'merged',
+			median: 'Median time to merge: {duration}'
+		},
+		languages: { title: 'Languages', other: 'Other', entry: '{name}: {percent}%' }
+	},
+	duration: {
+		minutes: { one: '{count} minute', other: '{count} minutes' },
+		hours: { one: '{count} hour', other: '{count} hours' },
+		days: { one: '{count} day', other: '{count} days' }
+	},
 	notFound: {
 		title: 'Page not found',
 		home: 'Back to home'

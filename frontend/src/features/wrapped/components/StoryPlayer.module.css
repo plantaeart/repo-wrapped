@@ -8,14 +8,13 @@
 
 .stage {
 	flex: 1;
-	display: grid;
-	align-content: center;
-	justify-items: center;
+	display: flex;
+	min-height: 0;
 	overflow: auto;
-	padding: var(--space-3);
 	user-select: none;
 }
 
 .slide {
-	max-width: var(--size-page);
+	flex: 1;
+	display: flex;
 }

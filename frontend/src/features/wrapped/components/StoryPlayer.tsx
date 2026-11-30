@@ -4,8 +4,7 @@ import { PlayerControls } from '@/features/wrapped/components/PlayerControls';
 import { ProgressBars } from '@/features/wrapped/components/ProgressBars';
 import styles from '@/features/wrapped/components/StoryPlayer.module.css';
 import { useStoryPlayer } from '@/features/wrapped/hooks/useStoryPlayer';
-import { slideRegistry } from '@/features/wrapped/slides/slideRegistry';
-import type { Highlight } from '@/shared/api/highlight';
+import type { Slide } from '@/features/wrapped/slides/slide';
 import { HOLD_MS, TAP_ZONE_SPLIT } from '@/shared/constants/story';
 
 /** Full-screen story: progress bars, the current slide (tap left/right to move, hold to pause), controls. */
@@ -14,14 +13,13 @@ export function StoryPlayer({
 	notice,
 	onClose
 }: {
-	slides: readonly Highlight[];
+	slides: readonly Slide[];
 	notice?: ReactNode;
 	onClose: () => void;
 }) {
 	const player = useStoryPlayer(slides.length);
 	const pressedAt = useRef<number | undefined>(undefined);
 	const slide = slides[player.index];
-	const SlideView = slide && slideRegistry[slide.kind];
 
 	const onPointerDown = () => {
 		pressedAt.current = Date.now();
@@ -46,14 +44,14 @@ export function StoryPlayer({
 				onPointerCancel={player.release}
 				onClick={onClick}
 			>
-				{SlideView && (
+				{slide && (
 					<motion.div
 						key={player.index}
 						className={styles.slide}
 						initial={player.reducedMotion ? false : { opacity: 0 }}
 						animate={{ opacity: 1 }}
 					>
-						<SlideView slide={slide} />
+						{slide.node}
 					</motion.div>
 				)}
 			</div>

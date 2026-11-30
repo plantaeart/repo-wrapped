@@ -1,0 +1,39 @@
+---
+code: S-RW-UI-002
+title: "The slide registry maps highlight kinds to slides, with intro and outro"
+type: UI
+status: implemented
+summary: "Each HighlightKind has a slide component; unknown kinds are skipped; an intro and an outro frame the story, global or per user."
+refs:
+  - frontend/src/features/wrapped/slides/buildSlides.tsx
+  - frontend/src/features/wrapped/slides/highlightSlide.tsx
+  - frontend/src/features/wrapped/slides/IntroSlide.tsx
+  - frontend/src/features/wrapped/slides/OutroSlide.tsx
+  - frontend/src/features/wrapped/slides/slideKind.ts
+related:
+  - S-RW-UI-001
+  - S-RW-ANALYSIS-001
+tests:
+  - T-RW-WEB-040
+  - T-RW-WEB-041
+  - T-RW-WEB-042
+  - T-RW-WEB-043
+---
+
+## Intent
+
+How a `Wrapped` becomes a list of slides.
+
+## Rules
+
+- R1 When a Wrapped is received, the registry shall build one slide per highlight, in the order received, between the intro and the outro.
+- R2 If a highlight kind has no slide, the registry shall skip it.
+- R3 When the Wrapped is for one user, the intro shall greet that user by name and avatar; when global, it shall name the repository.
+- R4 When the outro renders, it shall show the repository, the mode and a link to start another Wrapped.
+
+## Acceptance
+
+- A1 (R1) Given three highlights, When slides are built, Then the list is intro, three slides, outro. [T-RW-WEB-040]
+- A2 (R2) Given a highlight of an unknown kind, When slides are built, Then it is absent and the others remain. [T-RW-WEB-041]
+- A3 (R3) Given each mode, When the intro renders, Then the matching text shows. [T-RW-WEB-042]
+- A4 (R4) Given the outro, When rendered, Then the link to the home page shows. [T-RW-WEB-043]

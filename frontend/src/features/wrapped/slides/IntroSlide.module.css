@@ -1,0 +1,5 @@
+.avatar {
+	width: var(--size-avatar-large);
+	height: var(--size-avatar-large);
+	border-radius: var(--radius-round);
+}

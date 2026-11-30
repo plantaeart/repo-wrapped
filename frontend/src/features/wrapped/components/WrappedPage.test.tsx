@@ -59,7 +59,7 @@ describe('WrappedPage', () => {
 	it('T-RW-WEB-030 shows the player on the first slide when the job succeeds', () => {
 		mount();
 		emit(JobEventType.RESULT, { result: wrappedFixture(false) });
-		expect(screen.getByRole('heading', { name: 'overview' })).toBeInTheDocument();
+		expect(screen.getByText('The story of acme/rocket')).toBeInTheDocument();
 	});
 
 	it('T-RW-WEB-031 shows the partial notice only for a partial result', () => {

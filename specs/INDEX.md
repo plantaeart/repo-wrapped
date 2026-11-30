@@ -17,10 +17,10 @@ title). The rules are in `specs/spec-template.yaml`; the method is in the `rw-sp
 | ANALYSIS | 0 | 0 | 5 | 0 | 0 | 5 |
 | JOB | 0 | 0 | 4 | 0 | 0 | 4 |
 | WEB | 0 | 0 | 7 | 0 | 0 | 7 |
-| UI | 0 | 0 | 1 | 0 | 0 | 1 |
+| UI | 0 | 0 | 4 | 0 | 0 | 4 |
 | DEV | 0 | 0 | 5 | 0 | 0 | 5 |
 
-Test codes in titles: GO 129, WEB 43, DEV 14. Test files carrying at least one: 59 of 70.
+Test codes in titles: GO 129, WEB 56, DEV 14. Test files carrying at least one: 71 of 83.
 
 ## API
 
@@ -101,6 +101,9 @@ Slides, animation, layout, accessibility, messages.
 | Code | Title | Status | Summary |
 | --- | --- | --- | --- |
 | `S-RW-UI-001` | The story player plays slides in order with progress, pause and navigation | implemented | Slides advance on a timer with segmented progress bars; click, keys and swipe navigate, space pauses, the last slide offers replay. |
+| `S-RW-UI-002` | The slide registry maps highlight kinds to slides, with intro and outro | implemented | Each HighlightKind has a slide component; unknown kinds are skipped; an intro and an outro frame the story, global or per user. |
+| `S-RW-UI-003` | Overview, contributors and time slides render their highlight | implemented | Slides for Overview, TopContributors, BusiestDay, LongestStreak and ActivityClock show the payload figures with count-up and the chronotype. |
+| `S-RW-UI-004` | Biggest commit, pull request and language slides render their highlight | implemented | Slides for BiggestCommit, PullRequests and Languages show headline and size, opened/merged/median merge time, and a language bar with other. |
 
 ## DEV
 

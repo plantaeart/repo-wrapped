@@ -34,3 +34,37 @@ body {
 	outline: var(--focus-ring);
 	outline-offset: 2px;
 }
+
+:root {
+	--slide-intro-from: #3a1f9e;
+	--slide-intro-to: #14152b;
+	--slide-overview-from: #2f2a9c;
+	--slide-overview-to: #121a3d;
+	--slide-top_contributors-from: #8a2a6b;
+	--slide-top_contributors-to: #2a1030;
+	--slide-busiest_day-from: #9c3a14;
+	--slide-busiest_day-to: #2e1208;
+	--slide-longest_streak-from: #0f6b4a;
+	--slide-longest_streak-to: #0c2a24;
+	--slide-activity_clock-from: #1d4f9c;
+	--slide-activity_clock-to: #0c1a33;
+	--slide-biggest_commit-from: #7a2230;
+	--slide-biggest_commit-to: #25101a;
+	--slide-pull_requests-from: #1c6a78;
+	--slide-pull_requests-to: #0e2430;
+	--slide-languages-from: #5a3a9c;
+	--slide-languages-to: #1c1233;
+	--slide-outro-from: #14152b;
+	--slide-outro-to: #3a1f9e;
+	--language-1: #ffd166;
+	--language-2: #06d6a0;
+	--language-3: #7bb8ff;
+	--language-4: #ff8fab;
+	--language-5: #c8a2ff;
+	--language-6: #ffa94d;
+	--language-other: #a3a6c8;
+	--size-bar-chart: 8rem;
+	--size-avatar-large: 6rem;
+	--size-swatch: 0.75rem;
+	--font-big: 4.5rem;
+}

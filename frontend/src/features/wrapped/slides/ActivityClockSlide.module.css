@@ -1,0 +1,24 @@
+.bars {
+	display: grid;
+	grid-template-columns: repeat(24, 1fr);
+	align-items: end;
+	gap: 2px;
+	width: 100%;
+	max-width: var(--size-page);
+	height: var(--size-bar-chart);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bar {
+	background: currentColor;
+	opacity: 0.55;
+	border-radius: 2px 2px 0 0;
+}
+
+.bar[aria-current='true'] {
+	opacity: 1;
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
