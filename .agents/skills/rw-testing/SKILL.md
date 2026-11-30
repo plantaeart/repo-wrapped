@@ -17,7 +17,7 @@ A test that proves a spec's Acceptance item starts its title with a code. Get th
 | ---- | ----- | ----- |
 | `GO` | `backend/**/*_test.go` | `t.Run("T-RW-GO-014 refuses an unknown host", ...)` (Go test function names cannot hold dashes, so the code lives in the subtest title) |
 | `WEB` | `frontend/src/**/*.test.ts(x)` | `it('T-RW-WEB-004 shows the first slide', ...)` |
-| `DEV` | `scripts/**/*.spec.ts` | the spec tooling itself, run with `node --test` |
+| `DEV` | `.agents/skills/*/scripts/**/*.dev.spec.ts` | the tooling that lives with a skill (spec, plan, web checks), run with vitest (`just test-dev`) |
 
 ## Where tests live
 

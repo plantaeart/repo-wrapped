@@ -5,7 +5,7 @@ type: DEV
 status: implemented
 summary: just spec check fails on a missing or orphan test code, a malformed spec or a stale index; it prints ok and exits 0 otherwise.
 refs:
-  - scripts/spec.ts
+  - .agents/skills/rw-spec/scripts/spec.ts
   - specs/spec-template.yaml
   - justfile
 related: []

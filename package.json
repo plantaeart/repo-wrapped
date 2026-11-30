@@ -2,7 +2,7 @@
 	"name": "repo-wrapped-tooling",
 	"private": true,
 	"type": "module",
-	"description": "Root tooling only (the spec checker in scripts/). The apps have their own manifests.",
+	"description": "Root tooling only (the spec and plan tooling live in .agents/skills/*/scripts/). The apps have their own manifests.",
 	"devDependencies": {
 		"@types/node": "^24",
 		"vitest": "^3",

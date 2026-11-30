@@ -15,7 +15,7 @@ const subjects = (root: string, rule: string, git?: GitInfo) =>
 
 describe('skipped tests', () => {
 	const skipped = (call: string) =>
-		clean({ 'scripts/a.dev.spec.ts': `${call}('T-RW-DEV-001 loads none', () => {});\n` });
+		clean({ '.agents/skills/a.dev.spec.ts': `${call}('T-RW-DEV-001 loads none', () => {});\n` });
 
 	it('fail an implemented spec that names them, however they are skipped', () => {
 		for (const call of ['it.skip', 'test.skip', 'it.todo', 'test.fixme', 'xit', 'describe.skip'])
@@ -33,7 +33,7 @@ it('T-RW-DEV-002 runs', () => {});
 			tests: ['T-RW-DEV-001', 'T-RW-DEV-002']
 		}).replace('[T-RW-DEV-001]', '[T-RW-DEV-001] [T-RW-DEV-002]');
 		const found = checkProject(
-			clean({ 'scripts/a.dev.spec.ts': text, 'specs/api/S-RW-API-001.md': spec }),
+			clean({ '.agents/skills/a.dev.spec.ts': text, 'specs/api/S-RW-API-001.md': spec }),
 			OPTS
 		);
 		expect(found.filter((d) => d.rule === 'test-skipped').map((d) => d.message)).toEqual([
@@ -44,7 +44,7 @@ it('T-RW-DEV-002 runs', () => {});
 	it('are fine while the spec is only approved, and a live test is never flagged', () => {
 		const approved = clean({
 			'specs/api/S-RW-API-001.md': specText({ status: 'approved' }),
-			'scripts/a.dev.spec.ts': `it.skip('T-RW-DEV-001 loads none', () => {});\n`
+			'.agents/skills/a.dev.spec.ts': `it.skip('T-RW-DEV-001 loads none', () => {});\n`
 		});
 		expect(rules(approved)).toEqual([]);
 		expect(rules(clean())).toEqual([]);
@@ -55,7 +55,7 @@ describe('the generated index', () => {
 	it('does not change when a test moves inside its file (no line numbers in either file)', () => {
 		const root = clean();
 		const before = [renderIndex, renderTests].map((f) => f(loadProject(root, OPTS)));
-		writeFileSync(join(root, 'scripts/a.dev.spec.ts'), `\n\n// moved down\n${DEV_TEST}`);
+		writeFileSync(join(root, '.agents/skills/a.dev.spec.ts'), `\n\n// moved down\n${DEV_TEST}`);
 		expect([renderIndex, renderTests].map((f) => f(loadProject(root, OPTS)))).toEqual(before);
 	});
 
@@ -103,7 +103,7 @@ describe('the audit', () => {
 			'specs/api/S-RW-API-001.md': specText({ refs: ['docs/a.md', 'backend/internal/covered'] }),
 			'docs/a.md': '',
 			'docs/b.md': '',
-			'scripts/a.dev.spec.ts': DEV_TEST,
+			'.agents/skills/a.dev.spec.ts': DEV_TEST,
 			'backend/internal/covered/a.go': '',
 			'backend/internal/free/b.go': '',
 			'backend/internal/free/b_test.go': `it('plain', () => {});\n`,
@@ -125,7 +125,7 @@ describe('the audit', () => {
 			'specs/api/S-RW-API-001.md': specText({ refs: ['docs/a.md', 'backend/internal/covered'] }),
 			'docs/a.md': '',
 			'docs/b.md': '',
-			'scripts/a.dev.spec.ts': DEV_TEST,
+			'.agents/skills/a.dev.spec.ts': DEV_TEST,
 			'backend/internal/covered/a.go': '',
 			'backend/internal/free/b.go': ''
 		});
@@ -152,14 +152,14 @@ describe('the audit', () => {
 
 	it('warns when a ref changed after its spec, and not when it is older or the spec is not in git', () => {
 		const root = clean({
-			'specs/api/S-RW-API-001.md': specText({ refs: ['docs/a.md', 'scripts/a.dev.spec.ts'] })
+			'specs/api/S-RW-API-001.md': specText({ refs: ['docs/a.md', '.agents/skills/a.dev.spec.ts'] })
 		});
 		const git = (times: Record<string, number | undefined>): GitInfo => ({
 			lastChange: (path) => times[path]
 		});
 		const spec = 'specs/api/S-RW-API-001.md';
 		expect(
-			subjects(root, 'spec-drift', git({ [spec]: 100, 'docs/a.md': 200, 'scripts/a.dev.spec.ts': 50 }))
+			subjects(root, 'spec-drift', git({ [spec]: 100, 'docs/a.md': 200, '.agents/skills/a.dev.spec.ts': 50 }))
 		).toEqual(['S-RW-API-001']);
 		expect(subjects(root, 'spec-drift', git({ [spec]: 300, 'docs/a.md': 200 }))).toEqual([]);
 		expect(subjects(root, 'spec-drift', git({ 'docs/a.md': 200 }))).toEqual([]);
@@ -180,7 +180,7 @@ describe('the audit', () => {
 	it('reports the specs that still plan tests that do not exist', () => {
 		const root = clean({
 			'specs/api/S-RW-API-001.md': specText({ status: 'approved' }),
-			'scripts/a.dev.spec.ts': ''
+			'.agents/skills/a.dev.spec.ts': ''
 		});
 		expect(subjects(root, 'spec-planned')).toEqual(['S-RW-API-001']);
 		expect(subjects(clean(), 'spec-planned')).toEqual([]);
@@ -200,7 +200,7 @@ describe('the audit report', () => {
 		const root = project({
 			'specs/api/S-RW-API-001.md': specText({ refs: ['docs/a.md'] }),
 			'docs/a.md': '',
-			'scripts/a.dev.spec.ts': DEV_TEST,
+			'.agents/skills/a.dev.spec.ts': DEV_TEST,
 			'backend/internal/free/a.go': '',
 			'backend/internal/free/b.go': '',
 			'backend/internal/other/c.go': ''

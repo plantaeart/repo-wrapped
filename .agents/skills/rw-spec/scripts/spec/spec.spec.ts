@@ -171,27 +171,27 @@ describe('tombstones', () => {
 
 describe('test codes', () => {
 	it('fails an implemented spec whose test does not exist, but lets an approved one plan it', () => {
-		const noTest = clean({ 'scripts/a.dev.spec.ts': '' });
+		const noTest = clean({ '.agents/skills/a.dev.spec.ts': '' });
 		expect(rules(noTest)).toContain('test-missing');
 		const approved = clean({
-			'scripts/a.dev.spec.ts': '',
+			'.agents/skills/a.dev.spec.ts': '',
 			'specs/api/S-RW-API-001.md': specText({ status: 'approved' })
 		});
 		expect(rules(approved)).toEqual([]);
 	});
 
 	it('fails a code defined twice, in the wrong kind of file, or by no spec', () => {
-		const twice = clean({ 'scripts/b.dev.spec.ts': DEV_TEST });
+		const twice = clean({ '.agents/skills/b.dev.spec.ts': DEV_TEST });
 		expect(rules(twice)).toContain('test-duplicate');
 		const wrongKind = clean({ 'frontend/src/c.test.ts': `it('T-RW-DEV-007 x', () => {});` });
 		expect(rules(wrongKind)).toContain('test-kind');
-		const orphan = clean({ 'scripts/d.dev.spec.ts': `it('T-RW-DEV-008 x', () => {});` });
+		const orphan = clean({ '.agents/skills/d.dev.spec.ts': `it('T-RW-DEV-008 x', () => {});` });
 		expect(rules(orphan)).toContain('test-orphan');
 	});
 
 	it('counts a code only when it starts a string (a comment or prose mentioning it is not a test)', () => {
 		const root = clean({
-			'scripts/a.dev.spec.ts': `// see T-RW-DEV-050\nit('T-RW-DEV-001 loads none', () => {}); const s = 'covers T-RW-DEV-051';`
+			'.agents/skills/a.dev.spec.ts': `// see T-RW-DEV-050\nit('T-RW-DEV-001 loads none', () => {}); const s = 'covers T-RW-DEV-051';`
 		});
 		expect(rules(root)).toEqual([]);
 	});
@@ -209,7 +209,7 @@ describe('the index', () => {
 		expect(index).not.toContain('docs/a.md');
 		expect(index).toContain('TESTS.md');
 		const map = renderTests(project);
-		expect(map).toMatch(/T-RW-DEV-001.*scripts\/a\.dev\.spec\.ts.*S-RW-API-001/);
+		expect(map).toMatch(/T-RW-DEV-001.*\.agents\/skills\/a\.dev\.spec\.ts.*S-RW-API-001/);
 		expect(renderTests(loadProject(root, { errorKeys: KEYS }))).toBe(map);
 	});
 
@@ -217,7 +217,7 @@ describe('the index', () => {
 		const many = Array.from({ length: 100 }, (_, i) => `it('T-RW-DEV-${200 + i} x', () => {});`);
 		const small = renderIndex(loadProject(clean(), { errorKeys: KEYS }));
 		const big = renderIndex(
-			loadProject(clean({ 'scripts/b.dev.spec.ts': many.join('\n') }), { errorKeys: KEYS })
+			loadProject(clean({ '.agents/skills/b.dev.spec.ts': many.join('\n') }), { errorKeys: KEYS })
 		);
 		expect(big.length - small.length).toBeLessThan(80); // only the "Test codes in titles" counts change
 	});
@@ -266,7 +266,7 @@ describe('commands', () => {
 
 	it('refuses implemented while the tests are missing, and leaves the file unchanged', () => {
 		const root = clean({
-			'scripts/a.dev.spec.ts': '',
+			'.agents/skills/a.dev.spec.ts': '',
 			'specs/api/S-RW-API-001.md': specText({ status: 'approved' })
 		});
 		const before = readFileSync(join(root, 'specs/api/S-RW-API-001.md'), 'utf8');

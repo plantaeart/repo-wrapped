@@ -21,7 +21,7 @@ Reference: copy the depth and structure of the templates in `templates/`.
    - `02-decisions.md`: every grill question with the answer ("Owner: ..."), then derived decisions `D-n` with their Why.
    - `03-plan.md`: conventions once; per phase: specs, spec updates, tests first (code → test file; existing test files when they exist, new ones marked new), numbered steps naming files/symbols/enums/constants/i18n/docs/CHANGELOG, a smoke test the owner runs in the local dev stack; appendix for any model text or data the specs need (built-in texts, lists).
    - `04-spec-updates.md`: table phase | spec | change | new tests; then the docs to update.
-   - `specs/<type dir>/S-RW-<TYPE>-NNN.md`: one per capability, `status: draft`, the full shape of `specs/spec-template.yaml` (Intent, Rules, Invariants, Acceptance, Decisions, Out of scope; no Errors section unless the i18n keys already exist).
+   - `specs/S-RW-<TYPE>-NNN.md` (flat, no type folders; they get their `specs/<type dir>/` when moved to the repo): one per capability, `status: draft`, the full shape of `specs/spec-template.yaml` (Intent, Rules, Invariants, Acceptance, Decisions, Out of scope; no Errors section unless the error keys already exist in the code).
 6. **Self-check** (below), then **hand-over**: what was written, the check result, open risks. No commit (AGENTS.md).
 
 ## Codes
@@ -51,3 +51,9 @@ Follow skill `rw-spec` ("Writing rules") strictly: one capability per spec (3-10
 - Write product code, tests or files in `specs/` (the implementer moves all drafts there at once, still `draft`, so every `related` code exists; then accepts and implements them phase by phase).
 - Leave a decision for the implementer to guess: either decided (in a spec) or explicitly out of scope.
 - Copy the conversation; write what was decided.
+
+## In this repository
+
+A plan is `plans/` itself, not `plans/<feature>/`: `README.md`, `STATUS.md` (the status table, managed by `just plan`, rules S-RW-DEV-006), `analysis.md`, `decisions.md`, `spec-updates.md`, `appendix.md`, and **one folder per step** `plans/NN-<step>/` holding `plan.md` and `specs/` (that step's draft specs). Wherever this skill says `01-analysis.md`, `02-decisions.md`, `03-plan.md`, `04-spec-updates.md`, read those names; per-step content goes in the step folder. The self-check always runs on all steps together: `bash .agents/skills/rw-delegation-plan/scripts/check-plan-specs.sh`.
+
+The status table is managed by `just plan` (`.agents/skills/rw-delegation-plan/scripts/plan.ts`, spec S-RW-DEV-006): `just plan next` to pick the step, `start`, `review`, `done --commit <sha>`, `check`. Agents never edit the table by hand.

@@ -18,9 +18,9 @@ title). The rules are in `specs/spec-template.yaml`; the method is in the `rw-sp
 | JOB | 0 | 0 | 0 | 0 | 0 | 0 |
 | WEB | 0 | 0 | 0 | 0 | 0 | 0 |
 | UI | 0 | 0 | 0 | 0 | 0 | 0 |
-| DEV | 0 | 0 | 1 | 0 | 0 | 1 |
+| DEV | 0 | 0 | 2 | 0 | 0 | 2 |
 
-Test codes in titles: GO 0, WEB 0, DEV 3. Test files carrying at least one: 1 of 1.
+Test codes in titles: GO 0, WEB 0, DEV 9. Test files carrying at least one: 2 of 2.
 
 ## DEV
 
@@ -29,3 +29,4 @@ Developer workflow - nix, just, lint rules, the spec tooling itself.
 | Code | Title | Status | Summary |
 | --- | --- | --- | --- |
 | `S-RW-DEV-001` | One command validates every spec, test code and generated index | implemented | just spec check fails on a missing or orphan test code, a malformed spec or a stale index; it prints ok and exits 0 otherwise. |
+| `S-RW-DEV-006` | A status table tracks every plan step and just plan updates it | implemented | plans/STATUS.md lists every step; just plan moves a step along todo, in-progress, review, done, and checks it against folders and specs. |

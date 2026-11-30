@@ -18,7 +18,7 @@ import {
 import { gitInfo } from './spec/git.ts';
 import { walk } from './spec/tests.ts';
 
-const root = join(import.meta.dirname, '..');
+const root = join(import.meta.dirname, '../../../..');
 
 const USAGE = `usage: just spec <command>
   check                              validate every spec, test code and the generated files (exit 1 on any error)

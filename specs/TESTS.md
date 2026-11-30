@@ -4,6 +4,12 @@
 
 | Test | Defined in | Spec |
 | --- | --- | --- |
-| `T-RW-DEV-001` | `scripts/spec/gate.dev.spec.ts` | `S-RW-DEV-001` |
-| `T-RW-DEV-002` | `scripts/spec/gate.dev.spec.ts` | `S-RW-DEV-001` |
-| `T-RW-DEV-003` | `scripts/spec/gate.dev.spec.ts` | `S-RW-DEV-001` |
+| `T-RW-DEV-001` | `.agents/skills/rw-spec/scripts/spec/gate.dev.spec.ts` | `S-RW-DEV-001` |
+| `T-RW-DEV-002` | `.agents/skills/rw-spec/scripts/spec/gate.dev.spec.ts` | `S-RW-DEV-001` |
+| `T-RW-DEV-003` | `.agents/skills/rw-spec/scripts/spec/gate.dev.spec.ts` | `S-RW-DEV-001` |
+| `T-RW-DEV-013` | `.agents/skills/rw-delegation-plan/scripts/plan/plan.dev.spec.ts` | `S-RW-DEV-006` |
+| `T-RW-DEV-014` | `.agents/skills/rw-delegation-plan/scripts/plan/plan.dev.spec.ts` | `S-RW-DEV-006` |
+| `T-RW-DEV-015` | `.agents/skills/rw-delegation-plan/scripts/plan/plan.dev.spec.ts` | `S-RW-DEV-006` |
+| `T-RW-DEV-016` | `.agents/skills/rw-delegation-plan/scripts/plan/plan.dev.spec.ts` | `S-RW-DEV-006` |
+| `T-RW-DEV-017` | `.agents/skills/rw-delegation-plan/scripts/plan/plan.dev.spec.ts` | `S-RW-DEV-006` |
+| `T-RW-DEV-018` | `.agents/skills/rw-delegation-plan/scripts/plan/plan.dev.spec.ts` | `S-RW-DEV-006` |

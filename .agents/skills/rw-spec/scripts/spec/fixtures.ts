@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { checkProject } from './check.ts';
 
-export const REAL_TEMPLATE = join(import.meta.dirname, '../../specs/spec-template.yaml');
+export const REAL_TEMPLATE = join(import.meta.dirname, '../../../../../specs/spec-template.yaml');
 export const KEYS = new Set(['repo.url.unsupported']);
 export const OPTS = { errorKeys: KEYS };
 
@@ -78,7 +78,7 @@ export const clean = (extra: Record<string, string> = {}) =>
 	project({
 		'specs/api/S-RW-API-001.md': specText(),
 		'docs/a.md': '# a\n',
-		'scripts/a.dev.spec.ts': DEV_TEST,
+		'.agents/skills/a.dev.spec.ts': DEV_TEST,
 		...extra
 	});
 

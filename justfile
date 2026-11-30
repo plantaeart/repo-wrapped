@@ -5,6 +5,11 @@ set positional-arguments
 default:
     @just --list --unsorted
 
+# Install dependencies (root tooling, and the frontend once it exists): the first command of a fresh clone
+setup:
+    bun install --frozen-lockfile
+    if [ -d frontend ]; then cd frontend && bun install --frozen-lockfile; fi
+
 # Project map for agents
 context:
     bash .agents/skills/app-context/scripts/app-context.sh
@@ -15,11 +20,15 @@ verify:
 
 # Spec-driven development (specs/): check | index | new <TYPE> "<title>" | next-test <KIND> | show <code> | impact [path...] | status <code> <status> | remove <code> --reason "..."
 spec *args:
-    node scripts/spec.ts "$@"
+    node .agents/skills/rw-spec/scripts/spec.ts "$@"
 
 # Spec tooling tests (vitest)
 test-dev:
     bunx vitest --run
+
+# Plan status (plans/STATUS.md): status | next | start <n> | review <n> | reopen <n> | done <n> --commit <sha> | check
+plan *args:
+    node .agents/skills/rw-delegation-plan/scripts/plan.ts "$@"
 
 # Lint everything that exists
 lint: lint-go lint-web

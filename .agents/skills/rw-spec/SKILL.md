@@ -11,10 +11,10 @@ The spec is the source of truth of what Repo Wrapped does; the code and the test
 
 | What                             | Where                                                                                                                                              |
 | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The rules every spec must follow | `specs/spec-template.yaml` (types, statuses, sections, test kinds; validated by `scripts/spec/template.ts`). Change it there, never in the checker |
+| The rules every spec must follow | `specs/spec-template.yaml` (types, statuses, sections, test kinds; validated by `.agents/skills/rw-spec/scripts/spec/template.ts`). Change it there, never in the checker |
 | A spec                           | `specs/<type dir>/S-RW-<TYPE>-NNN.md`: YAML frontmatter + fixed sections                                                                          |
 | The generated summary            | `specs/INDEX.md` (one row per spec) and `specs/TESTS.md` (every test code); never edit: `just spec index`                                          |
-| The tooling                      | `scripts/spec.ts`, `scripts/spec/*` (specs beside it); `just spec <command>`                                                                       |
+| The tooling                      | `scripts/spec.ts`, `scripts/spec/*` in this skill's folder (`.agents/skills/rw-spec/scripts/`, specs beside it); `just spec <command>`                                                                       |
 | The concept doc                  | `docs/spec-driven.md`                                                                                                                              |
 
 Types: API, DOMAIN, PROVIDER, ANALYSIS, JOB, WEB, UI, DEV (the list and what each covers is in the template). One spec = one capability (3 to 10 rules), not one rule and not a whole feature area.
@@ -91,7 +91,7 @@ Move with `just spec status <code> <status>`: it refuses a transition the templa
 
 ## Test codes
 
-`T-RW-<GO|WEB|DEV>-NNN` opens a test title: Go `t.Run("T-RW-GO-014 refuses an unknown host", ...)`, web `it('T-RW-WEB-004 shows the first slide', ...)`. GO = `*_test.go` under `backend/`, WEB = `*.test.ts(x)` under `frontend/src/`, DEV = `*.spec.ts` under `scripts/` (the spec tooling). `just spec next-test <KIND>` prints the next free code. A code is defined once; a test that carries a code must be named by a spec (an orphan code fails the check); tests without a code are fine. A code in a comment or in the middle of a string other than the title is only a mention.
+`T-RW-<GO|WEB|DEV>-NNN` opens a test title: Go `t.Run("T-RW-GO-014 refuses an unknown host", ...)`, web `it('T-RW-WEB-004 shows the first slide', ...)`. GO = `*_test.go` under `backend/`, WEB = `*.test.ts(x)` under `frontend/src/`, DEV = `*.dev.spec.ts` under `.agents/skills/*/scripts/` (the tooling of the skills). `just spec next-test <KIND>` prints the next free code. A code is defined once; a test that carries a code must be named by a spec (an orphan code fails the check); tests without a code are fine. A code in a comment or in the middle of a string other than the title is only a mention.
 
 ## Flows
 

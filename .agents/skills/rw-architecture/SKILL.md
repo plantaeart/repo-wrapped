@@ -39,3 +39,7 @@ frontend/src/shared/{enums,constants,i18n,ui}            cross-feature code; fea
 ## Go vs FastAPI (summary; the full page lands with the docs step)
 
 Validation + OpenAPI: automatic from Pydantic vs explicit decode/validate + a hand-written contract. DI: `Depends()` vs constructors in `main`. Concurrency: event loop vs goroutines + `context`. Errors: exceptions vs returned values. Deploy: interpreter vs one static binary.
+
+## Scripts (where checks live)
+
+A script that serves a skill lives in that skill's `scripts/` folder, with its tests (`*.dev.spec.ts`, kind DEV): this skill owns the structure checks (`scripts/onetype/` for the web one-type-per-file check, `scripts/contract/` for the generated API types, `scripts/docker/` for the Dockerfile rules). The Go one-type checker is the exception: it is Go code, so it is a tool of the Go module (`backend/tools/onetype`).

@@ -1,5 +1,5 @@
 # The rules every spec in specs/ must follow. `just spec check` validates the specs against this file (and this file
-# against its own schema, scripts/spec/template.ts). Change it here, never in the checker: types, statuses, sections
+# against its own schema, .agents/skills/rw-spec/scripts/spec/template.ts). Change it here, never in the checker: types, statuses, sections
 # and test kinds are data. Guide: the rw-spec skill.
 
 version: 1
@@ -63,7 +63,7 @@ testCode:
       suffix: .test.ts
     DEV:
       description: spec tooling tests (vitest)
-      roots: [scripts]
+      roots: [.agents/skills]
       suffix: .dev.spec.ts
 
 frontmatter:

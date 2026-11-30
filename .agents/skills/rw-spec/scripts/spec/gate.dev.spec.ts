@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { checkProject } from './check.ts';
 import { MISSING_CODE, clean, specText } from './fixtures.ts';
 
-const REPO_ROOT = join(import.meta.dirname, '../..');
+const REPO_ROOT = join(import.meta.dirname, '../../../../..');
 const NO_KEYS = { errorKeys: new Set<string>() };
 
 describe('the spec gate', () => {
@@ -19,7 +19,7 @@ describe('the spec gate', () => {
 	});
 
 	it('T-RW-DEV-003 fails a test that carries a code no spec names', () => {
-		const root = clean({ 'scripts/orphan.dev.spec.ts': `it('${MISSING_CODE} x', () => {});` });
+		const root = clean({ '.agents/skills/orphan.dev.spec.ts': `it('${MISSING_CODE} x', () => {});` });
 		expect(checkProject(root, NO_KEYS).map((d) => d.rule)).toContain('test-orphan');
 	});
 });
