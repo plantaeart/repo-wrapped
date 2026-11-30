@@ -1,7 +1,11 @@
 import styles from '@/features/wrapped/components/PlayerControls.module.css';
-import { ButtonType } from '@/shared/constants/htmlAttributes';
 import { useTranslate } from '@/shared/i18n/useTranslate';
+import { BaseButton } from '@/shared/ui/base/BaseButton';
+import { BaseButtonVariant } from '@/shared/ui/base/baseButtonVariant';
+import { BaseIcon } from '@/shared/ui/base/BaseIcon';
+import { IconName } from '@/shared/ui/base/iconName';
 
+/** Icon buttons in a glass bar; each is named by the messages for assistive technology. */
 export function PlayerControls({
 	paused,
 	isLast,
@@ -22,23 +26,31 @@ export function PlayerControls({
 	const t = useTranslate();
 	return (
 		<div className={styles.controls}>
-			<button type={ButtonType.BUTTON} onClick={onPrevious}>
-				{t('player.previous')}
-			</button>
-			<button type={ButtonType.BUTTON} onClick={onTogglePause}>
-				{t(paused ? 'player.resume' : 'player.pause')}
-			</button>
-			<button type={ButtonType.BUTTON} onClick={onNext}>
-				{t('player.next')}
-			</button>
+			<BaseButton
+				variant={BaseButtonVariant.ICON}
+				label={t('player.previous')}
+				onClick={onPrevious}
+			>
+				<BaseIcon name={IconName.PREVIOUS} />
+			</BaseButton>
+			<BaseButton
+				variant={BaseButtonVariant.ICON}
+				label={t(paused ? 'player.resume' : 'player.pause')}
+				onClick={onTogglePause}
+			>
+				<BaseIcon name={paused ? IconName.PLAY : IconName.PAUSE} />
+			</BaseButton>
+			<BaseButton variant={BaseButtonVariant.ICON} label={t('player.next')} onClick={onNext}>
+				<BaseIcon name={IconName.NEXT} />
+			</BaseButton>
 			{isLast && (
-				<button type={ButtonType.BUTTON} onClick={onReplay}>
-					{t('player.replay')}
-				</button>
+				<BaseButton variant={BaseButtonVariant.ICON} label={t('player.replay')} onClick={onReplay}>
+					<BaseIcon name={IconName.REPLAY} />
+				</BaseButton>
 			)}
-			<button type={ButtonType.BUTTON} onClick={onClose}>
-				{t('player.close')}
-			</button>
+			<BaseButton variant={BaseButtonVariant.ICON} label={t('player.close')} onClick={onClose}>
+				<BaseIcon name={IconName.CLOSE} />
+			</BaseButton>
 		</div>
 	);
 }

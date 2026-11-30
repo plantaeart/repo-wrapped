@@ -17,10 +17,10 @@ title). The rules are in `specs/spec-template.yaml`; the method is in the `rw-sp
 | ANALYSIS | 0 | 0 | 5 | 0 | 0 | 5 |
 | JOB | 0 | 0 | 4 | 0 | 0 | 4 |
 | WEB | 0 | 0 | 7 | 0 | 0 | 7 |
-| UI | 0 | 0 | 10 | 0 | 0 | 10 |
+| UI | 0 | 0 | 12 | 0 | 0 | 12 |
 | DEV | 0 | 0 | 6 | 0 | 0 | 6 |
 
-Test codes in titles: GO 138, WEB 86, DEV 15. Test files carrying at least one: 83 of 95.
+Test codes in titles: GO 138, WEB 93, DEV 15. Test files carrying at least one: 84 of 96.
 
 ## API
 
@@ -111,6 +111,8 @@ Slides, animation, layout, accessibility, messages.
 | `S-RW-UI-008` | The animated git-graph background is decorative and calm | implemented | Branches and commit dots animate slowly behind the page; hidden from assistive tech, still on reduced motion, paused when hidden. |
 | `S-RW-UI-009` | The home hero presents the product | implemented | The home page opens with one headline whose last word is the accent, three feature pills and a static line of what the story holds. |
 | `S-RW-UI-010` | The search bar loads a repository, picks a contributor and starts | implemented | One bar holds the URL, the contributor select and the Wrap it button; the token lives in a modal that opens when GitHub needs it. |
+| `S-RW-UI-011` | The player controls are icon buttons with accessible names | implemented | Previous, pause or resume, next, replay and close are icon BaseButtons in a glass bar, each named for assistive technology. |
+| `S-RW-UI-012` | The wrapped loading and failure screens are labelled panels | implemented | Progress and failure screens are labelled BasePanels over the animated background, with no raw job id as title. |
 
 ## DEV
 

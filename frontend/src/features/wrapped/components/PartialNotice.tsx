@@ -1,7 +1,12 @@
 import styles from '@/features/wrapped/components/PartialNotice.module.css';
 import { useTranslate } from '@/shared/i18n/useTranslate';
+import { BaseChip } from '@/shared/ui/base/BaseChip';
 
 export function PartialNotice() {
 	const t = useTranslate();
-	return <p className={styles.notice}>{t('wrapped.partial')}</p>;
+	return (
+		<div className={styles.notice}>
+			<BaseChip>{t('wrapped.partial')}</BaseChip>
+		</div>
+	);
 }

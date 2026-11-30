@@ -243,3 +243,10 @@
 | `T-RW-WEB-084` | `frontend/src/features/home/components/RepoSearchBar.test.tsx` | `S-RW-UI-010` |
 | `T-RW-WEB-085` | `frontend/src/features/home/components/RepoSearchBar.test.tsx` | `S-RW-UI-010` |
 | `T-RW-WEB-086` | `frontend/src/features/home/components/RepoSearchBar.test.tsx` | `S-RW-UI-010` |
+| `T-RW-WEB-087` | `frontend/src/features/wrapped/components/PlayerControls.test.tsx` | `S-RW-UI-011` |
+| `T-RW-WEB-088` | `frontend/src/features/wrapped/components/PlayerControls.test.tsx` | `S-RW-UI-011` |
+| `T-RW-WEB-089` | `frontend/src/features/wrapped/components/PlayerControls.test.tsx` | `S-RW-UI-011` |
+| `T-RW-WEB-090` | `frontend/src/features/wrapped/components/WrappedPage.test.tsx` | `S-RW-UI-012` |
+| `T-RW-WEB-091` | `frontend/src/features/wrapped/components/WrappedPage.test.tsx` | `S-RW-UI-012` |
+| `T-RW-WEB-092` | `frontend/src/features/wrapped/components/WrappedPage.test.tsx` | `S-RW-UI-012` |
+| `T-RW-WEB-093` | `frontend/src/features/wrapped/components/WrappedPage.test.tsx` | `S-RW-UI-012` |

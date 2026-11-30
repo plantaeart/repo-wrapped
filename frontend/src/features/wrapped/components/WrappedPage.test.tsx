@@ -1,4 +1,4 @@
-import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import { StrictMode } from 'react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -72,6 +72,47 @@ describe('WrappedPage', () => {
 		mount();
 		emit(JobEventType.RESULT, { result: wrappedFixture(false) });
 		expect(screen.queryByText(messages.wrapped.partial)).not.toBeInTheDocument();
+	});
+
+	it('T-RW-WEB-090 announces the stage and the counter in a status panel', () => {
+		mount();
+		emit(JobEventType.PROGRESS, { stage: 'commits', count: 200 });
+		const status = screen.getByRole('status');
+		expect(status).toHaveTextContent(messages.stage.commits);
+		expect(status).toHaveTextContent('200');
+	});
+
+	it('T-RW-WEB-091 announces the failure and the way home in an alert panel', () => {
+		mount();
+		emit(JobEventType.FAILED, { failure: { code: ErrorCode.REPO_NOT_FOUND, message: 'gone' } });
+		const alert = screen.getByRole('alert');
+		expect(alert).toHaveTextContent(messages.problem.repo.notFound);
+		expect(
+			within(alert).getByRole('link', { name: messages.wrapped.backHome })
+		).toBeInTheDocument();
+	});
+
+	it('T-RW-WEB-092 does not use the raw job id as a heading while the job runs', () => {
+		mount();
+		expect(screen.queryByRole('heading', { name: /abc/ })).not.toBeInTheDocument();
+		expect(
+			screen.getByRole('heading', { name: messages.wrapped.progressTitle })
+		).toBeInTheDocument();
+	});
+
+	it('T-RW-WEB-093 shows the animated background while running or failed, not while the story plays', () => {
+		const background = (view: ReturnType<typeof mount>) =>
+			view.container.querySelector('svg[data-animation]');
+		const running = mount();
+		expect(background(running)).not.toBeNull();
+		emit(JobEventType.FAILED, { failure: { code: ErrorCode.REPO_NOT_FOUND, message: 'gone' } });
+		expect(background(running)).not.toBeNull();
+		running.unmount();
+
+		sources = [];
+		const done = mount();
+		emit(JobEventType.RESULT, { result: wrappedFixture(false) });
+		expect(background(done)).toBeNull();
 	});
 
 	it('T-RW-WEB-032 sends a DELETE when a running job page is left', async () => {

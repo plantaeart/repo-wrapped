@@ -4,11 +4,11 @@ Paste a repository URL, get an animated "Wrapped" story of its highlights: the w
 
 | Home | Contributors | Story |
 | ---- | ------------ | ----- |
-| ![Home page](docs/screenshots/home.png) | ![Contributor picker](docs/screenshots/contributors.png) | ![Busiest day slide](docs/screenshots/story-busiest-day.png) |
+| ![Home page](docs/screenshots/home.png) | ![Contributor picker](docs/screenshots/contributors.png) | ![Longest streak slide](docs/screenshots/story-longest-streak.png) |
 
-The story also shows the top contributors, the activity clock (below), the longest streak, the biggest commit, pull requests and languages.
+The story also shows the overview, the top contributors, the busiest day, the activity clock, pull requests and languages.
 
-![Activity clock slide](docs/screenshots/story-activity-clock.png)
+![Biggest commit slide](docs/screenshots/story-biggest-commit.png)
 
 ## Quick start
 

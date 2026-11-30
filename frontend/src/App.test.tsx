@@ -27,7 +27,9 @@ describe('App routes', () => {
 	it('T-RW-WEB-002 gives the id to the wrapped page', () => {
 		vi.stubGlobal('EventSource', FakeEventSource);
 		renderAt('/wrapped/abc');
-		expect(screen.getByRole('heading', { name: 'Wrapped abc' })).toBeInTheDocument();
+		expect(
+			screen.getByRole('heading', { name: messages.wrapped.progressTitle })
+		).toBeInTheDocument();
 	});
 
 	it('T-RW-WEB-003 shows the not-found text and a home link', () => {

@@ -76,7 +76,8 @@ export const messages = {
 		}
 	},
 	wrapped: {
-		title: 'Wrapped {id}',
+		progressTitle: 'Wrapping your repository',
+		failureTitle: 'We could not wrap this repository',
 		backHome: 'Back to home',
 		partial: 'Only the most recent activity was analysed.'
 	},
