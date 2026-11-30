@@ -12,6 +12,7 @@
 | `T-RW-DEV-006` | `.agents/skills/rw-architecture/scripts/onetype/web.dev.spec.ts` | `S-RW-DEV-004` |
 | `T-RW-DEV-007` | `.agents/skills/rw-architecture/scripts/onetype/web.dev.spec.ts` | `S-RW-DEV-004` |
 | `T-RW-DEV-008` | `.agents/skills/rw-architecture/scripts/contract/schemaFresh.dev.spec.ts` | `S-RW-WEB-002` |
+| `T-RW-DEV-009` | `.agents/skills/rw-architecture/scripts/docker/dockerfile.dev.spec.ts` | `S-RW-DEV-005` |
 | `T-RW-DEV-013` | `.agents/skills/rw-delegation-plan/scripts/plan/plan.dev.spec.ts` | `S-RW-DEV-006` |
 | `T-RW-DEV-014` | `.agents/skills/rw-delegation-plan/scripts/plan/plan.dev.spec.ts` | `S-RW-DEV-006` |
 | `T-RW-DEV-015` | `.agents/skills/rw-delegation-plan/scripts/plan/plan.dev.spec.ts` | `S-RW-DEV-006` |
@@ -147,6 +148,15 @@
 | `T-RW-GO-127` | `backend/internal/adapter/httpapi/get_job_handler_test.go` | `S-RW-API-006` |
 | `T-RW-GO-128` | `backend/internal/adapter/httpapi/cancel_job_handler_test.go` | `S-RW-API-006` |
 | `T-RW-GO-129` | `backend/internal/adapter/httpapi/cancel_job_handler_test.go` | `S-RW-API-006` |
+| `T-RW-GO-130` | `backend/internal/adapter/httpapi/static_handler_test.go` | `S-RW-API-005` |
+| `T-RW-GO-131` | `backend/internal/adapter/httpapi/static_handler_test.go` | `S-RW-API-005` |
+| `T-RW-GO-132` | `backend/internal/adapter/httpapi/static_handler_test.go` | `S-RW-API-005` |
+| `T-RW-GO-133` | `backend/internal/adapter/httpapi/static_handler_test.go` | `S-RW-API-005` |
+| `T-RW-GO-134` | `backend/internal/adapter/httpapi/static_handler_test.go` | `S-RW-API-005` |
+| `T-RW-GO-135` | `backend/internal/adapter/httpapi/static_handler_test.go` | `S-RW-API-005` |
+| `T-RW-GO-136` | `backend/cmd/server/healthcheck_test.go` | `S-RW-DEV-005` |
+| `T-RW-GO-137` | `backend/cmd/server/healthcheck_test.go` | `S-RW-DEV-005` |
+| `T-RW-GO-138` | `backend/cmd/server/healthcheck_test.go` | `S-RW-DEV-005` |
 | `T-RW-WEB-001` | `frontend/src/App.test.tsx` | `S-RW-WEB-001` |
 | `T-RW-WEB-002` | `frontend/src/App.test.tsx` | `S-RW-WEB-001` |
 | `T-RW-WEB-003` | `frontend/src/App.test.tsx` | `S-RW-WEB-001` |

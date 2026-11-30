@@ -23,6 +23,13 @@ import (
 )
 
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == constants.CommandHealthcheck {
+		if err := healthcheck(context.Background(), os.Getenv); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		return
+	}
 	if err := run(context.Background(), os.Getenv, os.Stderr); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
@@ -55,6 +62,13 @@ func run(ctx context.Context, getenv func(string) string, stderr io.Writer) erro
 		Logger:    logger,
 	})
 
+	var static http.Handler // nil: API only
+	if cfg.StaticDir != "" {
+		if static, err = httpapi.NewStaticHandler(cfg.StaticDir); err != nil {
+			return err
+		}
+	}
+
 	ctx, stop := signal.NotifyContext(ctx, os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
@@ -64,7 +78,7 @@ func run(ctx context.Context, getenv func(string) string, stderr io.Writer) erro
 	}
 	logger.Info("listening", "addr", ln.Addr().String())
 
-	server := httpapi.NewServer(ln, httpapi.NewRouter(routes, logger), logger)
+	server := httpapi.NewServer(ln, httpapi.NewRouter(routes, static, logger), logger)
 	// An open event stream would hold the server shutdown: cancelling the jobs ends their streams.
 	server.OnShutdown(func() { _ = stopJobs(ctx, runner) })
 	if err := server.Run(ctx); err != nil {

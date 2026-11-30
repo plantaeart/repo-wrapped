@@ -96,7 +96,7 @@ func newAPI(t *testing.T, capacity int) *api {
 		Logger:    logger,
 	}
 	return &api{
-		handler: httpapi.NewRouter(httpapi.Routes(deps), logger),
+		handler: httpapi.NewRouter(httpapi.Routes(deps), nil, logger),
 		deps:    deps, store: store, provider: provider, clock: clock, logs: logs,
 	}
 }

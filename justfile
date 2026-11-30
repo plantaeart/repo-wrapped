@@ -81,3 +81,19 @@ fmt:
 # Regenerate the web API types from backend/api/openapi.yaml (committed; the contract dev spec checks they are fresh)
 gen-api:
     bunx openapi-typescript backend/api/openapi.yaml -o frontend/src/shared/api/schema.d.ts
+
+# Build the Docker image
+docker-build:
+    docker build -t repo-wrapped:dev .
+
+# Run the image on :8080 (GitHub token from the environment or the gh CLI)
+docker-run:
+    docker run --rm -p 8080:8080 -e GITHUB_TOKEN="${GITHUB_TOKEN:-$(gh auth token)}" repo-wrapped:dev
+
+# Start the compose stack
+docker-up:
+    docker compose up --build -d
+
+# Stop the compose stack
+docker-down:
+    docker compose down

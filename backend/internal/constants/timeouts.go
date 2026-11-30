@@ -10,4 +10,6 @@ const (
 	IdleTimeout       = 60 * time.Second
 	ShutdownTimeout   = 10 * time.Second
 	HeartbeatInterval = 15 * time.Second
+
+	HealthcheckTimeout = 3 * time.Second
 )

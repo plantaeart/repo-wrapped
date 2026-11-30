@@ -19,7 +19,7 @@ func TestRecoverMiddleware(t *testing.T) {
 			Pattern: "/boom",
 			Handler: http.HandlerFunc(func(http.ResponseWriter, *http.Request) { panic(secret) }),
 		})
-		router := httpapi.NewRouter(routes, slog.New(slog.DiscardHandler))
+		router := httpapi.NewRouter(routes, nil, slog.New(slog.DiscardHandler))
 
 		for range 2 {
 			rec := httptest.NewRecorder()

@@ -14,7 +14,7 @@ import (
 func TestLogMiddleware(t *testing.T) {
 	t.Run("T-RW-GO-017 the log holds neither headers nor body", func(t *testing.T) {
 		var buf bytes.Buffer
-		router := httpapi.NewRouter(httpapi.Routes(httpapi.Deps{}), slog.New(slog.NewTextHandler(&buf, nil)))
+		router := httpapi.NewRouter(httpapi.Routes(httpapi.Deps{}), nil, slog.New(slog.NewTextHandler(&buf, nil)))
 
 		req := newRequest(t, http.MethodPost, "/api/v1/health", strings.NewReader("body-secret"))
 		req.Header.Set("Authorization", "Bearer auth-secret")

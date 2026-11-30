@@ -1,0 +1,8 @@
+node_modules
+.git
+plans
+.direnv
+backend/bin
+frontend/dist
+specs
+scripts

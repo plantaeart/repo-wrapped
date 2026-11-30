@@ -18,7 +18,7 @@ func newRequest(t testing.TB, method, target string, body io.Reader) *http.Reque
 }
 
 func newTestRouter() http.Handler {
-	return httpapi.NewRouter(httpapi.Routes(httpapi.Deps{}), slog.New(slog.DiscardHandler))
+	return httpapi.NewRouter(httpapi.Routes(httpapi.Deps{}), nil, slog.New(slog.DiscardHandler))
 }
 
 func decodeProblem(t *testing.T, rec *httptest.ResponseRecorder) httpapi.Problem {

@@ -11,16 +11,16 @@ title). The rules are in `specs/spec-template.yaml`; the method is in the `rw-sp
 
 | Type | draft | approved | implemented | deprecated | removed | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| API | 0 | 0 | 5 | 0 | 0 | 5 |
+| API | 0 | 0 | 6 | 0 | 0 | 6 |
 | DOMAIN | 0 | 0 | 2 | 0 | 0 | 2 |
 | PROVIDER | 0 | 0 | 7 | 0 | 0 | 7 |
 | ANALYSIS | 0 | 0 | 5 | 0 | 0 | 5 |
 | JOB | 0 | 0 | 4 | 0 | 0 | 4 |
 | WEB | 0 | 0 | 7 | 0 | 0 | 7 |
 | UI | 0 | 0 | 4 | 0 | 0 | 4 |
-| DEV | 0 | 0 | 5 | 0 | 0 | 5 |
+| DEV | 0 | 0 | 6 | 0 | 0 | 6 |
 
-Test codes in titles: GO 129, WEB 56, DEV 14. Test files carrying at least one: 71 of 83.
+Test codes in titles: GO 138, WEB 56, DEV 15. Test files carrying at least one: 74 of 86.
 
 ## API
 
@@ -32,6 +32,7 @@ HTTP endpoints and event streams (SSE) - shapes, status codes, validation, error
 | `S-RW-API-002` | POST /api/v1/wrapped validates the request and starts a job | implemented | A valid body gives 202 with the job id and a Location; invalid JSON, a bad URL, a bad login or a big body get a stable problem code. |
 | `S-RW-API-003` | GET /api/v1/repos/contributors lists the top contributors of a repo | implemented | Takes a repo URL, returns the most active contributors, and maps every provider failure to a stable status and code. |
 | `S-RW-API-004` | The OpenAPI contract matches the routes and carries every error code | implemented | backend/api/openapi.yaml lists exactly the registered routes; a Go test fails on a missing, extra or undocumented-code route. |
+| `S-RW-API-005` | The server serves the built frontend with a single-page fallback | implemented | With RW_STATIC_DIR set, the server serves the built SPA: assets cached long, index.html never, unknown non-API paths get index.html. |
 | `S-RW-API-006` | GET and DELETE /api/v1/wrapped/{id} read and cancel a job | implemented | GET returns the job state, stage and counter, and the result or failure once ended; DELETE cancels it; unknown ids give job.notFound. |
 
 ## DOMAIN
@@ -115,4 +116,5 @@ Developer workflow - nix, just, lint rules, the spec tooling itself.
 | `S-RW-DEV-002` | Go files declare one type each, checked by tools/onetype | implemented | backend/tools/onetype fails the Go lint when a non-test file declares two types; a type with its consts and funcs counts as one. |
 | `S-RW-DEV-003` | Go packages respect the hexagonal import rules | implemented | A Go test reads the imports of every package and fails when a layer imports one it must not depend on. |
 | `S-RW-DEV-004` | Web files declare one type each, with no magic numbers or raw UI text | implemented | A web checker plus oxlint rules fail the web lint on a second type per file, a magic number or raw UI text. |
+| `S-RW-DEV-005` | The app ships as one Docker image with a built-in health check | implemented | A multi-stage Dockerfile builds web and Go into a small non-root image; `server healthcheck` backs the container HEALTHCHECK. |
 | `S-RW-DEV-006` | A status table tracks every plan step and just plan updates it | implemented | plans/STATUS.md lists every step; just plan moves a step along todo, in-progress, review, done, and checks it against folders and specs. |

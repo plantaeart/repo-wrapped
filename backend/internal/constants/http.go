@@ -2,8 +2,9 @@ package constants
 
 // HTTP paths, header names and content types.
 const (
-	APIPrefix  = "/api/v1"
-	PathHealth = APIPrefix + "/health"
+	APIPrefix     = "/api/v1"
+	APIPathPrefix = "/api/"
+	PathHealth    = APIPrefix + "/health"
 
 	PathWrapped       = APIPrefix + "/wrapped"
 	PathWrappedByID   = PathWrapped + "/{" + PathParamID + "}"
@@ -23,7 +24,9 @@ const (
 	HeaderCacheControl  = "Cache-Control"
 	HeaderLastEventID   = "Last-Event-ID"
 
-	CacheControlNoCache = "no-cache"
+	CacheControlNoCache   = "no-cache"
+	CacheControlImmutable = "public, max-age=31536000, immutable"
+	AssetsPrefix          = "/assets/"
 
 	ContentTypeJSON    = "application/json"
 	ContentTypeProblem = "application/problem+json"

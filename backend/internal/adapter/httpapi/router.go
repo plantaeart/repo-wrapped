@@ -12,13 +12,18 @@ import (
 const catchAllPattern = "/"
 
 // NewRouter registers the routes and wraps them with the middlewares. A path no route matches
-// answers 404, a path matched for other methods only answers 405 with its Allow list.
-func NewRouter(routes []Route, logger *slog.Logger) http.Handler {
+// answers 404, a path matched for other methods only answers 405 with its Allow list. A non-nil
+// static handler takes the GET and HEAD requests outside the API.
+func NewRouter(routes []Route, static http.Handler, logger *slog.Logger) http.Handler {
 	mux := http.NewServeMux()
 	for _, r := range routes {
 		mux.Handle(r.Method+" "+r.Pattern, r.Handler)
 	}
 	mux.HandleFunc(catchAllPattern, func(w http.ResponseWriter, r *http.Request) {
+		if static != nil && isStaticRequest(r) {
+			static.ServeHTTP(w, r)
+			return
+		}
 		if allowed := allowedMethods(mux, r); len(allowed) > 0 {
 			w.Header().Set(constants.HeaderAllow, strings.Join(allowed, ", "))
 			WriteProblem(w, http.StatusMethodNotAllowed, domain.ErrorCodeMethodNotAllowed, "")
@@ -42,4 +47,8 @@ func allowedMethods(mux *http.ServeMux, r *http.Request) []string {
 		}
 	}
 	return allowed
+}
+
+func isStaticRequest(r *http.Request) bool {
+	return (r.Method == http.MethodGet || r.Method == http.MethodHead) && !strings.HasPrefix(r.URL.Path, constants.APIPathPrefix)
 }
