@@ -1,14 +1,63 @@
 # Architecture
 
-## Adding a provider
+Go REST API (`backend/`) plus a React SPA (`frontend/`). The backend is hexagonal: the business rules sit in the middle, everything that talks to the outside world (GitHub, memory, HTTP) is an adapter plugged in from one place.
 
-1. Create `backend/internal/adapter/<name>/` (it imports `domain`, `port` and `constants` only, never another adapter).
-2. Write its URL parser (`ParseURL`: claim only your hosts, return `domain.ErrInvalidURL` for a claimed but malformed URL).
-3. Write the provider implementing `port.RepoProvider`, translating every failure to a domain error (never put a token in an error), and add the value to `domain.Provider`.
-4. Test it against recorded answers served by an `httptest` server.
-5. Add one line in `cmd/server/main.go`: the provider in `app.NewProviderRegistry(...)`.
+## Backend layers
 
-## Wrapped job flow
+```mermaid
+flowchart LR
+    main["cmd/server/main.go<br/>composition root"]
+    subgraph adapters["internal/adapter"]
+        httpapi
+        github
+        memory
+        clock
+        idgen
+    end
+    app["internal/app<br/>use cases"]
+    analysis["internal/analysis<br/>highlight strategies"]
+    port["internal/port<br/>interfaces"]
+    domain["internal/domain<br/>entities, enums, errors"]
+    main --> adapters
+    main --> app
+    httpapi --> app
+    httpapi --> port
+    github --> port
+    memory --> port
+    app --> analysis
+    app --> port
+    analysis --> port
+    port --> domain
+    analysis --> domain
+    app --> domain
+```
+
+| Layer | Folder | May import |
+| ----- | ------ | ---------- |
+| domain | `backend/internal/domain/` | the standard library only |
+| port | `backend/internal/port/` | `domain` |
+| use cases | `backend/internal/app/`, `backend/internal/analysis/` | `domain`, `port`, `constants`, `analysis` |
+| adapters | `backend/internal/adapter/<name>/` | `domain`, `port`, `constants`, `app` for `httpapi`; never another adapter |
+| composition root | `backend/cmd/server/` | everything; the only place that builds adapters and injects them |
+
+An interface lives where it is consumed (`port`), the adapter implements it, `main.go` connects the two. Nothing is global, nothing runs in `init()`, there is no DI framework.
+
+### How the rules are enforced
+
+| Rule | Enforced by |
+| ---- | ----------- |
+| the layer table above | `depguard` in `backend/.golangci.yml` (`just lint-go`) and the import walk in `backend/internal/architecture/architecture_test.go` (`just test-go`) |
+| one exported type per file, file named after it | `backend/tools/onetype` (Go), `.agents/skills/rw-architecture/scripts/onetype/web.ts` (TypeScript), both run by `just lint` |
+| no magic numbers, no raw strings, no globals, no `fmt.Print` | `mnd`, `goconst`, `gochecknoglobals`, `forbidigo` in `backend/.golangci.yml` |
+| the OpenAPI file equals the router and the Go error codes | `backend/internal/adapter/httpapi/openapi_test.go` |
+| the web types are fresh from the OpenAPI file | `.agents/skills/rw-architecture/scripts/contract/schemaFresh.dev.spec.ts` (`just gen-api` regenerates) |
+| every spec is valid and every referenced file exists | `just spec check` |
+
+`just verify` runs all of them.
+
+## Request flow
+
+The wrapped job: start, work in the background, follow over SSE.
 
 ```mermaid
 sequenceDiagram
@@ -35,3 +84,44 @@ sequenceDiagram
 
 The token travels only on the POST (and on `GET /repos/contributors`); the job never stores it. The contract of
 every route is `backend/api/openapi.yaml`, kept equal to the router by a Go test.
+
+## Adding a provider
+
+1. Create `backend/internal/adapter/<name>/` (it imports `domain`, `port` and `constants` only, never another adapter).
+2. Write its URL parser (`ParseURL`: claim only your hosts, return `domain.ErrInvalidURL` for a claimed but malformed URL).
+3. Write the provider implementing `port.RepoProvider`, translating every failure to a domain error (never put a token in an error), and add the value to `domain.Provider`.
+4. Test it against recorded answers served by an `httptest` server.
+5. Add one line in `cmd/server/main.go`: the provider in `app.NewProviderRegistry(...)`.
+
+## Adding a highlight
+
+A highlight is one slide of the story. Backend:
+
+1. `backend/internal/domain/<name>_highlight.go`: the payload struct (camelCase JSON tags), plus a constant and a `HighlightKindValues` entry in `domain/highlight_kind.go` (declaration order is the story order).
+2. `backend/internal/analysis/<name>.go`: a `HighlightStrategy` (`Kind`, `Compute`; `domain.ErrNotEnoughData` when there is nothing to say), with its test.
+3. One line in `analysis/default_registry.go`.
+4. `backend/api/openapi.yaml`: the payload schema and the `kind` enum value; then `just gen-api`.
+
+Frontend:
+
+5. `frontend/src/shared/enums/highlightKind.ts`: the key (a value outside the generated `kind` union fails the typecheck).
+6. `frontend/src/features/wrapped/slides/<Name>Slide.tsx` (presentational, props only) and its test.
+7. A `case` in `slides/highlightSlide.tsx`, a `SlideKind` value (`slideKind.ts`), its theme (`slideThemes.ts` and the gradient tokens in `shared/ui/tokens.css`).
+8. The texts in `shared/i18n/messages.ts`.
+
+An unknown `kind` sent by a newer server is skipped by the story, never an error.
+
+## Frontend
+
+```
+frontend/src/features/<feature>/{components,hooks}   home, wrapped (story player + slides)
+frontend/src/shared/{api,constants,enums,format,i18n,ui}   cross-feature code
+```
+
+- Containers (pages, hooks) own data and state; presentational components take props only.
+- Server state is TanStack Query; the job stream is `features/wrapped/hooks/useJobStream.ts` over `EventSource`; local state stays in components. No global store.
+- Every boundary is parsed: zod schemas in `shared/api/` for the envelopes (problem, job, event, contributors, the Wrapped header); highlight payloads are typed by `schema.d.ts`, generated from the OpenAPI file.
+- Domain values are `as const` objects plus a derived type (`shared/enums/`), never a TS `enum`. Limits and paths are named constants (`shared/constants/`).
+- No raw UI text: every visible string is a key of `shared/i18n/messages.ts`, typed by `messageKey.ts`.
+- One component, hook or type per file, PascalCase for components, camelCase after the single export otherwise, no barrel files (checked by `just lint-web`).
+- Features never import each other's internals.

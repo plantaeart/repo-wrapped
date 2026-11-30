@@ -13,6 +13,7 @@ Go (latest, pinned by the flake and `backend/go.mod`), stdlib `net/http`, golang
 - `backend/` hexagonal: `cmd/server` (composition root), `internal/{domain,port,app,analysis,adapter/{github,memory,httpapi},constants}`. `domain` imports nothing; `adapter/*` never import each other.
 - `frontend/src/` feature-based: `features/{home,wrapped,contributors}/{components,hooks,api}`, `shared/{enums,constants,i18n,ui}`.
 - `specs/` the specs (spec-driven): `spec-template.yaml` (rules), `<type>/S-RW-<TYPE>-NNN.md`, `INDEX.md` and `TESTS.md` are generated (`just spec index`). The tooling lives with its skill: `.agents/skills/rw-spec/scripts/` (`just spec`), `.agents/skills/rw-delegation-plan/scripts/` (`just plan`, `plans/STATUS.md`).
+- `docs/` architecture, deploy, go-vs-fastapi, spec-driven; `README.md` is the entry point. A change to a layer, a command or a convention updates them.
 - `plans/` step plans, local and gitignored. One plan per step, each step one standalone commit. No e2e tests.
 
 ## Code rules (strict)
