@@ -1,7 +1,8 @@
 import { cleanup, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from '@/App';
 import { messages } from '@/shared/i18n/messages';
+import { FakeEventSource } from '@/test_support/fakeEventSource';
 
 function renderAt(path: string) {
 	window.history.pushState({}, '', path);
@@ -9,7 +10,10 @@ function renderAt(path: string) {
 }
 
 describe('App routes', () => {
-	afterEach(cleanup);
+	afterEach(() => {
+		cleanup();
+		vi.unstubAllGlobals();
+	});
 
 	it('T-RW-WEB-001 shows the home page title at /', () => {
 		renderAt('/');
@@ -17,6 +21,7 @@ describe('App routes', () => {
 	});
 
 	it('T-RW-WEB-002 gives the id to the wrapped page', () => {
+		vi.stubGlobal('EventSource', FakeEventSource);
 		renderAt('/wrapped/abc');
 		expect(screen.getByRole('heading', { name: 'Wrapped abc' })).toBeInTheDocument();
 	});

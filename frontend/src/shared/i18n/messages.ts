@@ -61,7 +61,28 @@ export const messages = {
 		}
 	},
 	wrapped: {
-		title: 'Wrapped {id}'
+		title: 'Wrapped {id}',
+		backHome: 'Back to home',
+		partial: 'Only the most recent activity was analysed.'
+	},
+	stage: {
+		connecting: 'Connecting…',
+		resolving: 'Finding the repository…',
+		repository: 'Reading the repository…',
+		commits: 'Reading commits…',
+		pull_requests: 'Reading pull requests…',
+		languages: 'Reading languages…',
+		analysing: 'Analysing…'
+	},
+	player: {
+		progress: 'Story progress',
+		segment: 'Slide {n} of {total}',
+		previous: 'Previous slide',
+		next: 'Next slide',
+		pause: 'Pause',
+		resume: 'Resume',
+		replay: 'Replay',
+		close: 'Close'
 	},
 	notFound: {
 		title: 'Page not found',

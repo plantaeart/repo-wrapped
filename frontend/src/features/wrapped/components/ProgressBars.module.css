@@ -1,0 +1,22 @@
+.bars {
+	display: flex;
+	gap: var(--space-1);
+	margin: 0;
+	padding: var(--space-2) var(--space-3);
+	list-style: none;
+}
+
+.segment {
+	flex: 1;
+	height: var(--size-bar);
+	overflow: hidden;
+	border-radius: var(--radius-1);
+	background: var(--color-surface);
+}
+
+.fill {
+	display: block;
+	height: 100%;
+	background: var(--color-text);
+	transform-origin: left;
+}

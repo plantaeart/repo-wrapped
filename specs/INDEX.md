@@ -16,11 +16,11 @@ title). The rules are in `specs/spec-template.yaml`; the method is in the `rw-sp
 | PROVIDER | 0 | 0 | 7 | 0 | 0 | 7 |
 | ANALYSIS | 0 | 0 | 5 | 0 | 0 | 5 |
 | JOB | 0 | 0 | 4 | 0 | 0 | 4 |
-| WEB | 0 | 0 | 6 | 0 | 0 | 6 |
-| UI | 0 | 0 | 0 | 0 | 0 | 0 |
+| WEB | 0 | 0 | 7 | 0 | 0 | 7 |
+| UI | 0 | 0 | 1 | 0 | 0 | 1 |
 | DEV | 0 | 0 | 5 | 0 | 0 | 5 |
 
-Test codes in titles: GO 129, WEB 30, DEV 14. Test files carrying at least one: 56 of 67.
+Test codes in titles: GO 129, WEB 43, DEV 14. Test files carrying at least one: 59 of 70.
 
 ## API
 
@@ -92,6 +92,15 @@ Frontend flows - home form, contributor picker, story player, data fetching.
 | `S-RW-WEB-004` | The home form checks the repo URL and loads the contributors | implemented | Pasting a repo URL and submitting loads the contributors; a bad URL is flagged before any call and API problems show a mapped message. |
 | `S-RW-WEB-005` | The contributor picker chooses global or one user, then starts the job | implemented | Global is the default choice; a contributor can be searched and picked; Start posts the job and opens its page. |
 | `S-RW-WEB-006` | An optional GitHub token is kept for the session only | implemented | A token field sends the token with the API calls that start work; it lives in sessionStorage and can be cleared. |
+| `S-RW-WEB-007` | The wrapped page shows loading, failure and the story | implemented | The page follows the job: stage progress while it runs, a mapped message and a way back on failure, the story player on success. |
+
+## UI
+
+Slides, animation, layout, accessibility, messages.
+
+| Code | Title | Status | Summary |
+| --- | --- | --- | --- |
+| `S-RW-UI-001` | The story player plays slides in order with progress, pause and navigation | implemented | Slides advance on a timer with segmented progress bars; click, keys and swipe navigate, space pauses, the last slide offers replay. |
 
 ## DEV
 
