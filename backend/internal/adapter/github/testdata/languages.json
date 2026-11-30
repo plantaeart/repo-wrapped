@@ -1,0 +1,22 @@
+{
+  "data": {
+    "repository": {
+      "languages": {
+        "edges": [
+          {
+            "size": 355,
+            "node": {
+              "name": "HTML"
+            }
+          },
+          {
+            "size": 256,
+            "node": {
+              "name": "CSS"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

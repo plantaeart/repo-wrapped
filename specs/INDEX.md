@@ -13,14 +13,14 @@ title). The rules are in `specs/spec-template.yaml`; the method is in the `rw-sp
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | API | 0 | 0 | 1 | 0 | 0 | 1 |
 | DOMAIN | 0 | 0 | 2 | 0 | 0 | 2 |
-| PROVIDER | 0 | 0 | 1 | 0 | 0 | 1 |
+| PROVIDER | 0 | 0 | 7 | 0 | 0 | 7 |
 | ANALYSIS | 0 | 0 | 0 | 0 | 0 | 0 |
 | JOB | 0 | 0 | 0 | 0 | 0 | 0 |
 | WEB | 0 | 0 | 0 | 0 | 0 | 0 |
 | UI | 0 | 0 | 0 | 0 | 0 | 0 |
 | DEV | 0 | 0 | 4 | 0 | 0 | 4 |
 
-Test codes in titles: GO 30, WEB 0, DEV 9. Test files carrying at least one: 14 of 15.
+Test codes in titles: GO 57, WEB 0, DEV 9. Test files carrying at least one: 22 of 24.
 
 ## API
 
@@ -46,6 +46,12 @@ Repository providers (GitHub first) - what is fetched, auth, rate limits, error 
 | Code | Title | Status | Summary |
 | --- | --- | --- | --- |
 | `S-RW-PROVIDER-001` | A registry resolves a repo URL to the one provider that claims it | implemented | ProviderRegistry sanity-checks the URL, asks each provider parser to claim it and returns the provider and the reference. |
+| `S-RW-PROVIDER-002` | The GitHub parser recognises GitHub repo URLs in their usual forms | implemented | github.com URLs with .git, www, http, trailing slash, sub-paths and any host case give owner and name; other hosts are not claimed. |
+| `S-RW-PROVIDER-003` | The GitHub adapter reads a repository and its top contributors | implemented | Repository() (GraphQL) and TopContributors() (REST) map GitHub answers to domain values, most active contributors first. |
+| `S-RW-PROVIDER-004` | The GitHub adapter reads the commit history, newest first, up to a cap | implemented | Commits() pages through the default branch history, maps author, date and size, stops at the cap and says when it truncated. |
+| `S-RW-PROVIDER-005` | The GitHub adapter reads pull requests and languages | implemented | PullRequests() maps author, dates and state with a cap and a truncated flag; Languages() gives share by size, largest first. |
+| `S-RW-PROVIDER-006` | GitHub failures become domain errors | implemented | Not found, unauthorised, rate limited and unavailable GitHub answers map to four domain errors the API turns into status codes. |
+| `S-RW-PROVIDER-007` | A token authenticates GitHub calls, from the request or the server | implemented | The request token wins over the server default; GitHub GraphQL needs one, so without any the adapter returns ErrUnauthorized before calling. |
 
 ## DEV
 

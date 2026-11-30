@@ -5,12 +5,16 @@ import (
 	"fmt"
 	"io"
 	"net"
+	"net/http"
 	"os"
 	"os/signal"
 	"syscall"
 
+	"repowrapped/internal/adapter/github"
 	"repowrapped/internal/adapter/httpapi"
+	"repowrapped/internal/app"
 	"repowrapped/internal/config"
+	"repowrapped/internal/constants"
 	"repowrapped/internal/logging"
 )
 
@@ -27,6 +31,13 @@ func run(ctx context.Context, getenv func(string) string, stderr io.Writer) erro
 		return err
 	}
 	logger := logging.NewLogger(stderr, cfg.LogLevel, cfg.LogFormat)
+
+	client := &http.Client{Timeout: constants.ProviderClientTimeout}
+	registry, err := app.NewProviderRegistry(github.NewProvider(github.ProviderConfig{DefaultToken: cfg.GitHubToken}, client))
+	if err != nil {
+		return err
+	}
+	logger.Info("providers", "registered", registry.Providers())
 
 	ctx, stop := signal.NotifyContext(ctx, os.Interrupt, syscall.SIGTERM)
 	defer stop()
