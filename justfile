@@ -1,0 +1,50 @@
+set shell := ["bash", "-euo", "pipefail", "-c"]
+set positional-arguments
+
+# Show all recipes
+default:
+    @just --list --unsorted
+
+# Project map for agents
+context:
+    bash .agents/skills/app-context/scripts/app-context.sh
+
+# Deterministic gate: spec check, then Go and web lint/typecheck/tests for the parts that exist
+verify:
+    bash .agents/skills/rw-verify/scripts/verify.sh
+
+# Spec-driven development (specs/): check | index | new <TYPE> "<title>" | next-test <KIND> | show <code> | impact [path...] | status <code> <status> | remove <code> --reason "..."
+spec *args:
+    node scripts/spec.ts "$@"
+
+# Spec tooling tests (vitest)
+test-dev:
+    bunx vitest --run
+
+# Lint everything that exists
+lint: lint-go lint-web
+
+# Go lint (golangci-lint); no-op until backend/ exists
+lint-go:
+    if [ -d backend ]; then cd backend && golangci-lint run ./...; fi
+
+# Go tests; no-op until backend/ exists
+test-go:
+    if [ -d backend ]; then cd backend && go test ./...; fi
+
+# Web lint (oxlint, warnings fail); no-op until frontend/ exists
+lint-web:
+    if [ -d frontend ]; then cd frontend && bunx oxlint --deny-warnings; fi
+
+# Web typecheck; no-op until frontend/ exists
+typecheck-web:
+    if [ -d frontend ]; then cd frontend && bunx tsc --noEmit; fi
+
+# Web tests; no-op until frontend/ exists
+test-web:
+    if [ -d frontend ]; then cd frontend && bunx vitest --run; fi
+
+# Format Go and web code; no-op for the parts that do not exist
+fmt:
+    if [ -d backend ]; then cd backend && gofmt -w . ; fi
+    if [ -d frontend ]; then cd frontend && bunx oxfmt .; fi

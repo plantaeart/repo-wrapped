@@ -1,0 +1,26 @@
+# Nix / direnv
+.direnv/
+result
+
+# Env
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Go
+/backend/bin/
+*.test
+*.out
+coverage.txt
+
+# Web
+node_modules/
+/frontend/dist/
+*.tsbuildinfo
+
+# Working plans (local only; specs reach git through specs/)
+/plans/
