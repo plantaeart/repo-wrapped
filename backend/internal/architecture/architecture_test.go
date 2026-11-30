@@ -88,10 +88,9 @@ func TestArchitecture(t *testing.T) {
 		forbid(t, pkgs, "internal/port", allowOnly("internal/domain"))
 	})
 
-	t.Run("T-RW-GO-007 app and analysis use only domain, port and constants", func(t *testing.T) {
-		for _, base := range []string{"internal/app", "internal/analysis"} {
-			forbid(t, pkgs, base, allowOnly("internal/domain", "internal/port", "internal/constants"))
-		}
+	t.Run("T-RW-GO-007 app and analysis use only domain, port and constants (app also runs analysis)", func(t *testing.T) {
+		forbid(t, pkgs, "internal/analysis", allowOnly("internal/domain", "internal/port", "internal/constants"))
+		forbid(t, pkgs, "internal/app", allowOnly("internal/domain", "internal/port", "internal/constants", "internal/analysis"))
 	})
 
 	t.Run("T-RW-GO-008 an adapter names no sibling adapter", func(t *testing.T) {

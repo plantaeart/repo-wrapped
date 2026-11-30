@@ -15,12 +15,12 @@ title). The rules are in `specs/spec-template.yaml`; the method is in the `rw-sp
 | DOMAIN | 0 | 0 | 2 | 0 | 0 | 2 |
 | PROVIDER | 0 | 0 | 7 | 0 | 0 | 7 |
 | ANALYSIS | 0 | 0 | 5 | 0 | 0 | 5 |
-| JOB | 0 | 0 | 0 | 0 | 0 | 0 |
+| JOB | 0 | 0 | 3 | 0 | 0 | 3 |
 | WEB | 0 | 0 | 0 | 0 | 0 | 0 |
 | UI | 0 | 0 | 0 | 0 | 0 | 0 |
 | DEV | 0 | 0 | 4 | 0 | 0 | 4 |
 
-Test codes in titles: GO 85, WEB 0, DEV 9. Test files carrying at least one: 34 of 38.
+Test codes in titles: GO 101, WEB 0, DEV 9. Test files carrying at least one: 38 of 48.
 
 ## API
 
@@ -64,6 +64,16 @@ Highlights - each computation of the Wrapped, the user filter, the partial-data 
 | `S-RW-ANALYSIS-003` | Time highlights: busiest day, longest streak, activity clock | implemented | Busiest day, longest daily streak and the hour histogram with a chronotype, all in UTC, global or for one user. |
 | `S-RW-ANALYSIS-004` | Commit and pull-request highlights: biggest commit and pull requests | implemented | BiggestCommit finds the largest change by lines; PullRequests counts opened and merged and gives the median time to merge. |
 | `S-RW-ANALYSIS-005` | Languages highlight and the user filter | implemented | Languages is repository-wide and left out for a user; an unknown user is refused with ErrContributorNotFound. |
+
+## JOB
+
+Wrapped jobs - lifecycle, progress events, cancellation, the in-memory store.
+
+| Code | Title | Status | Summary |
+| --- | --- | --- | --- |
+| `S-RW-JOB-001` | A job runs an analysis in the background and exposes its state | implemented | Starting a job returns an id at once; the job moves queued, running, then succeeded, failed or cancelled, and is kept for a limited time. |
+| `S-RW-JOB-003` | Cancelling a job stops its work, and shutdown cancels all jobs | implemented | Cancelling a job cancels its context; a finished job is left untouched; server shutdown cancels every running job and waits for them. |
+| `S-RW-JOB-004` | Results are cached per repository and user, never for token requests | implemented | An identical anonymous request within the cache time returns the cached Wrapped at once; requests carrying a token bypass the cache. |
 
 ## DEV
 

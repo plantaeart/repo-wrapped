@@ -10,8 +10,11 @@ import (
 	"os/signal"
 	"syscall"
 
+	"repowrapped/internal/adapter/clock"
 	"repowrapped/internal/adapter/github"
 	"repowrapped/internal/adapter/httpapi"
+	"repowrapped/internal/adapter/memory"
+	"repowrapped/internal/analysis"
 	"repowrapped/internal/app"
 	"repowrapped/internal/config"
 	"repowrapped/internal/constants"
@@ -39,6 +42,9 @@ func run(ctx context.Context, getenv func(string) string, stderr io.Writer) erro
 	}
 	logger.Info("providers", "registered", registry.Providers())
 
+	clk := clock.SystemClock{}
+	runner := app.NewJobRunner(memory.NewJobStore(clk), memory.NewResultCache(clk), analysis.NewDefaultRegistry(clk), logger, constants.MaxConcurrentJobs)
+
 	ctx, stop := signal.NotifyContext(ctx, os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
@@ -51,6 +57,11 @@ func run(ctx context.Context, getenv func(string) string, stderr io.Writer) erro
 	server := httpapi.NewServer(ln, httpapi.NewRouter(httpapi.Routes(), logger), logger)
 	if err := server.Run(ctx); err != nil {
 		return err
+	}
+	shutdownCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), constants.ShutdownTimeout)
+	defer cancel()
+	if err := runner.Shutdown(shutdownCtx); err != nil {
+		return fmt.Errorf("stop jobs: %w", err)
 	}
 	logger.Info("stopped")
 	return nil

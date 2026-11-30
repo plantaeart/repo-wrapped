@@ -41,7 +41,7 @@ linters:
         use-cases:
           files: ["**/internal/app/**", "**/internal/analysis/**", "!$test"]
           list-mode: strict
-          allow: [$gostd, repowrapped/internal/domain, repowrapped/internal/port, repowrapped/internal/constants]
+          allow: [$gostd, repowrapped/internal/domain, repowrapped/internal/port, repowrapped/internal/constants, repowrapped/internal/analysis]
         no-adapters:
           files: ["**/internal/config/**", "**/internal/logging/**", "**/internal/constants/**"]
           deny:

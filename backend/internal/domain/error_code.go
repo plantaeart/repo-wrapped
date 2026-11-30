@@ -18,6 +18,9 @@ const (
 	ErrorCodeProviderUnavailable  ErrorCode = "provider.unavailable"
 
 	ErrorCodeContributorNotFound ErrorCode = "contributor.notFound"
+	ErrorCodeWrappedEmpty        ErrorCode = "wrapped.empty"
+	ErrorCodeJobNotFound         ErrorCode = "job.notFound"
+	ErrorCodeJobCapacity         ErrorCode = "job.capacity"
 )
 
 // ErrorCodeValues lists every code.
@@ -26,7 +29,7 @@ func ErrorCodeValues() []ErrorCode {
 		ErrorCodeRouteNotFound, ErrorCodeMethodNotAllowed, ErrorCodeServerInternal,
 		ErrorCodeRepoURLInvalid, ErrorCodeRepoURLUnsupported, ErrorCodeRepoNotFound,
 		ErrorCodeProviderAuthRequired, ErrorCodeProviderRateLimited, ErrorCodeProviderUnavailable,
-		ErrorCodeContributorNotFound,
+		ErrorCodeContributorNotFound, ErrorCodeWrappedEmpty, ErrorCodeJobNotFound, ErrorCodeJobCapacity,
 	}
 }
 

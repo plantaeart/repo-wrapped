@@ -36,6 +36,6 @@ The hexagonal layering only holds if the imports are checked. `golangci-lint` (d
 
 - A1 (R1) Given the real tree, When the test lists the imports of `internal/domain`, Then none is a package of this module. [T-RW-GO-005]
 - A2 (R2) Given the real tree, When the test lists the imports of `internal/port`, Then only `internal/domain` appears. [T-RW-GO-006]
-- A3 (R3) Given the real tree, When the test lists their imports, Then they only use `domain`, `port` and `constants`. [T-RW-GO-007]
+- A3 (R3) Given the real tree, When the test lists their imports, Then they only use `domain`, `port` and `constants`, and `app` may also use `analysis`. [T-RW-GO-007]
 - A4 (R4) Given the real tree, When the test lists the imports of each adapter, Then none names a sibling adapter. [T-RW-GO-008]
 - A5 (I1) Given the real tree, When the test lists who imports `internal/adapter/...`, Then only `cmd/server` does. [T-RW-GO-009]
