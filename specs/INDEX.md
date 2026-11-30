@@ -11,16 +11,24 @@ title). The rules are in `specs/spec-template.yaml`; the method is in the `rw-sp
 
 | Type | draft | approved | implemented | deprecated | removed | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| API | 0 | 0 | 0 | 0 | 0 | 0 |
+| API | 0 | 0 | 1 | 0 | 0 | 1 |
 | DOMAIN | 0 | 0 | 0 | 0 | 0 | 0 |
 | PROVIDER | 0 | 0 | 0 | 0 | 0 | 0 |
 | ANALYSIS | 0 | 0 | 0 | 0 | 0 | 0 |
 | JOB | 0 | 0 | 0 | 0 | 0 | 0 |
 | WEB | 0 | 0 | 0 | 0 | 0 | 0 |
 | UI | 0 | 0 | 0 | 0 | 0 | 0 |
-| DEV | 0 | 0 | 2 | 0 | 0 | 2 |
+| DEV | 0 | 0 | 4 | 0 | 0 | 4 |
 
-Test codes in titles: GO 0, WEB 0, DEV 9. Test files carrying at least one: 2 of 2.
+Test codes in titles: GO 17, WEB 0, DEV 9. Test files carrying at least one: 11 of 11.
+
+## API
+
+HTTP endpoints and event streams (SSE) - shapes, status codes, validation, error mapping.
+
+| Code | Title | Status | Summary |
+| --- | --- | --- | --- |
+| `S-RW-API-001` | The server answers health, shapes errors and shuts down cleanly | implemented | GET /api/v1/health, problem+json errors with a stable code, a request id on every response, graceful shutdown, config validated at start. |
 
 ## DEV
 
@@ -29,4 +37,6 @@ Developer workflow - nix, just, lint rules, the spec tooling itself.
 | Code | Title | Status | Summary |
 | --- | --- | --- | --- |
 | `S-RW-DEV-001` | One command validates every spec, test code and generated index | implemented | just spec check fails on a missing or orphan test code, a malformed spec or a stale index; it prints ok and exits 0 otherwise. |
+| `S-RW-DEV-002` | Go files declare one type each, checked by tools/onetype | implemented | backend/tools/onetype fails the Go lint when a non-test file declares two types; a type with its consts and funcs counts as one. |
+| `S-RW-DEV-003` | Go packages respect the hexagonal import rules | implemented | A Go test reads the imports of every package and fails when a layer imports one it must not depend on. |
 | `S-RW-DEV-006` | A status table tracks every plan step and just plan updates it | implemented | plans/STATUS.md lists every step; just plan moves a step along todo, in-progress, review, done, and checks it against folders and specs. |

@@ -33,13 +33,21 @@ plan *args:
 # Lint everything that exists
 lint: lint-go lint-web
 
-# Go lint (golangci-lint); no-op until backend/ exists
+# Go lint (golangci-lint + the one-type-per-file check); no-op until backend/ exists
 lint-go:
-    if [ -d backend ]; then cd backend && golangci-lint run ./...; fi
+    if [ -d backend ]; then cd backend && golangci-lint run ./... && go run ./tools/onetype .; fi
 
 # Go tests; no-op until backend/ exists
 test-go:
-    if [ -d backend ]; then cd backend && go test ./...; fi
+    if [ -d backend ]; then cd backend && go test -race ./...; fi
+
+# Run the API locally (GitHub token from the environment or the gh CLI)
+dev-api:
+    cd backend && GITHUB_TOKEN="${GITHUB_TOKEN:-$(gh auth token 2>/dev/null || true)}" go run ./cmd/server
+
+# Build the API binary
+build-api:
+    cd backend && go build -trimpath -o bin/server ./cmd/server
 
 # Web lint (oxlint, warnings fail); no-op until frontend/ exists
 lint-web:

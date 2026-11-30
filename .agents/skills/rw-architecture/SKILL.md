@@ -22,6 +22,7 @@ Dependency rule (enforced by `depguard` once the linter config exists): `domain`
 - Constructors take dependencies as interfaces and return structs (`NewX(dep Port) *X`). No globals, no `init()`, no DI framework.
 - Errors are values: domain sentinel/typed errors, wrapped with `%w`; `httpapi` maps them to status codes in one place.
 - `context.Context` is the first parameter of anything that does I/O or can be cancelled.
+- Domain constants: the domain keeps its own limits next to the type; `constants/` serves adapters and app. `domain.ErrorCode` is the one enum of wire error codes.
 - Go has no enums: `type Provider string`, a `const` block, a `Parse...` returning an error for unknown input.
 
 ## Frontend (React + TS, feature-based)

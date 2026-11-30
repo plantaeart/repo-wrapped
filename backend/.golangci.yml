@@ -1,0 +1,79 @@
+version: "2"
+
+linters:
+  default: none
+  enable:
+    - errcheck
+    - govet
+    - staticcheck
+    - unused
+    - ineffassign
+    - revive
+    - gocritic
+    - errorlint
+    - contextcheck
+    - noctx
+    - nilerr
+    - sloglint
+    - exhaustive
+    - mnd
+    - goconst
+    - depguard
+    - gochecknoglobals
+    - gochecknoinits
+    - forbidigo
+    - usestdlibvars
+  settings:
+    forbidigo:
+      forbid:
+        - pattern: ^fmt\.Print.*$
+          msg: use the logger
+    depguard:
+      rules:
+        domain:
+          files: ["**/internal/domain/**"]
+          list-mode: strict
+          allow: [$gostd]
+        port:
+          files: ["**/internal/port/**"]
+          list-mode: strict
+          allow: [$gostd, repowrapped/internal/domain]
+        use-cases:
+          files: ["**/internal/app/**", "**/internal/analysis/**"]
+          list-mode: strict
+          allow: [$gostd, repowrapped/internal/domain, repowrapped/internal/port, repowrapped/internal/constants]
+        no-adapters:
+          files: ["**/internal/config/**", "**/internal/logging/**", "**/internal/constants/**"]
+          deny:
+            - pkg: repowrapped/internal/adapter
+              desc: only cmd/server imports adapters
+        adapter-github:
+          files: ["**/internal/adapter/github/**"]
+          deny:
+            - pkg: repowrapped/internal/adapter/memory
+              desc: adapters never import each other
+            - pkg: repowrapped/internal/adapter/httpapi
+              desc: adapters never import each other
+        adapter-memory:
+          files: ["**/internal/adapter/memory/**"]
+          deny:
+            - pkg: repowrapped/internal/adapter/github
+              desc: adapters never import each other
+            - pkg: repowrapped/internal/adapter/httpapi
+              desc: adapters never import each other
+        adapter-httpapi:
+          files: ["**/internal/adapter/httpapi/**"]
+          deny:
+            - pkg: repowrapped/internal/adapter/github
+              desc: adapters never import each other
+            - pkg: repowrapped/internal/adapter/memory
+              desc: adapters never import each other
+  exclusions:
+    presets: [comments, std-error-handling, common-false-positives]
+    rules:
+      - path: _test\.go
+        linters: [mnd, goconst]
+
+formatters:
+  enable:
+    - gofmt

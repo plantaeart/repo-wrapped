@@ -13,6 +13,7 @@
         default = pkgs.mkShell {
           packages = [
             pkgs.go             # backend (the version go.mod asks for must be <= this one)
+            pkgs.gcc            # cgo, needed by the Go race detector (go test -race)
             pkgs.golangci-lint  # Go linter
             pkgs.nodejs         # runs the spec tooling and vite
             pkgs.bun            # web installs and scripts
