@@ -1,0 +1,29 @@
+import { cleanup, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
+import { App } from '@/App';
+import { messages } from '@/shared/i18n/messages';
+
+function renderAt(path: string) {
+	window.history.pushState({}, '', path);
+	render(<App />);
+}
+
+describe('App routes', () => {
+	afterEach(cleanup);
+
+	it('T-RW-WEB-001 shows the home page title at /', () => {
+		renderAt('/');
+		expect(screen.getByRole('heading', { name: messages.home.title })).toBeInTheDocument();
+	});
+
+	it('T-RW-WEB-002 gives the id to the wrapped page', () => {
+		renderAt('/wrapped/abc');
+		expect(screen.getByRole('heading', { name: 'Wrapped abc' })).toBeInTheDocument();
+	});
+
+	it('T-RW-WEB-003 shows the not-found text and a home link', () => {
+		renderAt('/nope');
+		expect(screen.getByText(messages.notFound.title)).toBeInTheDocument();
+		expect(screen.getByRole('link', { name: messages.notFound.home })).toHaveAttribute('href', '/');
+	});
+});

@@ -35,7 +35,7 @@ const TemplateSchema = z
 				z.strictObject({
 					description: z.string().min(1),
 					roots: z.array(z.string()).min(1),
-					suffix: z.string().min(1),
+					suffix: z.union([z.string().min(1), z.array(z.string().min(1)).min(1)]),
 					excludeSuffix: z.string().optional()
 				})
 			)

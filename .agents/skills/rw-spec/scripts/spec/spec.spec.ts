@@ -185,6 +185,8 @@ describe('test codes', () => {
 		expect(rules(twice)).toContain('test-duplicate');
 		const wrongKind = clean({ 'frontend/src/c.test.ts': `it('T-RW-DEV-007 x', () => {});` });
 		expect(rules(wrongKind)).toContain('test-kind');
+		const tsx = clean({ 'frontend/src/c.test.tsx': `it('T-RW-DEV-007 x', () => {});` });
+		expect(rules(tsx)).toContain('test-kind'); // a .test.tsx file is a WEB test file
 		const orphan = clean({ '.agents/skills/d.dev.spec.ts': `it('T-RW-DEV-008 x', () => {});` });
 		expect(rules(orphan)).toContain('test-orphan');
 	});

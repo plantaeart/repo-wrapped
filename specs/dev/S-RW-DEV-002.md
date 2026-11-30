@@ -35,6 +35,10 @@ The strict rule "one class/interface per file" has no Go linter. A small checker
 - A3 (R3) Given a test file declaring three helper types, When the checker runs, Then it reports nothing. [T-RW-GO-003]
 - A4 (R4) Given the real backend tree, When the checker runs on it, Then it exits 0. [T-RW-GO-004]
 
+## Decisions
+
+- D1 The web twin of this checker is S-RW-DEV-004.
+
 ## Out of scope
 
 - Web files: S-RW-DEV-004.

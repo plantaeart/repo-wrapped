@@ -56,7 +56,7 @@ export function kindOfFile(template: Template, file: string): string | undefined
 	return Object.entries(template.testCode.kinds).find(
 		([, k]) =>
 			k.roots.some((r) => file.startsWith(`${r}/`)) &&
-			file.endsWith(k.suffix) &&
+			[k.suffix].flat().some((s) => file.endsWith(s)) &&
 			!(k.excludeSuffix && file.endsWith(k.excludeSuffix))
 	)?.[0];
 }

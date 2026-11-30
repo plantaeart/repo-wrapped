@@ -16,11 +16,11 @@ title). The rules are in `specs/spec-template.yaml`; the method is in the `rw-sp
 | PROVIDER | 0 | 0 | 7 | 0 | 0 | 7 |
 | ANALYSIS | 0 | 0 | 5 | 0 | 0 | 5 |
 | JOB | 0 | 0 | 4 | 0 | 0 | 4 |
-| WEB | 0 | 0 | 0 | 0 | 0 | 0 |
+| WEB | 0 | 0 | 1 | 0 | 0 | 1 |
 | UI | 0 | 0 | 0 | 0 | 0 | 0 |
-| DEV | 0 | 0 | 4 | 0 | 0 | 4 |
+| DEV | 0 | 0 | 5 | 0 | 0 | 5 |
 
-Test codes in titles: GO 129, WEB 0, DEV 9. Test files carrying at least one: 46 of 57.
+Test codes in titles: GO 129, WEB 4, DEV 13. Test files carrying at least one: 49 of 60.
 
 ## API
 
@@ -80,6 +80,14 @@ Wrapped jobs - lifecycle, progress events, cancellation, the in-memory store.
 | `S-RW-JOB-003` | Cancelling a job stops its work, and shutdown cancels all jobs | implemented | Cancelling a job cancels its context; a finished job is left untouched; server shutdown cancels every running job and waits for them. |
 | `S-RW-JOB-004` | Results are cached per repository and user, never for token requests | implemented | An identical anonymous request within the cache time returns the cached Wrapped at once; requests carrying a token bypass the cache. |
 
+## WEB
+
+Frontend flows - home form, contributor picker, story player, data fetching.
+
+| Code | Title | Status | Summary |
+| --- | --- | --- | --- |
+| `S-RW-WEB-001` | The app shell routes between the home and the wrapped page with messages | implemented | Routes /, /wrapped/:id and a not-found page, all text coming from the typed messages catalogue. |
+
 ## DEV
 
 Developer workflow - nix, just, lint rules, the spec tooling itself.
@@ -89,4 +97,5 @@ Developer workflow - nix, just, lint rules, the spec tooling itself.
 | `S-RW-DEV-001` | One command validates every spec, test code and generated index | implemented | just spec check fails on a missing or orphan test code, a malformed spec or a stale index; it prints ok and exits 0 otherwise. |
 | `S-RW-DEV-002` | Go files declare one type each, checked by tools/onetype | implemented | backend/tools/onetype fails the Go lint when a non-test file declares two types; a type with its consts and funcs counts as one. |
 | `S-RW-DEV-003` | Go packages respect the hexagonal import rules | implemented | A Go test reads the imports of every package and fails when a layer imports one it must not depend on. |
+| `S-RW-DEV-004` | Web files declare one type each, with no magic numbers or raw UI text | implemented | A web checker plus oxlint rules fail the web lint on a second type per file, a magic number or raw UI text. |
 | `S-RW-DEV-006` | A status table tracks every plan step and just plan updates it | implemented | plans/STATUS.md lists every step; just plan moves a step along todo, in-progress, review, done, and checks it against folders and specs. |

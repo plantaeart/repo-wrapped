@@ -48,7 +48,7 @@ statuses:
   removed: { next: [], tombstone: true }
 
 # T-RW-<KIND>-NNN: the code starts a test title (Go `t.Run("T-RW-GO-014 ...")`, web `it('T-RW-WEB-004 ...')`). A code is
-# defined once, in a file under one of `roots` whose name ends with `suffix` (and not with `excludeSuffix`).
+# defined once, in a file under one of `roots` whose name ends with a `suffix` (a string or a list) and not with `excludeSuffix`.
 testCode:
   prefix: T-RW
   minDigits: 3
@@ -60,7 +60,7 @@ testCode:
     WEB:
       description: frontend tests (vitest)
       roots: [frontend/src]
-      suffix: .test.ts
+      suffix: [.test.ts, .test.tsx]
     DEV:
       description: spec tooling tests (vitest)
       roots: [.agents/skills]

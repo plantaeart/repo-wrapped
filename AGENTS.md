@@ -27,4 +27,4 @@ Go (latest, pinned by the flake and `backend/go.mod`), stdlib `net/http`, golang
 
 ## Commands
 
-`just setup` (first, on a fresh clone), `just context`, `just spec <cmd>`, `just verify`, `just lint`, `just fmt`, `just test-go`, `just test-web`.
+`just setup` (first, on a fresh clone), `just context`, `just spec <cmd>`, `just dev` (API + web), `just verify`, `just lint`, `just fmt`, `just test-go`, `just test-web`.

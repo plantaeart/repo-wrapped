@@ -51,7 +51,19 @@ build-api:
 
 # Web lint (oxlint, warnings fail); no-op until frontend/ exists
 lint-web:
-    if [ -d frontend ]; then cd frontend && bunx oxlint --deny-warnings; fi
+    if [ -d frontend ]; then (cd frontend && bunx oxlint --deny-warnings) && node .agents/skills/rw-architecture/scripts/onetype/web.ts; fi
+
+# Run the web app locally (vite, proxies /api to the API)
+dev-web:
+    cd frontend && bun run dev
+
+# Run API and web together
+dev:
+    trap 'kill 0' EXIT; just dev-api & just dev-web & wait
+
+# Build the web app
+build-web:
+    cd frontend && bun run build
 
 # Web typecheck; no-op until frontend/ exists
 typecheck-web:
@@ -64,4 +76,4 @@ test-web:
 # Format Go and web code; no-op for the parts that do not exist
 fmt:
     if [ -d backend ]; then cd backend && gofmt -w . ; fi
-    if [ -d frontend ]; then cd frontend && bunx oxfmt .; fi
+    if [ -d frontend ]; then cd frontend && bunx prettier --write .; fi

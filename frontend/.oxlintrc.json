@@ -1,0 +1,21 @@
+{
+	"plugins": ["react", "typescript"],
+	"categories": { "correctness": "error", "suspicious": "error" },
+	"rules": {
+		"no-magic-numbers": [
+			"error",
+			{ "ignore": [0, 1, -1], "ignoreArrayIndexes": true, "enforceConst": true }
+		],
+		"max-classes-per-file": ["error", 1],
+		"react/no-multi-comp": "error",
+		"react/jsx-no-literals": ["error", { "noStrings": true }],
+		"typescript/no-explicit-any": "error",
+		"react/react-in-jsx-scope": "off"
+	},
+	"overrides": [
+		{
+			"files": ["**/*.test.ts", "**/*.test.tsx"],
+			"rules": { "no-magic-numbers": "off", "react/jsx-no-literals": "off" }
+		}
+	]
+}

@@ -5,6 +5,7 @@
 	"description": "Root tooling only (the spec and plan tooling live in .agents/skills/*/scripts/). The apps have their own manifests.",
 	"devDependencies": {
 		"@types/node": "^24",
+		"oxc-parser": "^0.161.0",
 		"vitest": "^3",
 		"yaml": "^2",
 		"zod": "^4"
