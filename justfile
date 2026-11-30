@@ -77,3 +77,7 @@ test-web:
 fmt:
     if [ -d backend ]; then cd backend && gofmt -w . ; fi
     if [ -d frontend ]; then cd frontend && bunx prettier --write .; fi
+
+# Regenerate the web API types from backend/api/openapi.yaml (committed; the contract dev spec checks they are fresh)
+gen-api:
+    bunx openapi-typescript backend/api/openapi.yaml -o frontend/src/shared/api/schema.d.ts

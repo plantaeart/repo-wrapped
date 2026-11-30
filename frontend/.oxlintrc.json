@@ -1,4 +1,5 @@
 {
+	"ignorePatterns": ["src/shared/api/schema.d.ts"],
 	"plugins": ["react", "typescript"],
 	"categories": { "correctness": "error", "suspicious": "error" },
 	"rules": {

@@ -11,6 +11,7 @@
 | `T-RW-DEV-005` | `.agents/skills/rw-architecture/scripts/onetype/web.dev.spec.ts` | `S-RW-DEV-004` |
 | `T-RW-DEV-006` | `.agents/skills/rw-architecture/scripts/onetype/web.dev.spec.ts` | `S-RW-DEV-004` |
 | `T-RW-DEV-007` | `.agents/skills/rw-architecture/scripts/onetype/web.dev.spec.ts` | `S-RW-DEV-004` |
+| `T-RW-DEV-008` | `.agents/skills/rw-architecture/scripts/contract/schemaFresh.dev.spec.ts` | `S-RW-WEB-002` |
 | `T-RW-DEV-013` | `.agents/skills/rw-delegation-plan/scripts/plan/plan.dev.spec.ts` | `S-RW-DEV-006` |
 | `T-RW-DEV-014` | `.agents/skills/rw-delegation-plan/scripts/plan/plan.dev.spec.ts` | `S-RW-DEV-006` |
 | `T-RW-DEV-015` | `.agents/skills/rw-delegation-plan/scripts/plan/plan.dev.spec.ts` | `S-RW-DEV-006` |
@@ -150,3 +151,15 @@
 | `T-RW-WEB-002` | `frontend/src/App.test.tsx` | `S-RW-WEB-001` |
 | `T-RW-WEB-003` | `frontend/src/App.test.tsx` | `S-RW-WEB-001` |
 | `T-RW-WEB-004` | `frontend/src/shared/i18n/translate.test.ts` | `S-RW-WEB-001` |
+| `T-RW-WEB-005` | `frontend/src/shared/api/apiClient.test.ts` | `S-RW-WEB-002` |
+| `T-RW-WEB-006` | `frontend/src/shared/api/apiClient.test.ts` | `S-RW-WEB-002` |
+| `T-RW-WEB-007` | `frontend/src/shared/api/apiClient.test.ts` | `S-RW-WEB-002` |
+| `T-RW-WEB-008` | `frontend/src/shared/api/apiClient.test.ts` | `S-RW-WEB-002` |
+| `T-RW-WEB-009` | `frontend/src/features/wrapped/hooks/useJobStream.test.ts` | `S-RW-WEB-003` |
+| `T-RW-WEB-010` | `frontend/src/features/wrapped/hooks/useJobStream.test.ts` | `S-RW-WEB-003` |
+| `T-RW-WEB-011` | `frontend/src/features/wrapped/hooks/useJobStream.test.ts` | `S-RW-WEB-003` |
+| `T-RW-WEB-012` | `frontend/src/features/wrapped/hooks/useJobStream.test.ts` | `S-RW-WEB-003` |
+| `T-RW-WEB-013` | `frontend/src/features/wrapped/hooks/useJobStream.test.ts` | `S-RW-WEB-003` |
+| `T-RW-WEB-014` | `frontend/src/features/wrapped/hooks/useJobStream.test.ts` | `S-RW-WEB-003` |
+| `T-RW-WEB-053` | `frontend/src/features/wrapped/hooks/useJobStream.test.ts` | `S-RW-WEB-003` |
+| `T-RW-WEB-054` | `frontend/src/features/wrapped/hooks/useJobStream.test.ts` | `S-RW-WEB-003` |

@@ -46,44 +46,44 @@ paths:
               schema:
                 $ref: '#/components/schemas/ContributorsResponse'
         '401':
-        content:
-          application/problem+json:
-            schema:
-              $ref: '#/components/schemas/Problem'
-        description: provider.authRequired
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: provider.authRequired
         '404':
-        content:
-          application/problem+json:
-            schema:
-              $ref: '#/components/schemas/Problem'
-        description: repo.notFound
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: repo.notFound
         '422':
-        content:
-          application/problem+json:
-            schema:
-              $ref: '#/components/schemas/Problem'
-        description: repo.url.invalid, repo.url.unsupported
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: repo.url.invalid, repo.url.unsupported
         '429':
           headers:
             Retry-After:
               $ref: '#/components/headers/RetryAfter'
-        content:
-          application/problem+json:
-            schema:
-              $ref: '#/components/schemas/Problem'
-        description: provider.rateLimited
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: provider.rateLimited
         '502':
-        content:
-          application/problem+json:
-            schema:
-              $ref: '#/components/schemas/Problem'
-        description: provider.unavailable
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: provider.unavailable
         '500':
-        content:
-          application/problem+json:
-            schema:
-              $ref: '#/components/schemas/Problem'
-        description: server.internal
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: server.internal
   /api/v1/wrapped:
     post:
       operationId: startWrapped
@@ -108,38 +108,38 @@ paths:
               schema:
                 $ref: '#/components/schemas/StartWrappedResponse'
         '400':
-        content:
-          application/problem+json:
-            schema:
-              $ref: '#/components/schemas/Problem'
-        description: request.invalidBody
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: request.invalidBody
         '413':
-        content:
-          application/problem+json:
-            schema:
-              $ref: '#/components/schemas/Problem'
-        description: request.tooLarge
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: request.tooLarge
         '422':
-        content:
-          application/problem+json:
-            schema:
-              $ref: '#/components/schemas/Problem'
-        description: repo.url.invalid, repo.url.unsupported, request.invalidLogin
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: repo.url.invalid, repo.url.unsupported, request.invalidLogin
         '503':
           headers:
             Retry-After:
               $ref: '#/components/headers/RetryAfter'
-        content:
-          application/problem+json:
-            schema:
-              $ref: '#/components/schemas/Problem'
-        description: job.capacity
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: job.capacity
         '500':
-        content:
-          application/problem+json:
-            schema:
-              $ref: '#/components/schemas/Problem'
-        description: server.internal
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: server.internal
   /api/v1/wrapped/{id}:
     parameters:
       - $ref: '#/components/parameters/JobId'
@@ -154,11 +154,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/Job'
         '404':
-        content:
-          application/problem+json:
-            schema:
-              $ref: '#/components/schemas/Problem'
-        description: job.notFound
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: job.notFound
     delete:
       operationId: cancelJob
       summary: Cancel a job (idempotent once it ended)
@@ -166,11 +166,11 @@ paths:
         '204':
           description: The job is cancelled or already ended.
         '404':
-        content:
-          application/problem+json:
-            schema:
-              $ref: '#/components/schemas/Problem'
-        description: job.notFound
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: job.notFound
   /api/v1/wrapped/{id}/events:
     parameters:
       - $ref: '#/components/parameters/JobId'
@@ -193,11 +193,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/JobEvent'
         '404':
-        content:
-          application/problem+json:
-            schema:
-              $ref: '#/components/schemas/Problem'
-        description: job.notFound
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: job.notFound
 components:
   parameters:
     JobId:

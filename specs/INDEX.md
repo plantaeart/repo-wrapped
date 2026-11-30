@@ -16,11 +16,11 @@ title). The rules are in `specs/spec-template.yaml`; the method is in the `rw-sp
 | PROVIDER | 0 | 0 | 7 | 0 | 0 | 7 |
 | ANALYSIS | 0 | 0 | 5 | 0 | 0 | 5 |
 | JOB | 0 | 0 | 4 | 0 | 0 | 4 |
-| WEB | 0 | 0 | 1 | 0 | 0 | 1 |
+| WEB | 0 | 0 | 3 | 0 | 0 | 3 |
 | UI | 0 | 0 | 0 | 0 | 0 | 0 |
 | DEV | 0 | 0 | 5 | 0 | 0 | 5 |
 
-Test codes in titles: GO 129, WEB 4, DEV 13. Test files carrying at least one: 49 of 60.
+Test codes in titles: GO 129, WEB 16, DEV 14. Test files carrying at least one: 52 of 63.
 
 ## API
 
@@ -87,6 +87,8 @@ Frontend flows - home form, contributor picker, story player, data fetching.
 | Code | Title | Status | Summary |
 | --- | --- | --- | --- |
 | `S-RW-WEB-001` | The app shell routes between the home and the wrapped page with messages | implemented | Routes /, /wrapped/:id and a not-found page, all text coming from the typed messages catalogue. |
+| `S-RW-WEB-002` | The API client sends typed requests and turns problems into errors | implemented | apiClient calls the backend with generated types, and a problem+json answer becomes a ProblemError carrying its stable code. |
+| `S-RW-WEB-003` | A job-stream hook follows the SSE events of a job | implemented | useJobStream(id) opens an EventSource, exposes stage progress, the result or the failure, and closes the stream when done or unmounted. |
 
 ## DEV
 
