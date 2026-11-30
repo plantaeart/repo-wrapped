@@ -4,6 +4,7 @@ import {
 	useRef,
 	type KeyboardEvent,
 	type MouseEvent,
+	type PointerEvent,
 	type ReactNode
 } from 'react';
 import styles from '@/shared/ui/base/BaseModal.module.css';
@@ -33,6 +34,7 @@ export function BaseModal({
 	const titleId = useId();
 	const dialog = useRef<HTMLDialogElement>(null);
 	const opener = useRef<Element | null>(null);
+	const pressedOnBackdrop = useRef(false);
 
 	useEffect(() => {
 		const element = dialog.current;
@@ -53,8 +55,14 @@ export function BaseModal({
 		onClose();
 	}
 
+	// A drag that starts inside (selecting text) and ends on the backdrop is not a click on the backdrop.
+	function backdropPress(event: PointerEvent<HTMLDialogElement>) {
+		pressedOnBackdrop.current = event.target === event.currentTarget;
+	}
+
 	function backdropClick(event: MouseEvent<HTMLDialogElement>) {
-		if (event.target === event.currentTarget) onClose();
+		if (event.target === event.currentTarget && pressedOnBackdrop.current) onClose();
+		pressedOnBackdrop.current = false;
 	}
 
 	return (
@@ -64,6 +72,7 @@ export function BaseModal({
 			aria-labelledby={titleId}
 			onCancel={(event) => event.preventDefault()}
 			onKeyDown={keyDown}
+			onPointerDown={backdropPress}
 			onClick={backdropClick}
 		>
 			{open && (

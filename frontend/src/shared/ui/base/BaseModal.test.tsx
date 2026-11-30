@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -50,6 +50,12 @@ describe('BaseModal', () => {
 			expect(onClose).toHaveBeenCalledOnce();
 			unmount();
 		}
+		// A press that starts inside the dialog and ends on the backdrop (text selection) does not close it.
+		const onClose = vi.fn();
+		render(<Harness onClose={onClose} />);
+		fireEvent.pointerDown(screen.getByLabelText('Field'));
+		fireEvent.click(screen.getByRole('dialog'));
+		expect(onClose).not.toHaveBeenCalled();
 	});
 
 	it('T-RW-WEB-071 gives the focus back to the element that opened it', async () => {

@@ -5,7 +5,7 @@ export const messages = {
 			lead: 'Your Repo,',
 			accent: 'Wrapped',
 			tagline: 'Paste a GitHub repository and watch its story unfold.',
-			stat: '{count} highlights, one story'
+			stat: 'Up to {count} highlights, one story'
 		},
 		pills: {
 			streak: 'Longest streak',

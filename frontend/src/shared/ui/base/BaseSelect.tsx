@@ -5,7 +5,8 @@ import {
 	useRef,
 	useState,
 	type FocusEvent,
-	type KeyboardEvent
+	type KeyboardEvent,
+	type MouseEvent
 } from 'react';
 import styles from '@/shared/ui/base/BaseSelect.module.css';
 import { BaseIcon } from '@/shared/ui/base/BaseIcon';
@@ -96,6 +97,11 @@ export function BaseSelect({
 		if (!root.current?.contains(event.relatedTarget)) close(false);
 	}
 
+	// A press on the popup's own padding must not blur the search box (that would close the list).
+	function keepFocus(event: MouseEvent<HTMLDivElement>) {
+		if (event.target === event.currentTarget) event.preventDefault();
+	}
+
 	function triggerKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
 		if (event.key !== Key.ARROW_DOWN || open) return;
 		event.preventDefault();
@@ -152,6 +158,7 @@ export function BaseSelect({
 					ref={popup}
 					className={joinTokens(styles.popup, above ? styles.above : styles.below)}
 					onKeyDown={popupKeyDown}
+					onMouseDown={keepFocus}
 				>
 					{searchable && (
 						<input

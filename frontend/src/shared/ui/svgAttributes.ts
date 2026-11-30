@@ -1,6 +1,8 @@
+import { GRAPH_HEIGHT, GRAPH_WIDTH } from '@/shared/constants/graph';
+
 /** Static attributes of the background SVG: it fills the screen and crops instead of stretching. */
 export const BACKGROUND_SVG = {
-	viewBox: '0 0 1440 900',
+	viewBox: `0 0 ${GRAPH_WIDTH} ${GRAPH_HEIGHT}`,
 	preserveAspectRatio: 'xMidYMid slice',
 	focusable: 'false'
 } as const;
