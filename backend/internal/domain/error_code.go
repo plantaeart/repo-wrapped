@@ -16,6 +16,8 @@ const (
 	ErrorCodeProviderAuthRequired ErrorCode = "provider.authRequired"
 	ErrorCodeProviderRateLimited  ErrorCode = "provider.rateLimited"
 	ErrorCodeProviderUnavailable  ErrorCode = "provider.unavailable"
+
+	ErrorCodeContributorNotFound ErrorCode = "contributor.notFound"
 )
 
 // ErrorCodeValues lists every code.
@@ -24,6 +26,7 @@ func ErrorCodeValues() []ErrorCode {
 		ErrorCodeRouteNotFound, ErrorCodeMethodNotAllowed, ErrorCodeServerInternal,
 		ErrorCodeRepoURLInvalid, ErrorCodeRepoURLUnsupported, ErrorCodeRepoNotFound,
 		ErrorCodeProviderAuthRequired, ErrorCodeProviderRateLimited, ErrorCodeProviderUnavailable,
+		ErrorCodeContributorNotFound,
 	}
 }
 

@@ -7,9 +7,9 @@ import (
 
 // RepoRef identifies a repository on a provider.
 type RepoRef struct {
-	Provider Provider
-	Owner    string
-	Name     string
+	Provider Provider `json:"provider"`
+	Owner    string   `json:"owner"`
+	Name     string   `json:"name"`
 }
 
 // NewRepoRef validates its parts once; nothing downstream re-checks them.

@@ -14,13 +14,13 @@ title). The rules are in `specs/spec-template.yaml`; the method is in the `rw-sp
 | API | 0 | 0 | 1 | 0 | 0 | 1 |
 | DOMAIN | 0 | 0 | 2 | 0 | 0 | 2 |
 | PROVIDER | 0 | 0 | 7 | 0 | 0 | 7 |
-| ANALYSIS | 0 | 0 | 0 | 0 | 0 | 0 |
+| ANALYSIS | 0 | 0 | 5 | 0 | 0 | 5 |
 | JOB | 0 | 0 | 0 | 0 | 0 | 0 |
 | WEB | 0 | 0 | 0 | 0 | 0 | 0 |
 | UI | 0 | 0 | 0 | 0 | 0 | 0 |
 | DEV | 0 | 0 | 4 | 0 | 0 | 4 |
 
-Test codes in titles: GO 57, WEB 0, DEV 9. Test files carrying at least one: 22 of 24.
+Test codes in titles: GO 85, WEB 0, DEV 9. Test files carrying at least one: 34 of 38.
 
 ## API
 
@@ -52,6 +52,18 @@ Repository providers (GitHub first) - what is fetched, auth, rate limits, error 
 | `S-RW-PROVIDER-005` | The GitHub adapter reads pull requests and languages | implemented | PullRequests() maps author, dates and state with a cap and a truncated flag; Languages() gives share by size, largest first. |
 | `S-RW-PROVIDER-006` | GitHub failures become domain errors | implemented | Not found, unauthorised, rate limited and unavailable GitHub answers map to four domain errors the API turns into status codes. |
 | `S-RW-PROVIDER-007` | A token authenticates GitHub calls, from the request or the server | implemented | The request token wins over the server default; GitHub GraphQL needs one, so without any the adapter returns ErrUnauthorized before calling. |
+
+## ANALYSIS
+
+Highlights - each computation of the Wrapped, the user filter, the partial-data flag.
+
+| Code | Title | Status | Summary |
+| --- | --- | --- | --- |
+| `S-RW-ANALYSIS-001` | Highlights come from strategies run by a registry, with the partial flag | implemented | The registry runs every Highlight strategy in a fixed order, skips those without enough data, reports progress and flags partial data. |
+| `S-RW-ANALYSIS-002` | The overview and top-contributors highlights, global and per user | implemented | Overview gives totals, first commit and age; TopContributors ranks by commits globally and gives rank and share for one user. |
+| `S-RW-ANALYSIS-003` | Time highlights: busiest day, longest streak, activity clock | implemented | Busiest day, longest daily streak and the hour histogram with a chronotype, all in UTC, global or for one user. |
+| `S-RW-ANALYSIS-004` | Commit and pull-request highlights: biggest commit and pull requests | implemented | BiggestCommit finds the largest change by lines; PullRequests counts opened and merged and gives the median time to merge. |
+| `S-RW-ANALYSIS-005` | Languages highlight and the user filter | implemented | Languages is repository-wide and left out for a user; an unknown user is refused with ErrContributorNotFound. |
 
 ## DEV
 
