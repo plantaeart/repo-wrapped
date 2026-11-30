@@ -1,0 +1,35 @@
+:root {
+	--color-bg: #0f1020;
+	--color-surface: #1b1d36;
+	--color-text: #f4f4fb;
+	--color-muted: #a3a6c8;
+	--color-accent: #7c5cff;
+	--color-error: #ff7a8a;
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 1rem;
+	--space-4: 1.5rem;
+	--space-5: 2.5rem;
+	--radius-1: 0.5rem;
+	--radius-round: 50%;
+	--size-avatar: 2rem;
+	--size-page: 40rem;
+	--font-1: 0.875rem;
+	--font-2: 1rem;
+	--font-3: 2rem;
+	--focus-ring: 2px solid var(--color-accent);
+}
+
+body {
+	margin: 0;
+	background: var(--color-bg);
+	color: var(--color-text);
+	font:
+		var(--font-2) system-ui,
+		sans-serif;
+}
+
+:focus-visible {
+	outline: var(--focus-ring);
+	outline-offset: 2px;
+}

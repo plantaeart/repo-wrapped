@@ -1,0 +1,9 @@
+.name {
+	margin: 0;
+	font-size: var(--font-2);
+}
+
+.description {
+	margin: 0;
+	color: var(--color-muted);
+}

@@ -16,11 +16,11 @@ title). The rules are in `specs/spec-template.yaml`; the method is in the `rw-sp
 | PROVIDER | 0 | 0 | 7 | 0 | 0 | 7 |
 | ANALYSIS | 0 | 0 | 5 | 0 | 0 | 5 |
 | JOB | 0 | 0 | 4 | 0 | 0 | 4 |
-| WEB | 0 | 0 | 3 | 0 | 0 | 3 |
+| WEB | 0 | 0 | 6 | 0 | 0 | 6 |
 | UI | 0 | 0 | 0 | 0 | 0 | 0 |
 | DEV | 0 | 0 | 5 | 0 | 0 | 5 |
 
-Test codes in titles: GO 129, WEB 16, DEV 14. Test files carrying at least one: 52 of 63.
+Test codes in titles: GO 129, WEB 30, DEV 14. Test files carrying at least one: 56 of 67.
 
 ## API
 
@@ -89,6 +89,9 @@ Frontend flows - home form, contributor picker, story player, data fetching.
 | `S-RW-WEB-001` | The app shell routes between the home and the wrapped page with messages | implemented | Routes /, /wrapped/:id and a not-found page, all text coming from the typed messages catalogue. |
 | `S-RW-WEB-002` | The API client sends typed requests and turns problems into errors | implemented | apiClient calls the backend with generated types, and a problem+json answer becomes a ProblemError carrying its stable code. |
 | `S-RW-WEB-003` | A job-stream hook follows the SSE events of a job | implemented | useJobStream(id) opens an EventSource, exposes stage progress, the result or the failure, and closes the stream when done or unmounted. |
+| `S-RW-WEB-004` | The home form checks the repo URL and loads the contributors | implemented | Pasting a repo URL and submitting loads the contributors; a bad URL is flagged before any call and API problems show a mapped message. |
+| `S-RW-WEB-005` | The contributor picker chooses global or one user, then starts the job | implemented | Global is the default choice; a contributor can be searched and picked; Start posts the job and opens its page. |
+| `S-RW-WEB-006` | An optional GitHub token is kept for the session only | implemented | A token field sends the token with the API calls that start work; it lives in sessionStorage and can be cleared. |
 
 ## DEV
 
