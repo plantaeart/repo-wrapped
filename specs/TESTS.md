@@ -30,3 +30,16 @@
 | `T-RW-GO-015` | `backend/internal/adapter/httpapi/server_test.go` | `S-RW-API-001` |
 | `T-RW-GO-016` | `backend/internal/config/load_test.go` | `S-RW-API-001` |
 | `T-RW-GO-017` | `backend/internal/adapter/httpapi/log_middleware_test.go` | `S-RW-API-001` |
+| `T-RW-GO-018` | `backend/internal/domain/repo_ref_test.go` | `S-RW-DOMAIN-001` |
+| `T-RW-GO-019` | `backend/internal/domain/repo_ref_test.go` | `S-RW-DOMAIN-001` |
+| `T-RW-GO-020` | `backend/internal/domain/repo_ref_test.go` | `S-RW-DOMAIN-001` |
+| `T-RW-GO-021` | `backend/internal/domain/provider_test.go` | `S-RW-DOMAIN-002` |
+| `T-RW-GO-022` | `backend/internal/domain/provider_test.go` | `S-RW-DOMAIN-002` |
+| `T-RW-GO-023` | `backend/internal/domain/provider_test.go` | `S-RW-DOMAIN-002` |
+| `T-RW-GO-024` | `backend/internal/domain/provider_test.go` | `S-RW-DOMAIN-002` |
+| `T-RW-GO-025` | `backend/internal/app/provider_registry_test.go` | `S-RW-PROVIDER-001` |
+| `T-RW-GO-026` | `backend/internal/app/provider_registry_test.go` | `S-RW-PROVIDER-001` |
+| `T-RW-GO-027` | `backend/internal/app/provider_registry_test.go` | `S-RW-PROVIDER-001` |
+| `T-RW-GO-028` | `backend/internal/app/provider_registry_test.go` | `S-RW-PROVIDER-001` |
+| `T-RW-GO-029` | `backend/internal/app/provider_registry_test.go` | `S-RW-PROVIDER-001` |
+| `T-RW-GO-030` | `backend/internal/app/provider_registry_test.go` | `S-RW-PROVIDER-001` |

@@ -9,11 +9,22 @@ const (
 	ErrorCodeRouteNotFound    ErrorCode = "route.notFound"
 	ErrorCodeMethodNotAllowed ErrorCode = "route.methodNotAllowed"
 	ErrorCodeServerInternal   ErrorCode = "server.internal"
+
+	ErrorCodeRepoURLInvalid       ErrorCode = "repo.url.invalid"
+	ErrorCodeRepoURLUnsupported   ErrorCode = "repo.url.unsupported"
+	ErrorCodeRepoNotFound         ErrorCode = "repo.notFound"
+	ErrorCodeProviderAuthRequired ErrorCode = "provider.authRequired"
+	ErrorCodeProviderRateLimited  ErrorCode = "provider.rateLimited"
+	ErrorCodeProviderUnavailable  ErrorCode = "provider.unavailable"
 )
 
 // ErrorCodeValues lists every code.
 func ErrorCodeValues() []ErrorCode {
-	return []ErrorCode{ErrorCodeRouteNotFound, ErrorCodeMethodNotAllowed, ErrorCodeServerInternal}
+	return []ErrorCode{
+		ErrorCodeRouteNotFound, ErrorCodeMethodNotAllowed, ErrorCodeServerInternal,
+		ErrorCodeRepoURLInvalid, ErrorCodeRepoURLUnsupported, ErrorCodeRepoNotFound,
+		ErrorCodeProviderAuthRequired, ErrorCodeProviderRateLimited, ErrorCodeProviderUnavailable,
+	}
 }
 
 // ParseErrorCode returns the code named s, or an error for an unknown one.

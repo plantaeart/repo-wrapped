@@ -12,15 +12,15 @@ title). The rules are in `specs/spec-template.yaml`; the method is in the `rw-sp
 | Type | draft | approved | implemented | deprecated | removed | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | API | 0 | 0 | 1 | 0 | 0 | 1 |
-| DOMAIN | 0 | 0 | 0 | 0 | 0 | 0 |
-| PROVIDER | 0 | 0 | 0 | 0 | 0 | 0 |
+| DOMAIN | 0 | 0 | 2 | 0 | 0 | 2 |
+| PROVIDER | 0 | 0 | 1 | 0 | 0 | 1 |
 | ANALYSIS | 0 | 0 | 0 | 0 | 0 | 0 |
 | JOB | 0 | 0 | 0 | 0 | 0 | 0 |
 | WEB | 0 | 0 | 0 | 0 | 0 | 0 |
 | UI | 0 | 0 | 0 | 0 | 0 | 0 |
 | DEV | 0 | 0 | 4 | 0 | 0 | 4 |
 
-Test codes in titles: GO 17, WEB 0, DEV 9. Test files carrying at least one: 11 of 11.
+Test codes in titles: GO 30, WEB 0, DEV 9. Test files carrying at least one: 14 of 15.
 
 ## API
 
@@ -29,6 +29,23 @@ HTTP endpoints and event streams (SSE) - shapes, status codes, validation, error
 | Code | Title | Status | Summary |
 | --- | --- | --- | --- |
 | `S-RW-API-001` | The server answers health, shapes errors and shuts down cleanly | implemented | GET /api/v1/health, problem+json errors with a stable code, a request id on every response, graceful shutdown, config validated at start. |
+
+## DOMAIN
+
+Domain entities and enums - repo references, providers, URL parsing, value rules.
+
+| Code | Title | Status | Summary |
+| --- | --- | --- | --- |
+| `S-RW-DOMAIN-001` | A repo reference is validated and has a stable key | implemented | RepoRef holds provider, owner and name; invalid parts are refused and Key() gives one lowercase identity used by caches and jobs. |
+| `S-RW-DOMAIN-002` | Domain enums parse strictly and list their values | implemented | Provider (and the enums added later) is a string type with a const block, a Parse that refuses unknown text and a Values list. |
+
+## PROVIDER
+
+Repository providers (GitHub first) - what is fetched, auth, rate limits, error translation.
+
+| Code | Title | Status | Summary |
+| --- | --- | --- | --- |
+| `S-RW-PROVIDER-001` | A registry resolves a repo URL to the one provider that claims it | implemented | ProviderRegistry sanity-checks the URL, asks each provider parser to claim it and returns the provider and the reference. |
 
 ## DEV
 

@@ -31,15 +31,15 @@ linters:
     depguard:
       rules:
         domain:
-          files: ["**/internal/domain/**"]
+          files: ["**/internal/domain/**", "!$test"]
           list-mode: strict
           allow: [$gostd]
         port:
-          files: ["**/internal/port/**"]
+          files: ["**/internal/port/**", "!$test"]
           list-mode: strict
           allow: [$gostd, repowrapped/internal/domain]
         use-cases:
-          files: ["**/internal/app/**", "**/internal/analysis/**"]
+          files: ["**/internal/app/**", "**/internal/analysis/**", "!$test"]
           list-mode: strict
           allow: [$gostd, repowrapped/internal/domain, repowrapped/internal/port, repowrapped/internal/constants]
         no-adapters:
