@@ -57,41 +57,45 @@ export function RepoSearchBar() {
 		<div className={styles.dock}>
 			{contributors.data && submitted && <RepoSummaryPanel repo={contributors.data.repo} />}
 			<form className={styles.bar} onSubmit={submit} noValidate>
-				<BaseInput
-					label={t('home.urlLabel')}
-					type={InputType.URL}
-					placeholder={t('home.urlPlaceholder')}
-					value={value}
-					error={invalid ? t('home.invalidUrl') : undefined}
-					onChange={setValue}
-				/>
-				<BaseButton
-					type={ButtonType.SUBMIT}
-					variant={BaseButtonVariant.GHOST}
-					loading={contributors.isFetching}
-				>
-					{contributors.isFetching ? t('home.loading') : t('home.submit')}
-				</BaseButton>
-				<ContributorSelect
-					contributors={contributors.data?.contributors}
-					login={login}
-					onChange={setLogin}
-				/>
-				<div className={styles.actions}>
+				<div className={styles.row}>
+					<BaseInput
+						label={t('home.urlLabel')}
+						type={InputType.URL}
+						placeholder={t('home.urlPlaceholder')}
+						value={value}
+						error={invalid ? t('home.invalidUrl') : undefined}
+						onChange={setValue}
+					/>
 					<BaseButton
-						variant={BaseButtonVariant.ICON}
-						label={t('home.token.open')}
-						onClick={() => setTokenOpen(true)}
+						type={ButtonType.SUBMIT}
+						variant={BaseButtonVariant.GHOST}
+						loading={contributors.isFetching}
 					>
-						<BaseIcon name={IconName.KEY} />
+						{contributors.isFetching ? t('home.loading') : t('home.submit')}
 					</BaseButton>
-					<BaseButton
-						disabled={!canWrap}
-						loading={start.isPending}
-						onClick={() => start.mutate(login)}
-					>
-						{start.isPending ? t('home.starting') : t('home.start')}
-					</BaseButton>
+				</div>
+				<div className={styles.row}>
+					<ContributorSelect
+						contributors={contributors.data?.contributors}
+						login={login}
+						onChange={setLogin}
+					/>
+					<div className={styles.actions}>
+						<BaseButton
+							variant={BaseButtonVariant.ICON}
+							label={t('home.token.open')}
+							onClick={() => setTokenOpen(true)}
+						>
+							<BaseIcon name={IconName.KEY} />
+						</BaseButton>
+						<BaseButton
+							disabled={!canWrap}
+							loading={start.isPending}
+							onClick={() => start.mutate(login)}
+						>
+							{start.isPending ? t('home.starting') : t('home.start')}
+						</BaseButton>
+					</div>
 				</div>
 			</form>
 			<div aria-live={AriaLive.POLITE}>

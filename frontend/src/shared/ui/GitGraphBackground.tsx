@@ -62,36 +62,36 @@ export function GitGraphBackground() {
 				</radialGradient>
 			</defs>
 			<rect width={GRAPH_WIDTH} height={GRAPH_HEIGHT} fill={glowFill} />
-			<g className={styles.branches}>
+			<g className={styles.scene}>
 				{graph.branches.map((branch, index) => (
 					<path key={index} {...BRANCH_LINE} className={styles.branch} d={pathOf(branch)} />
 				))}
-			</g>
-			{graph.commits.map((commit) => (
-				<circle
-					key={commit.x * graph.branches.length + commit.branch}
-					className={styles.commit}
-					cx={commit.x}
-					cy={commit.y}
-					r={GRAPH_DOT_RADIUS}
-				/>
-			))}
-			{state === AnimationState.RUNNING &&
-				travelers.map((traveler, index) => (
-					<motion.circle
-						key={index}
-						className={styles.traveler}
-						r={GRAPH_TRAVELER_RADIUS}
-						initial={{ cx: traveler.xs[0] ?? 0, cy: traveler.ys[0] ?? 0 }}
-						animate={{ cx: traveler.xs, cy: traveler.ys }}
-						transition={{
-							duration: traveler.duration,
-							delay: traveler.delay,
-							ease: TRAVEL_EASE,
-							repeat: Infinity
-						}}
+				{graph.commits.map((commit) => (
+					<circle
+						key={commit.x * graph.branches.length + commit.branch}
+						className={styles.commit}
+						cx={commit.x}
+						cy={commit.y}
+						r={GRAPH_DOT_RADIUS}
 					/>
 				))}
+				{state === AnimationState.RUNNING &&
+					travelers.map((traveler, index) => (
+						<motion.circle
+							key={index}
+							className={styles.traveler}
+							r={GRAPH_TRAVELER_RADIUS}
+							initial={{ cx: traveler.xs[0] ?? 0, cy: traveler.ys[0] ?? 0 }}
+							animate={{ cx: traveler.xs, cy: traveler.ys }}
+							transition={{
+								duration: traveler.duration,
+								delay: traveler.delay,
+								ease: TRAVEL_EASE,
+								repeat: Infinity
+							}}
+						/>
+					))}
+			</g>
 		</svg>
 	);
 }

@@ -13,3 +13,7 @@
 	margin: 0;
 	font-size: var(--font-2);
 }
+
+.panel > p {
+	margin: 0;
+}

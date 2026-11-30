@@ -32,7 +32,7 @@
 	filter: drop-shadow(0 0 6px var(--color-accent));
 }
 
-[data-animation='running'] .branches {
+[data-animation='running'] .scene {
 	animation: drift 40s ease-in-out infinite alternate;
 }
 

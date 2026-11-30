@@ -1,13 +1,8 @@
 .pills {
 	display: flex;
 	flex-wrap: wrap;
+	align-items: center;
 	justify-content: center;
 	gap: var(--space-3);
 	margin-top: var(--space-4);
-}
-
-@media (min-width: 48rem) {
-	.pills > :nth-child(2) {
-		margin-top: var(--space-4);
-	}
 }
