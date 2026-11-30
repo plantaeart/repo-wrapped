@@ -17,10 +17,10 @@ title). The rules are in `specs/spec-template.yaml`; the method is in the `rw-sp
 | ANALYSIS | 0 | 0 | 5 | 0 | 0 | 5 |
 | JOB | 0 | 0 | 4 | 0 | 0 | 4 |
 | WEB | 0 | 0 | 7 | 0 | 0 | 7 |
-| UI | 0 | 0 | 4 | 0 | 0 | 4 |
+| UI | 0 | 0 | 7 | 0 | 0 | 7 |
 | DEV | 0 | 0 | 6 | 0 | 0 | 6 |
 
-Test codes in titles: GO 138, WEB 56, DEV 15. Test files carrying at least one: 74 of 86.
+Test codes in titles: GO 138, WEB 73, DEV 15. Test files carrying at least one: 80 of 92.
 
 ## API
 
@@ -105,6 +105,9 @@ Slides, animation, layout, accessibility, messages.
 | `S-RW-UI-002` | The slide registry maps highlight kinds to slides, with intro and outro | implemented | Each HighlightKind has a slide component; unknown kinds are skipped; an intro and an outro frame the story, global or per user. |
 | `S-RW-UI-003` | Overview, contributors and time slides render their highlight | implemented | Slides for Overview, TopContributors, BusiestDay, LongestStreak and ActivityClock show the payload figures with count-up and the chronotype. |
 | `S-RW-UI-004` | Biggest commit, pull request and language slides render their highlight | implemented | Slides for BiggestCommit, PullRequests and Languages show headline and size, opened/merged/median merge time, and a language bar with other. |
+| `S-RW-UI-005` | Base button, input and chip are accessible building blocks | implemented | BaseButton, BaseInput and BaseChip wrap the native controls with variants, a loading state, linked labels, hints and errors. |
+| `S-RW-UI-006` | BaseSelect is a searchable listbox with keyboard support | implemented | BaseSelect opens a listbox of options with an optional search, arrow keys, Enter, Escape and outside click, following the combobox pattern. |
+| `S-RW-UI-007` | BaseModal and BasePanel give dialogs and surfaces one look | implemented | BaseModal is a native dialog with title, close, Escape, backdrop dismissal and focus return; BasePanel is a labelled surface. |
 
 ## DEV
 

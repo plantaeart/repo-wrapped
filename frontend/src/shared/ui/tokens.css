@@ -1,9 +1,16 @@
+/* Layout switches at 48rem (media queries cannot read custom properties, so the literal is repeated in the CSS modules). */
 :root {
 	--color-bg: #0f1020;
 	--color-surface: #1b1d36;
 	--color-text: #f4f4fb;
 	--color-muted: #a3a6c8;
-	--color-accent: #7c5cff;
+	--color-accent: #f6e27a;
+	--color-on-accent: #17182e;
+	--color-accent-2: #7c5cff;
+	--color-glass: rgb(27 29 54 / 62%);
+	--color-glass-strong: rgb(18 19 40 / 86%);
+	--color-glass-border: rgb(255 255 255 / 16%);
+	--color-backdrop: rgb(6 7 18 / 62%);
 	--color-error: #ff7a8a;
 	--space-1: 0.25rem;
 	--space-2: 0.5rem;
@@ -12,12 +19,21 @@
 	--space-5: 2.5rem;
 	--radius-1: 0.5rem;
 	--radius-round: 50%;
+	--radius-pill: 999px;
+	--radius-frame: 1.75rem;
+	--shadow-float: 0 1.25rem 3rem rgb(0 0 0 / 45%);
+	--duration-fast: 150ms;
+	--z-modal: 10;
+	--size-control: 2.75rem;
+	--size-select-list: 18rem;
 	--size-avatar: 2rem;
 	--size-bar: 0.25rem;
 	--size-page: 40rem;
 	--font-1: 0.875rem;
 	--font-2: 1rem;
 	--font-3: 2rem;
+	--font-4: clamp(2.5rem, 8vw, 5rem);
+	--font-display-weight: 800;
 	--focus-ring: 2px solid var(--color-accent);
 }
 

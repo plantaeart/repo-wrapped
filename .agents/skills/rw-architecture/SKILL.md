@@ -35,6 +35,7 @@ frontend/src/shared/{enums,constants,i18n,ui}            cross-feature code; fea
 
 - Container/presentational: containers (hooks, data) render presentational components (props only).
 - Server state = TanStack Query; local state = component state; no global store until needed.
+- Screens use the `Base*` kit (`shared/ui/base/`), never a raw `button`, `input` or `dialog`; the kit takes its texts as props.
 - One component / hook / type per file; a component file is PascalCase (`HomePage.tsx`), any other file camelCase after its single export (`apiClient.ts`); no `index.ts` barrels. Checked by `just lint-web` (S-RW-DEV-004).
 
 ## Go vs FastAPI (summary; the full page lands with the docs step)
