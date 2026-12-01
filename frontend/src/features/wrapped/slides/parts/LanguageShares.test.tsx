@@ -20,6 +20,7 @@ describe('LanguageShares', () => {
 		const meter = screen.getByRole('meter', { name: 'TypeScript' });
 		expect(meter).toHaveAttribute('aria-valuenow', '30');
 		expect(meter).toHaveAttribute('aria-valuemax', '100');
+		expect(meter.firstElementChild).toHaveStyle({ transform: 'scaleX(0.3)' });
 		expect(screen.getByRole('meter', { name: 'Other' })).toHaveAttribute('aria-valuenow', '10');
 	});
 });
