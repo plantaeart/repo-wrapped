@@ -11,7 +11,11 @@ export type Wrapped = components['schemas']['Wrapped'];
 export const wrappedSchema = z
 	.object({
 		repo: repositorySchema,
-		filter: z.object({ login: z.string().optional() }),
+		filter: z.object({
+			login: z.string().optional(),
+			from: z.string().optional(),
+			until: z.string().optional()
+		}),
 		generatedAt: z.string(),
 		partial: z.boolean(),
 		highlights: z.array(z.object({ kind: z.string(), data: z.unknown() }))

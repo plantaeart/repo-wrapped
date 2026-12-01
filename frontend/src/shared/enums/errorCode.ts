@@ -13,6 +13,7 @@ export const ErrorCode = {
 	REQUEST_INVALID_BODY: 'request.invalidBody',
 	REQUEST_TOO_LARGE: 'request.tooLarge',
 	REQUEST_INVALID_LOGIN: 'request.invalidLogin',
+	REQUEST_INVALID_PERIOD: 'request.invalidPeriod',
 	CONTRIBUTOR_NOT_FOUND: 'contributor.notFound',
 	WRAPPED_EMPTY: 'wrapped.empty',
 	JOB_NOT_FOUND: 'job.notFound',

@@ -9,6 +9,9 @@ refs:
 related:
   - S-RW-ANALYSIS-001
   - S-RW-PROVIDER-001
+  - S-RW-DOMAIN-003
+  - S-RW-JOB-005
+  - S-RW-JOB-006
 tests:
   - T-RW-GO-086
   - T-RW-GO-087
@@ -16,6 +19,8 @@ tests:
   - T-RW-GO-089
   - T-RW-GO-090
   - T-RW-GO-091
+  - T-RW-GO-209
+  - T-RW-GO-213
   - T-RW-GO-092
 ---
 
@@ -31,6 +36,8 @@ Fetching and analysing takes seconds to minutes. A job owns its goroutine and it
 - R4 If a provider or analysis error occurs, the job shall be `failed` and hold the error code (the same code the API uses for that error).
 - R5 If the number of running jobs equals the limit, starting another shall fail with `ErrCapacity`.
 - R6 When a job is read after the retention time, the store shall report it as not found, whether or not another job was created since.
+- R7 If the request period is reversed or ends after today, starting the job shall fail with `ErrInvalidPeriod` before any job is created (S-RW-DOMAIN-003).
+- R8 If the request has a period and it holds no commit, the job shall be `failed` with code `wrapped.empty`.
 
 ## Invariants
 
@@ -45,6 +52,8 @@ Fetching and analysing takes seconds to minutes. A job owns its goroutine and it
 - A5 (R5) Given a limit of 2 and two blocked jobs, When a third is started, Then `ErrCapacity` is returned. [T-RW-GO-090]
 - A6 (R6) Given a clock moved past the retention and no job created since, When the job is read, Then `ErrJobNotFound` is returned. [T-RW-GO-091]
 - A7 (I1) Given a succeeded job, When a cancel and an error are applied, Then the status stays `succeeded`. [T-RW-GO-092]
+- A8 (R7) Given a `from` after `to` and a `to` in the future, When a job is started, Then `ErrInvalidPeriod` is returned and no job exists. [T-RW-GO-209]
+- A9 (R8) Given a period in which the history has no commit, When the job ends, Then it is `failed` with code `wrapped.empty`. [T-RW-GO-213]
 
 ## Out of scope
 

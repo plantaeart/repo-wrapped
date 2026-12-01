@@ -1,12 +1,16 @@
 import { useState, type SubmitEvent } from 'react';
+import { defaultPeriodChoice } from '@/features/home/components/defaultPeriodChoice';
 import { ContributorSelect, GLOBAL_LOGIN } from '@/features/home/components/ContributorSelect';
 import { looksLikeRepoUrl } from '@/features/home/components/looksLikeRepoUrl';
+import { PeriodControl } from '@/features/home/components/PeriodControl';
+import { periodRange } from '@/features/home/components/periodRange';
 import { ProblemMessage } from '@/features/home/components/ProblemMessage';
 import styles from '@/features/home/components/RepoSearchBar.module.css';
 import { RepoSummaryPanel } from '@/features/home/components/RepoSummaryPanel';
 import { TokenModal } from '@/features/home/components/TokenModal';
 import { useContributors } from '@/features/home/hooks/useContributors';
 import { useStartWrapped } from '@/features/home/hooks/useStartWrapped';
+import { ISO_DATE_LENGTH } from '@/shared/constants/period';
 import { ProblemError } from '@/shared/api/problemError';
 import { AriaLive, ButtonType, InputType } from '@/shared/constants/htmlAttributes';
 import { ErrorCode } from '@/shared/enums/errorCode';
@@ -24,6 +28,8 @@ export function RepoSearchBar() {
 	const [submitted, setSubmitted] = useState<string>();
 	const [invalid, setInvalid] = useState(false);
 	const [login, setLogin] = useState(GLOBAL_LOGIN);
+	const [today] = useState(() => new Date().toISOString().slice(0, ISO_DATE_LENGTH));
+	const [choice, setChoice] = useState(() => defaultPeriodChoice(today));
 	const [tokenOpen, setTokenOpen] = useState(false);
 	const [dismissedError, setDismissedError] = useState<Error | null>(null);
 	const contributors = useContributors(submitted);
@@ -36,6 +42,7 @@ export function RepoSearchBar() {
 		setInvalid(!plausible);
 		if (!plausible) return;
 		setLogin(GLOBAL_LOGIN);
+		setChoice(defaultPeriodChoice(today));
 		// A same-URL resubmit has the same query key, so it must refetch (e.g. after a token was added).
 		if (url === submitted) void contributors.refetch();
 		else setSubmitted(url);
@@ -46,7 +53,9 @@ export function RepoSearchBar() {
 		contributors.error.code === ErrorCode.PROVIDER_AUTH_REQUIRED;
 	// The modal opens by itself for each new auth problem; closing it dismisses that problem only.
 	const modalOpen = tokenOpen || (needsToken && contributors.error !== dismissedError);
-	const canWrap = contributors.data !== undefined && submitted === value.trim();
+	const period = periodRange(choice, today);
+	const canWrap =
+		contributors.data !== undefined && submitted === value.trim() && period !== undefined;
 
 	function closeToken() {
 		setTokenOpen(false);
@@ -79,6 +88,14 @@ export function RepoSearchBar() {
 						{contributors.isFetching ? t('home.loading') : t('home.submit')}
 					</BaseButton>
 				</div>
+				<PeriodControl
+					choice={choice}
+					onChange={setChoice}
+					today={today}
+					createdAt={contributors.data?.repo.createdAt}
+					invalid={period === undefined}
+					disabled={contributors.data === undefined}
+				/>
 				<div className={styles.row}>
 					<ContributorSelect
 						contributors={contributors.data?.contributors}
@@ -96,7 +113,7 @@ export function RepoSearchBar() {
 						<BaseButton
 							disabled={!canWrap}
 							loading={start.isPending}
-							onClick={() => start.mutate(login)}
+							onClick={() => start.mutate({ login, ...(period && { period }) })}
 						>
 							{start.isPending ? t('home.starting') : t('home.start')}
 						</BaseButton>

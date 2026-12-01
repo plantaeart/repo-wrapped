@@ -28,8 +28,10 @@ export function useJobStream(
 
 	useEffect(() => {
 		const source = createEventSource(jobEventsPath(id));
+		let state = CONNECTING;
 		const onEvent = (event: Event) => {
-			const next = nextJobStreamState((event as MessageEvent<string>).data);
+			const next = nextJobStreamState((event as MessageEvent<string>).data, state);
+			state = next;
 			setLatest({ id, state: next });
 			if (next.status === JobStreamStatus.DONE || next.status === JobStreamStatus.FAILED)
 				source.close();

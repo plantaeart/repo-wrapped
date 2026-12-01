@@ -9,4 +9,5 @@ type Config struct {
 	LogFormat   LogFormat
 	GitHubToken string
 	StaticDir   string
+	DataDir     string
 }

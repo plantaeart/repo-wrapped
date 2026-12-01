@@ -12,8 +12,6 @@ type pullRequestNode struct {
 	State     string     `json:"state"`
 	CreatedAt time.Time  `json:"createdAt"`
 	MergedAt  *time.Time `json:"mergedAt"`
-	Additions int        `json:"additions"`
-	Deletions int        `json:"deletions"`
 	Author    *struct {
 		Login string `json:"login"`
 	} `json:"author"` // null for a deleted account
@@ -23,8 +21,6 @@ func (n pullRequestNode) toPullRequest() (domain.PullRequest, error) {
 	pr := domain.PullRequest{
 		Number:    n.Number,
 		CreatedAt: n.CreatedAt.UTC(),
-		Additions: n.Additions,
-		Deletions: n.Deletions,
 	}
 	if n.Author != nil {
 		pr.AuthorLogin = n.Author.Login

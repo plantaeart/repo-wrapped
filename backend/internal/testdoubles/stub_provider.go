@@ -2,6 +2,7 @@ package testdoubles
 
 import (
 	"context"
+	"slices"
 	"sync"
 	"sync/atomic"
 
@@ -10,21 +11,29 @@ import (
 )
 
 // StubProvider is a FakeProvider that answers with canned data. Repository blocks on Gate (when set) until it
-// is closed or the context ends, and signals Entered first; it fails with Err when set.
+// is closed or the context ends, and signals Entered first; it fails with Err when set. Commits keeps the
+// commits inside the requested [Since, Until), waits on CommitsGate (when set) like Repository does on Gate
+// and fails with CommitsErr when set.
 type StubProvider struct {
 	*FakeProvider
-	Repo      domain.Repository
-	History   domain.CommitHistory
-	PRs       domain.PullRequestHistory
-	Langs     []domain.LanguageShare
-	Contribs  []domain.Contributor
-	Err       error
-	Gate      chan struct{}
-	Entered   chan struct{}
-	RepoCalls atomic.Int32
+	Repo        domain.Repository
+	History     domain.CommitHistory
+	PRs         domain.PullRequestHistory
+	Langs       []domain.LanguageShare
+	Contribs    []domain.Contributor
+	Err         error
+	Gate        chan struct{}
+	CommitsGate chan struct{}
+	CommitsErr  error
+	Entered     chan struct{}
+	// CommitOpts and PullOpts are the options of the last Commits and PullRequests calls (read after the job ended).
+	CommitOpts port.FetchOptions
+	PullOpts   port.FetchOptions
+	RepoCalls  atomic.Int32
 
-	mu     sync.Mutex
-	ctxErr error
+	mu        sync.Mutex
+	ctxErr    error
+	commitLog []port.FetchOptions
 }
 
 var _ port.RepoProvider = (*StubProvider)(nil)
@@ -54,14 +63,45 @@ func (s *StubProvider) Repository(ctx context.Context, _ domain.RepoRef, _ port.
 	return s.Repo, s.Err
 }
 
-func (s *StubProvider) Commits(_ context.Context, _ domain.RepoRef, _ port.Credentials, opts port.FetchOptions) (domain.CommitHistory, error) {
-	if opts.OnPage != nil {
-		opts.OnPage(len(s.History.Commits))
-	}
-	return s.History, nil
+// CommitCalls is the options of every Commits call so far, in order.
+func (s *StubProvider) CommitCalls() []port.FetchOptions {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return slices.Clone(s.commitLog)
 }
 
-func (s *StubProvider) PullRequests(context.Context, domain.RepoRef, port.Credentials, port.FetchOptions) (domain.PullRequestHistory, error) {
+func (s *StubProvider) Commits(ctx context.Context, _ domain.RepoRef, _ port.Credentials, opts port.FetchOptions) (domain.CommitHistory, error) {
+	s.mu.Lock()
+	s.CommitOpts = opts
+	s.commitLog = append(s.commitLog, opts)
+	s.mu.Unlock()
+	if s.CommitsGate != nil {
+		select {
+		case <-s.CommitsGate:
+		case <-ctx.Done():
+			return domain.CommitHistory{}, ctx.Err()
+		}
+	}
+	if s.CommitsErr != nil {
+		return domain.CommitHistory{}, s.CommitsErr
+	}
+	history := s.History
+	history.Commits = slices.DeleteFunc(slices.Clone(history.Commits), func(c domain.Commit) bool {
+		return !opts.Since.IsZero() && c.CommittedAt.Before(opts.Since) || !opts.Until.IsZero() && !c.CommittedAt.Before(opts.Until)
+	})
+	if opts.OnTotal != nil {
+		opts.OnTotal(len(history.Commits))
+	}
+	if opts.OnPage != nil {
+		opts.OnPage(len(history.Commits))
+	}
+	return history, nil
+}
+
+func (s *StubProvider) PullRequests(_ context.Context, _ domain.RepoRef, _ port.Credentials, opts port.FetchOptions) (domain.PullRequestHistory, error) {
+	s.mu.Lock()
+	s.PullOpts = opts
+	s.mu.Unlock()
 	return s.PRs, nil
 }
 

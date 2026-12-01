@@ -12,8 +12,6 @@
             "state": "OPEN",
             "createdAt": "2026-11-30T10:44:53Z",
             "mergedAt": null,
-            "additions": 1,
-            "deletions": 0,
             "author": {
               "login": "bhapkarkaran9-source"
             }
@@ -23,8 +21,6 @@
             "state": "CLOSED",
             "createdAt": "2026-11-30T10:07:50Z",
             "mergedAt": null,
-            "additions": 0,
-            "deletions": 0,
             "author": {
               "login": "bhapkarkaran9-source"
             }
@@ -34,8 +30,6 @@
             "state": "MERGED",
             "createdAt": "2011-09-14T04:43:08Z",
             "mergedAt": "2012-03-06T23:06:50Z",
-            "additions": 1,
-            "deletions": 1,
             "author": {
               "login": "Spaceghost"
             }

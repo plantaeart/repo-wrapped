@@ -1,10 +1,13 @@
 package config
 
 import (
+	"errors"
 	"fmt"
+	"io/fs"
 	"log/slog"
 	"math"
 	"net"
+	"os"
 	"strconv"
 
 	"repowrapped/internal/constants"
@@ -27,12 +30,18 @@ func Load(getenv func(string) string) (Config, error) {
 		return Config{}, InvalidEnvError{Name: constants.EnvLogFormat, Reason: err.Error()}
 	}
 
+	dataDir := valueOr(getenv(constants.EnvDataDir), constants.DefaultDataDir)
+	if err := validateDataDir(dataDir); err != nil {
+		return Config{}, InvalidEnvError{Name: constants.EnvDataDir, Reason: err.Error()}
+	}
+
 	return Config{
 		Addr:        addr,
 		LogLevel:    level,
 		LogFormat:   format,
 		GitHubToken: getenv(constants.EnvGitHubToken),
 		StaticDir:   getenv(constants.EnvStaticDir),
+		DataDir:     dataDir,
 	}, nil
 }
 
@@ -44,6 +53,20 @@ func validateAddr(addr string) error {
 	n, err := strconv.Atoi(port)
 	if err != nil || n < 0 || n > math.MaxUint16 {
 		return fmt.Errorf("invalid port %q", port)
+	}
+	return nil
+}
+
+// validateDataDir accepts a missing path (the store creates it) but not a file.
+func validateDataDir(dir string) error {
+	info, err := os.Stat(dir)
+	switch {
+	case errors.Is(err, fs.ErrNotExist):
+		return nil
+	case err != nil:
+		return err
+	case !info.IsDir():
+		return fmt.Errorf("%q is not a directory", dir)
 	}
 	return nil
 }

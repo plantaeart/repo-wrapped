@@ -2,7 +2,9 @@ package app
 
 import (
 	"strings"
+	"time"
 
+	"repowrapped/internal/constants"
 	"repowrapped/internal/domain"
 	"repowrapped/internal/port"
 )
@@ -30,14 +32,14 @@ func (s *StartWrapped) Execute(req domain.WrappedRequest, creds port.Credentials
 	if err != nil {
 		return "", err
 	}
-	if err := req.Validate(); err != nil {
+	if err := req.ValidateAt(s.clock.Now()); err != nil {
 		return "", err
 	}
 	job := domain.Job{ID: s.ids.NewJobID(), Request: req, Status: domain.JobStatusQueued, CreatedAt: s.clock.Now()}
 
 	var key string
 	if creds.Token == "" {
-		key = ref.Key() + cacheKeySeparator + strings.ToLower(req.Login)
+		key = cacheKey(ref, req)
 		if cached, ok := s.cache.Get(key); ok {
 			s.store.Create(job)
 			event := domain.JobEvent{Type: domain.JobEventTypeResult, Result: &cached}
@@ -48,4 +50,16 @@ func (s *StartWrapped) Execute(req domain.WrappedRequest, creds port.Credentials
 		return "", err
 	}
 	return job.ID, nil
+}
+
+// cacheKey tells apart repository, contributor and period; an open side of the period stays empty.
+func cacheKey(ref domain.RepoRef, req domain.WrappedRequest) string {
+	return strings.Join([]string{ref.Key(), strings.ToLower(req.Login), formatDay(req.From), formatDay(req.To)}, cacheKeySeparator)
+}
+
+func formatDay(t time.Time) string {
+	if t.IsZero() {
+		return ""
+	}
+	return t.Format(constants.DateLayout)
 }

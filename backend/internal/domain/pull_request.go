@@ -9,6 +9,4 @@ type PullRequest struct {
 	State       PullRequestState
 	CreatedAt   time.Time
 	MergedAt    *time.Time
-	Additions   int
-	Deletions   int
 }

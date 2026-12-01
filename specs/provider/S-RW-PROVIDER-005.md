@@ -9,6 +9,7 @@ refs:
   - backend/internal/adapter/github/languages.go
 related:
   - S-RW-PROVIDER-004
+  - S-RW-PROVIDER-008
 tests:
   - T-RW-GO-045
   - T-RW-GO-046
@@ -22,7 +23,7 @@ The two remaining reads the highlights need: pull request activity and the langu
 
 ## Rules
 
-- R1 When `PullRequests` runs, the adapter shall return each pull request with number, author login, creation date, merge date (absent when not merged), state (open, merged, closed) and size.
+- R1 When `PullRequests` runs, the adapter shall return each pull request with number, author login, creation date, merge date (absent when not merged) and state (open, merged, closed).
 - R2 If there are more pull requests than the limit, the adapter shall stop at the limit and set `Truncated`.
 - R3 When `Languages` runs, the adapter shall return each language with its byte size and its percentage of the total, largest first.
 - R4 When the repository has no language data, `Languages` shall return an empty list and no error.

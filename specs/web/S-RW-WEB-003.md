@@ -19,6 +19,8 @@ tests:
   - T-RW-WEB-014
   - T-RW-WEB-053
   - T-RW-WEB-054
+  - T-RW-WEB-209
+  - T-RW-WEB-226
 ---
 
 ## Intent
@@ -34,6 +36,8 @@ The wrapped page needs one hook that turns the SSE stream into a state machine t
 - R5 When the component unmounts, the hook shall close the stream.
 - R6 If an event body is not valid JSON, does not fit the event envelope, or lacks the field its type needs, the hook shall report `failed` with `client.invalidResponse`.
 - R7 If the connection is closed for good without an end event (the browser will not retry, for instance an unknown job), the hook shall report `failed` with `client.network` and close the stream.
+- R8 When a `progress` event carries a total, the hook shall report it with the counter, and zero when it carries none.
+- R9 While the stage stays the same, the reported counter shall never decrease, even if an event carries a smaller one; a new stage starts from its own counter.
 
 ## Acceptance
 
@@ -45,3 +49,5 @@ The wrapped page needs one hook that turns the SSE stream into a state machine t
 - A6 (R6) Given a result event whose body is not JSON, When it arrives, Then the state is `failed` with that code. [T-RW-WEB-014]
 - A7 (R4, R6) Given a cancelled event and a failed event without a failure, When each arrives, Then the states are `failed` with `client.cancelled` and `client.invalidResponse`. [T-RW-WEB-053]
 - A8 (R7) Given an open stream, When the connection errors and is closed for good, Then the state is `failed` with `client.network` and `close` was called. [T-RW-WEB-054]
+- A9 (R8) Given a progress event for commits with 200 fetched and a total of 5000, When it arrives, Then the state holds both; without a total it holds 0. [T-RW-WEB-209]
+- A10 (R9) Given progress events for commits with 5000 then 336 fetched, When the second arrives, Then the counter is still 5000; When an event for the next stage with 3 arrives, Then the counter is 3. [T-RW-WEB-226]

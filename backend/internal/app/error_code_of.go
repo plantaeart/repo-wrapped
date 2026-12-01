@@ -35,6 +35,8 @@ func ErrorCodeOf(err error) domain.ErrorCode {
 		return domain.ErrorCodeRequestTooLarge
 	case errors.Is(err, domain.ErrInvalidLogin):
 		return domain.ErrorCodeRequestInvalidLogin
+	case errors.Is(err, domain.ErrInvalidPeriod):
+		return domain.ErrorCodeRequestInvalidPeriod
 	default:
 		return domain.ErrorCodeServerInternal
 	}

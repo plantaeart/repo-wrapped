@@ -9,6 +9,7 @@ refs:
   - backend/internal/adapter/github/paginate.go
 related:
   - S-RW-PROVIDER-003
+  - S-RW-PROVIDER-008
 tests:
   - T-RW-GO-040
   - T-RW-GO-041
@@ -19,7 +20,7 @@ tests:
 
 ## Intent
 
-The Wrapped is built from commits. The adapter pages the GraphQL history 100 at a time, reports progress after each page, and stops at the commit cap with `Truncated` set so the analysis can say the data is partial.
+The Wrapped is built from commits. The adapter pages the GraphQL history, reports progress after each page, and stops at the commit cap with `Truncated` set so the analysis can say the data is partial. How a period and the parallel windows work is S-RW-PROVIDER-008.
 
 ## Rules
 

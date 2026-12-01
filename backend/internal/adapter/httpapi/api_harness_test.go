@@ -79,7 +79,7 @@ func newAPI(t *testing.T, capacity int) *api {
 	logs := &lockedBuffer{}
 	logger := slog.New(slog.NewTextHandler(logs, nil))
 	store, cache := testdoubles.NewSpyJobStore(), testdoubles.NewMapResultCache()
-	runner := app.NewJobRunner(store, cache, analysis.NewDefaultRegistry(clock), logger, capacity)
+	runner := app.NewJobRunner(store, cache, testdoubles.NewMemoryHistoryStore(), analysis.NewDefaultRegistry(clock), logger, capacity)
 	t.Cleanup(func() {
 		ctx, cancel := context.WithTimeout(context.Background(), shutdownWait)
 		defer cancel()

@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { expect, it } from "vitest";
 
 const DOCKERFILE = join(import.meta.dirname, "../../../../..", "Dockerfile");
-const COPY_TARGETS = ["/app/server", "/app/static"];
+const COPY_TARGETS = ["/app/server", "/app/static", "/data"];
 
 /** Instructions of the last stage, comments and blank lines dropped. */
 function finalStage(): string[] {
@@ -15,7 +15,7 @@ function finalStage(): string[] {
   return lines.slice(lastFrom);
 }
 
-it("T-RW-DEV-009 finds a distroless non-root final stage that runs nothing and copies only the binary and the static files", () => {
+it("T-RW-DEV-009 finds a distroless non-root final stage that runs nothing and copies only the binary, the static files and the empty data directory", () => {
   const stage = finalStage();
   expect(stage[0]).toMatch(/^FROM gcr\.io\/distroless\/\S+/);
   expect(stage.some((l) => /^USER\s+(?!root\b|0\b)\S+/.test(l))).toBe(true);

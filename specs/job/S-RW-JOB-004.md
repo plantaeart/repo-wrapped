@@ -13,12 +13,13 @@ tests:
   - T-RW-GO-098
   - T-RW-GO-099
   - T-RW-GO-100
+  - T-RW-GO-210
   - T-RW-GO-101
 ---
 
 ## Intent
 
-There is no database: a short in-memory cache spares GitHub. A result built with a caller's token may contain private data and must never be served to someone else.
+A short in-memory cache of finished Wrappeds spares repeated analysis (the commits themselves are kept by the history store, S-RW-JOB-006). A result built with a caller's token may contain private data and must never be served to someone else.
 
 ## Rules
 
@@ -26,6 +27,7 @@ There is no database: a short in-memory cache spares GitHub. A result built with
 - R2 When the cache time has passed, the system shall analyse again.
 - R3 When the filter differs (global versus a user, or two users), the system shall treat the requests as different.
 - R4 When a partial result is produced, the system shall cache it for the same time and keep its `Partial` flag.
+- R5 When the period differs (none, or another from or to day), the system shall treat the requests as different; the same period repeated within the cache time hits the cache.
 
 ## Invariants
 
@@ -38,3 +40,4 @@ There is no database: a short in-memory cache spares GitHub. A result built with
 - A3 (R3) Given a cached global result, When a user request is started, Then the provider is called. [T-RW-GO-099]
 - A4 (R4) Given a partial result, When served from the cache, Then `Partial` is true. [T-RW-GO-100]
 - A5 (I1) Given two identical requests with a token, When both run, Then the provider is called twice and the cache stays empty. [T-RW-GO-101]
+- A6 (R5) Given a global job and a job for a period, When the same period is analysed again and then with another end, Then the repeat hits the cache and the other period calls the provider. [T-RW-GO-210]

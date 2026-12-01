@@ -17,14 +17,27 @@ function parseJson(data: string): unknown {
 	}
 }
 
-/** The state after one SSE event body; a body that is not a valid event envelope fails the stream. */
-export function nextJobStreamState(data: string): JobStreamState {
+/**
+ * The state after one SSE event body; a body that is not a valid event envelope fails the stream.
+ * Within one stage the counter never goes down: a new fetch of the stage may report a smaller one.
+ */
+export function nextJobStreamState(data: string, previous: JobStreamState): JobStreamState {
 	const parsed = jobEventSchema.safeParse(parseJson(data));
 	if (!parsed.success) return INVALID;
 	const event = parsed.data;
 	switch (event.type) {
 		case JobEventType.PROGRESS:
-			return { status: JobStreamStatus.RUNNING, stage: event.stage, current: event.count ?? 0 };
+			return {
+				status: JobStreamStatus.RUNNING,
+				stage: event.stage,
+				current: Math.max(
+					event.count ?? 0,
+					previous.status === JobStreamStatus.RUNNING && previous.stage === event.stage
+						? previous.current
+						: 0
+				),
+				total: event.total
+			};
 		case JobEventType.RESULT:
 			return event.result ? { status: JobStreamStatus.DONE, wrapped: event.result } : INVALID;
 		case JobEventType.FAILED:

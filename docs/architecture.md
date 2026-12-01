@@ -1,6 +1,6 @@
 # Architecture
 
-Go REST API (`backend/`) plus a React SPA (`frontend/`). The backend is hexagonal: the business rules sit in the middle, everything that talks to the outside world (GitHub, memory, HTTP) is an adapter plugged in from one place.
+Go REST API (`backend/`) plus a React SPA (`frontend/`). The backend is hexagonal: the business rules sit in the middle, everything that talks to the outside world (GitHub, memory, SQLite, HTTP) is an adapter plugged in from one place.
 
 ## Backend layers
 
@@ -11,6 +11,7 @@ flowchart LR
         httpapi
         github
         memory
+        sqlite
         clock
         idgen
     end
@@ -24,6 +25,7 @@ flowchart LR
     httpapi --> port
     github --> port
     memory --> port
+    sqlite --> port
     app --> analysis
     app --> port
     analysis --> port
@@ -81,6 +83,30 @@ sequenceDiagram
     R->>J: Finish(result)
     J-->>B: event: result, then the stream ends
 ```
+
+### Commit history store
+
+A big repository is read from the provider once. `port.HistoryStore` keeps the commit history of public repositories between runs; its adapter `adapter/sqlite` is one SQLite file (`history.db` in `RW_DATA_DIR`, pure Go driver, WAL mode). The runner's commit step (`app/commit_source.go`) decides where commits come from:
+
+- A request with its own token never reads or writes the store: its commits come straight from the provider, so private data never leaves the request.
+- Without a token, jobs on one repository take a per-repository lock (a waiting job stops waiting when cancelled), so the second reads what the first synced.
+  - The store records its coverage (`StoredHistory.CoveredFrom`): the oldest instant whose commits are all stored, zero when it reaches the repository's first commit.
+  - Nothing stored: the commits from the period start (the whole history without one) up to now are fetched, capped, and saved with that coverage. A period request never fetches the whole history.
+  - Something stored: only the commits since the newest stored one are fetched and appended. If the provider no longer returns that commit, the history was rewritten (force-push): the copy is dropped and fetched again as above.
+  - The request needs older commits than the coverage (no period start, or a start before it): only the range between the request start and the coverage is fetched and added, up to the commit cap in total, and the coverage moves back. With no room left, the store answers as it is.
+  - The result is partial when the request start (or the beginning of history) is before the coverage after syncing; a period inside the coverage is complete.
+  - When the commit stage reads the provider twice (catch-up, then older range), the runner sums the two reads so the job's progress count never decreases.
+  - A failed or cancelled fetch saves nothing.
+
+The analysis then narrows the stored commits to the period. Pull requests and languages are always read from the provider.
+
+### Reading a long history from GitHub
+
+`adapter/github` counts the commits of the period with node-less GraphQL queries and bisects the period into windows of a few pages (`planCommitWindows`), newest first. Counting and fetching run through the same worker queue (`fanOut`): idle workers pull the next window, so a slow one never holds the others back, and the first fatal error (401, 404, cancelled context) cancels the rest and returns only when every worker has stopped. The caps (`constants.MaxCommits`, `MaxPullRequests`) are ours, not GitHub's; a hard limit is the GraphQL budget of 5000 points an hour per token.
+
+- **Adaptive concurrency** (`pacer`): the windows running at once start at a fixed number, grow by one after each run of successful requests up to a maximum (well under GitHub's concurrent-request limit) and halve on a transient failure or a rate limit, a burst counting once.
+- **Pause gate**: a `Retry-After` (capped) makes every request of the provider wait, not only the one that failed. The sender still retries each request a few times.
+- **Budget** (`rateBudget`): the count and commit queries read `rateLimit { remaining }`. The commits read are at most what the points left buy after a reserve; a shorter read, or a new window refused because the points fell below the reserve, gives a partial (truncated) history of the newest commits, never an error.
 
 The token travels only on the POST (and on `GET /repos/contributors`); the job never stores it. The contract of
 every route is `backend/api/openapi.yaml`, kept equal to the router by a Go test.

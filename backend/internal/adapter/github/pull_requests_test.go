@@ -43,7 +43,7 @@ func TestPullRequests(t *testing.T) {
 func TestPullRequestsUnknownState(t *testing.T) {
 	fake := newFakeGitHub(t)
 	fake.reply("PullRequests", `{"data":{"repository":{"pullRequests":{"pageInfo":{"hasNextPage":false,"endCursor":""},"nodes":[
-		{"number":1,"state":"DRAFTY","createdAt":"2024-01-02T03:04:05Z","mergedAt":null,"additions":0,"deletions":0,"author":null}]}}}}`)
+		{"number":1,"state":"DRAFTY","createdAt":"2024-01-02T03:04:05Z","mergedAt":null,"author":null}]}}}}`)
 	_, err := fake.provider("").PullRequests(context.Background(), testRef(), withToken(), port.FetchOptions{})
 	if !errors.Is(err, domain.ErrProviderUnavailable) {
 		t.Fatalf("err = %v", err)

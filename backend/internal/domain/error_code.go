@@ -17,9 +17,10 @@ const (
 	ErrorCodeProviderRateLimited  ErrorCode = "provider.rateLimited"
 	ErrorCodeProviderUnavailable  ErrorCode = "provider.unavailable"
 
-	ErrorCodeRequestInvalidBody  ErrorCode = "request.invalidBody"
-	ErrorCodeRequestTooLarge     ErrorCode = "request.tooLarge"
-	ErrorCodeRequestInvalidLogin ErrorCode = "request.invalidLogin"
+	ErrorCodeRequestInvalidBody   ErrorCode = "request.invalidBody"
+	ErrorCodeRequestTooLarge      ErrorCode = "request.tooLarge"
+	ErrorCodeRequestInvalidLogin  ErrorCode = "request.invalidLogin"
+	ErrorCodeRequestInvalidPeriod ErrorCode = "request.invalidPeriod"
 
 	ErrorCodeContributorNotFound ErrorCode = "contributor.notFound"
 	ErrorCodeWrappedEmpty        ErrorCode = "wrapped.empty"
@@ -33,7 +34,7 @@ func ErrorCodeValues() []ErrorCode {
 		ErrorCodeRouteNotFound, ErrorCodeMethodNotAllowed, ErrorCodeServerInternal,
 		ErrorCodeRepoURLInvalid, ErrorCodeRepoURLUnsupported, ErrorCodeRepoNotFound,
 		ErrorCodeProviderAuthRequired, ErrorCodeProviderRateLimited, ErrorCodeProviderUnavailable,
-		ErrorCodeRequestInvalidBody, ErrorCodeRequestTooLarge, ErrorCodeRequestInvalidLogin,
+		ErrorCodeRequestInvalidBody, ErrorCodeRequestTooLarge, ErrorCodeRequestInvalidLogin, ErrorCodeRequestInvalidPeriod,
 		ErrorCodeContributorNotFound, ErrorCodeWrappedEmpty, ErrorCodeJobNotFound, ErrorCodeJobCapacity,
 	}
 }

@@ -24,9 +24,9 @@ export function WrappedPage() {
 
 	switch (state.status) {
 		case JobStreamStatus.CONNECTING:
-			return <JobProgress stage={undefined} current={0} />;
+			return <JobProgress stage={undefined} current={0} total={0} />;
 		case JobStreamStatus.RUNNING:
-			return <JobProgress stage={state.stage} current={state.current} />;
+			return <JobProgress stage={state.stage} current={state.current} total={state.total} />;
 		case JobStreamStatus.FAILED:
 			return <JobFailure code={state.code} />;
 		case JobStreamStatus.DONE:

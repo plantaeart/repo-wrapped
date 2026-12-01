@@ -18,7 +18,7 @@ describe('useStartWrapped', () => {
 		const fetchMock = vi.fn().mockResolvedValue(json({ id: 'job1' }, { status: 202 }));
 		vi.stubGlobal('fetch', fetchMock);
 		const { result } = mount();
-		act(() => result.current.start.mutate('octocat'));
+		act(() => result.current.start.mutate({ login: 'octocat' }));
 		await waitFor(() => expect(result.current.location.pathname).toBe('/wrapped/job1'));
 		expect(JSON.parse(fetchMock.mock.calls[0]?.[1].body)).toEqual({
 			url: REPO_URL,
@@ -30,9 +30,24 @@ describe('useStartWrapped', () => {
 		const fetchMock = vi.fn().mockResolvedValue(json({ id: 'job1' }, { status: 202 }));
 		vi.stubGlobal('fetch', fetchMock);
 		const { result } = mount();
-		act(() => result.current.start.mutate(''));
+		act(() => result.current.start.mutate({ login: '' }));
 		await waitFor(() => expect(result.current.location.pathname).toBe('/wrapped/job1'));
 		expect(JSON.parse(fetchMock.mock.calls[0]?.[1].body)).toEqual({ url: REPO_URL });
+	});
+
+	it('T-RW-WEB-210 posts from and to only when the period sets them', async () => {
+		const fetchMock = vi.fn().mockResolvedValue(json({ id: 'job1' }, { status: 202 }));
+		vi.stubGlobal('fetch', fetchMock);
+		const { result } = mount();
+		act(() =>
+			result.current.start.mutate({ login: '', period: { from: '2025-01-01', to: '2025-01-31' } })
+		);
+		await waitFor(() => expect(result.current.location.pathname).toBe('/wrapped/job1'));
+		expect(JSON.parse(fetchMock.mock.calls[0]?.[1].body)).toEqual({
+			url: REPO_URL,
+			from: '2025-01-01',
+			to: '2025-01-31'
+		});
 	});
 
 	it('T-RW-WEB-023 exposes the problem and stays on the page when the start fails', async () => {
@@ -41,7 +56,7 @@ describe('useStartWrapped', () => {
 			vi.fn().mockResolvedValue(json({ code: 'job.capacity' }, { status: 503 }))
 		);
 		const { result } = mount();
-		act(() => result.current.start.mutate(''));
+		act(() => result.current.start.mutate({ login: '' }));
 		await waitFor(() =>
 			expect(result.current.start.error).toMatchObject({ code: ErrorCode.JOB_CAPACITY })
 		);

@@ -41,9 +41,9 @@ lint-go:
 test-go:
     if [ -d backend ]; then cd backend && go test -race ./...; fi
 
-# Run the API locally (GitHub token from the environment or the gh CLI)
+# Run the API locally, restarted on every Go file change (GitHub token from the environment or the gh CLI)
 dev-api:
-    cd backend && GITHUB_TOKEN="${GITHUB_TOKEN:-$(gh auth token 2>/dev/null || true)}" go run ./cmd/server
+    cd backend && GITHUB_TOKEN="${GITHUB_TOKEN:-$(gh auth token 2>/dev/null || true)}" watchexec --restart --watch . --exts go,mod -- go run ./cmd/server
 
 # Build the API binary
 build-api:
@@ -88,7 +88,7 @@ docker-build:
 
 # Run the image on :8080 (GitHub token from the environment or the gh CLI)
 docker-run:
-    docker run --rm -p 8080:8080 -e GITHUB_TOKEN="${GITHUB_TOKEN:-$(gh auth token)}" repo-wrapped:dev
+    docker run --rm -p 8080:8080 -e GITHUB_TOKEN="${GITHUB_TOKEN:-$(gh auth token)}" -v rw-data:/data repo-wrapped:dev
 
 # Start the compose stack
 docker-up:

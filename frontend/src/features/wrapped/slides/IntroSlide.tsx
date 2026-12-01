@@ -23,6 +23,7 @@ export function IntroSlide({ context }: SlideTextProps<null>) {
 					? t('slides.intro.global', { repo })
 					: t('slides.intro.user', { login, repo })}
 			</p>
+			{context.period && <p className={text.caption}>{context.period}</p>}
 			<DecodeName owner={owner} name={name} />
 		</SlideFrame>
 	);

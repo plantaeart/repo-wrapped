@@ -5,7 +5,7 @@ import (
 	"repowrapped/internal/domain"
 )
 
-// Overview totals the (filtered) commits; share is of all commits.
+// Overview totals the (filtered) commits; share is of all commits of the period.
 type Overview struct{}
 
 func (Overview) Kind() domain.HighlightKind { return domain.HighlightKindOverview }

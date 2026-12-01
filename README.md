@@ -18,7 +18,7 @@ just setup       # install the root and frontend dependencies
 just dev         # API on :8080 and web on :5173 (proxies /api)
 ```
 
-GitHub requires a token: the server reads `GITHUB_TOKEN` (`just dev` falls back to `gh auth token`), or paste one in the page. Open http://localhost:5173.
+GitHub requires a token: the server reads `GITHUB_TOKEN` (`just dev` falls back to `gh auth token`), or paste one in the page. Open http://localhost:5173. Without a token on the request, the server keeps the commit history of the repository in `RW_DATA_DIR` (default `backend/data` under `just dev`), so a big repository is fetched once and later runs fetch only new commits.
 
 ## Commands
 

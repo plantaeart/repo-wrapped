@@ -1,5 +1,7 @@
 /** Values of HTML/ARIA attributes, named so JSX carries no raw strings. */
 export const InputType = {
+	DATE: 'date',
+	MONTH: 'month',
 	PASSWORD: 'password',
 	RADIO: 'radio',
 	SEARCH: 'search',

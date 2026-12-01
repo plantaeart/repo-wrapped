@@ -52,8 +52,18 @@ describe('useJobStream', () => {
 		expect(result.current).toEqual({
 			status: JobStreamStatus.RUNNING,
 			stage: JobStage.COMMITS,
-			current: 200
+			current: 200,
+			total: 0
 		});
+	});
+
+	it('T-RW-WEB-209 keeps the total of a progress event', () => {
+		const { result } = mount();
+		emit(
+			JobEventType.PROGRESS,
+			JSON.stringify({ seq: 1, type: 'progress', stage: 'commits', count: 200, total: 5000 })
+		);
+		expect(result.current).toMatchObject({ current: 200, total: 5000 });
 	});
 
 	it('T-RW-WEB-011 is done with the Wrapped and closes the stream on a result event', () => {
@@ -122,5 +132,16 @@ describe('useJobStream', () => {
 			code: ErrorCode.CLIENT_NETWORK
 		});
 		expect(sources[0]?.close).toHaveBeenCalled();
+	});
+
+	it('T-RW-WEB-226 never lowers the counter within a stage and restarts it on a new stage', () => {
+		const { result } = mount();
+		const progress = (stage: string, count: number) =>
+			emit(JobEventType.PROGRESS, JSON.stringify({ seq: 1, type: 'progress', stage, count }));
+		progress('commits', 5000);
+		progress('commits', 336);
+		expect(result.current).toMatchObject({ stage: JobStage.COMMITS, current: 5000 });
+		progress('pull_requests', 3);
+		expect(result.current).toMatchObject({ stage: JobStage.PULL_REQUESTS, current: 3 });
 	});
 });

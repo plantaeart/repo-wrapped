@@ -4,6 +4,7 @@ import (
 	"context"
 	"log/slog"
 	"sync"
+	"time"
 
 	"repowrapped/internal/analysis"
 	"repowrapped/internal/constants"
@@ -17,6 +18,7 @@ const internalFailureMessage = "internal error"
 type JobRunner struct {
 	store    port.JobStore
 	cache    port.ResultCache
+	commits  *commitSource
 	analyzer *analysis.Registry
 	logger   *slog.Logger
 
@@ -25,16 +27,18 @@ type JobRunner struct {
 	slots chan struct{}
 	wg    sync.WaitGroup
 
+	now func() time.Time
+
 	mu      sync.Mutex
 	cancels map[domain.JobID]context.CancelFunc
 }
 
 // NewJobRunner allows at most capacity jobs at once.
-func NewJobRunner(store port.JobStore, cache port.ResultCache, analyzer *analysis.Registry, logger *slog.Logger, capacity int) *JobRunner {
+func NewJobRunner(store port.JobStore, cache port.ResultCache, history port.HistoryStore, analyzer *analysis.Registry, logger *slog.Logger, capacity int) *JobRunner {
 	ctx, stop := context.WithCancel(context.Background())
 	return &JobRunner{
-		store: store, cache: cache, analyzer: analyzer, logger: logger,
-		ctx: ctx, stop: stop,
+		store: store, cache: cache, commits: &commitSource{store: history, now: time.Now}, analyzer: analyzer, logger: logger,
+		ctx: ctx, stop: stop, now: time.Now,
 		slots:   make(chan struct{}, capacity),
 		cancels: map[domain.JobID]context.CancelFunc{},
 	}
@@ -110,51 +114,56 @@ func (r *JobRunner) run(ctx context.Context, w jobWork) {
 
 func (r *JobRunner) build(ctx context.Context, w jobWork) (domain.Wrapped, error) {
 	id := w.Job.ID
-	r.progress(id, domain.JobStageResolving, 0)
+	filter := w.Job.Request.Filter()
+	throttle := &progressThrottle{now: r.now}
+	progress := func(stage domain.JobStage, count, total int) {
+		if throttle.allow(stage, count, total) {
+			r.progress(id, stage, count, total)
+		}
+	}
+	fetches := func(stage domain.JobStage) *fetchProgress {
+		return &fetchProgress{report: func(count, total int) { progress(stage, count, total) }}
+	}
 
-	r.progress(id, domain.JobStageRepository, 0)
+	progress(domain.JobStageResolving, 0, 0)
+
+	progress(domain.JobStageRepository, 0, 0)
 	repo, err := w.Provider.Repository(ctx, w.Ref, w.Creds)
 	if err != nil {
 		return domain.Wrapped{}, err
 	}
 
-	r.progress(id, domain.JobStageCommits, 0)
-	commits, err := w.Provider.Commits(ctx, w.Ref, w.Creds, port.FetchOptions{
-		Limit:  constants.MaxCommits,
-		OnPage: func(n int) { r.progress(id, domain.JobStageCommits, n) },
-	})
+	progress(domain.JobStageCommits, 0, 0)
+	commits, err := r.commits.commits(ctx, w, filter, fetches(domain.JobStageCommits).next)
 	if err != nil {
 		return domain.Wrapped{}, err
 	}
 
-	r.progress(id, domain.JobStagePullRequests, 0)
-	pulls, err := w.Provider.PullRequests(ctx, w.Ref, w.Creds, port.FetchOptions{
-		Limit:  constants.MaxPullRequests,
-		OnPage: func(n int) { r.progress(id, domain.JobStagePullRequests, n) },
-	})
+	progress(domain.JobStagePullRequests, 0, 0)
+	pulls, err := w.Provider.PullRequests(ctx, w.Ref, w.Creds, fetches(domain.JobStagePullRequests).next(constants.MaxPullRequests))
 	if err != nil {
 		return domain.Wrapped{}, err
 	}
 
-	r.progress(id, domain.JobStageLanguages, 0)
+	progress(domain.JobStageLanguages, 0, 0)
 	languages, err := w.Provider.Languages(ctx, w.Ref, w.Creds)
 	if err != nil {
 		return domain.Wrapped{}, err
 	}
 
-	r.progress(id, domain.JobStageAnalysing, 0)
+	progress(domain.JobStageAnalysing, 0, 0)
 	return r.analyzer.Run(analysis.Input{
 		Repo:         repo,
 		AllCommits:   commits.Commits,
 		PullRequests: pulls.PullRequests,
 		Languages:    languages,
-		Filter:       w.Job.Request.Filter(),
+		Filter:       filter,
 		Truncated:    commits.Truncated || pulls.Truncated,
 	}, nil)
 }
 
-func (r *JobRunner) progress(id domain.JobID, stage domain.JobStage, count int) {
-	event := domain.JobEvent{Type: domain.JobEventTypeProgress, Stage: stage, Count: count}
+func (r *JobRunner) progress(id domain.JobID, stage domain.JobStage, count, total int) {
+	event := domain.JobEvent{Type: domain.JobEventTypeProgress, Stage: stage, Count: count, Total: total}
 	if err := r.store.Append(id, event); err != nil {
 		r.logger.Warn("job progress lost", "job", id, "err", err)
 	}

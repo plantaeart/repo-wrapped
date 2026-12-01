@@ -23,6 +23,11 @@ describe('OutroSlide', () => {
 		expect(link.tagName).toBe('A');
 	});
 
+	it('T-RW-WEB-212 prints the period when there is one', () => {
+		renderWithProviders(<OutroSlide {...slideProps(null, undefined, [], 'Since Jan 1, 2025')} />);
+		expect(screen.getByText('Since Jan 1, 2025')).toBeInTheDocument();
+	});
+
 	it('T-RW-WEB-135 shows one recap card per entry in story order, with its value and label', () => {
 		renderWithProviders(<OutroSlide {...slideProps(null, undefined, recap)} />);
 		const cards = within(

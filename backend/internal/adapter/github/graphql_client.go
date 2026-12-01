@@ -10,7 +10,7 @@ import (
 )
 
 type graphQLClient struct {
-	client *http.Client
+	sender *sender
 	url    string
 }
 
@@ -21,7 +21,7 @@ func (c *graphQLClient) do(ctx context.Context, token, query string, vars map[st
 		return fmt.Errorf("encode query: %w", err)
 	}
 	var envelope graphQLEnvelope
-	header, err := send(ctx, c.client, http.MethodPost, c.url, token, body, &envelope)
+	header, err := c.sender.send(ctx, http.MethodPost, c.url, token, body, &envelope)
 	if err != nil {
 		return err
 	}

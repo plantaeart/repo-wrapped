@@ -104,3 +104,19 @@ func TestJobStore(t *testing.T) {
 		}
 	})
 }
+
+func TestJobStoreTotal(t *testing.T) {
+	t.Run("T-RW-GO-250 keeps the total of the latest progress in the job and in the replayed events", func(t *testing.T) {
+		store := memory.NewJobStore(&testdoubles.FixedClock{Time: epoch()})
+		store.Create(domain.Job{ID: "a", CreatedAt: epoch(), Status: domain.JobStatusQueued})
+		_ = store.Append("a", domain.JobEvent{Type: domain.JobEventTypeProgress, Stage: domain.JobStageCommits, Count: 3, Total: 9})
+		job, err := store.Get("a")
+		if err != nil || job.Count != 3 || job.Total != 9 {
+			t.Fatalf("job %+v, %v", job, err)
+		}
+		ch, _ := store.Subscribe(t.Context(), "a", 0)
+		if e := <-ch; e.Total != 9 {
+			t.Errorf("event %+v", e)
+		}
+	})
+}

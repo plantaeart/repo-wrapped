@@ -8,13 +8,13 @@ import (
 	"repowrapped/internal/domain"
 )
 
-// Languages lists the top languages and groups the rest as "other"; it is repository-wide, so a user run leaves it out.
+// Languages lists the top languages and groups the rest as "other"; it is repository-wide, so a user or period run leaves it out.
 type Languages struct{}
 
 func (Languages) Kind() domain.HighlightKind { return domain.HighlightKindLanguages }
 
 func (Languages) Compute(in Input) (domain.Highlight, error) {
-	if !in.Filter.IsGlobal() || len(in.Languages) == 0 {
+	if !in.Filter.IsGlobal() || in.Filter.HasPeriod() || len(in.Languages) == 0 {
 		return domain.Highlight{}, domain.ErrNotEnoughData
 	}
 	sorted := slices.SortedFunc(slices.Values(in.Languages), func(a, b domain.LanguageShare) int {

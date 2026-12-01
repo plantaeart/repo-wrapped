@@ -41,7 +41,7 @@ describe('slide definitions', () => {
 			expect(slide.scene).toBeTypeOf('function');
 			expect(slide.node).toBeTruthy();
 		}
-		const context = { repo: wrappedFixture(false).repo, login: undefined };
+		const context = { repo: wrappedFixture(false).repo, login: undefined, period: undefined };
 		for (const highlight of everyHighlight) {
 			const entry = highlightSlides[highlight.kind].recap(highlight.data, context);
 			expect(entry?.value).toBeTruthy();

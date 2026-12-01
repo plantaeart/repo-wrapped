@@ -13,6 +13,7 @@ Thumbs.db
 
 # Go
 /backend/bin/
+/backend/data/
 *.test
 *.out
 coverage.txt

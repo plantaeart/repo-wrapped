@@ -21,6 +21,7 @@
             pkgs.just
             pkgs.git
             pkgs.gh
+            pkgs.watchexec      # restarts the dev API when a Go file changes
 
             # Language servers the editor (Zed) finds on PATH through direnv
             pkgs.gopls                       # Go

@@ -2,6 +2,7 @@
 package github
 
 import (
+	"log/slog"
 	"net/http"
 
 	"repowrapped/internal/constants"
@@ -11,8 +12,10 @@ import (
 
 // Provider is the GitHub implementation of port.RepoProvider.
 type Provider struct {
+	sender       *sender
 	graphQL      *graphQLClient
 	rest         *restClient
+	pacer        *pacer
 	defaultToken string
 }
 
@@ -26,9 +29,16 @@ func NewProvider(cfg ProviderConfig, client *http.Client) *Provider {
 	if cfg.GraphQLURL == "" {
 		cfg.GraphQLURL = constants.GitHubGraphQLURL
 	}
+	if cfg.Logger == nil {
+		cfg.Logger = slog.New(slog.DiscardHandler)
+	}
+	pacer := newPacer()
+	sender := &sender{client: client, log: cfg.Logger, pacer: pacer}
 	return &Provider{
-		graphQL:      &graphQLClient{client: client, url: cfg.GraphQLURL},
-		rest:         &restClient{client: client, baseURL: cfg.APIBaseURL},
+		sender:       sender,
+		pacer:        pacer,
+		graphQL:      &graphQLClient{sender: sender, url: cfg.GraphQLURL},
+		rest:         &restClient{sender: sender, baseURL: cfg.APIBaseURL},
 		defaultToken: cfg.DefaultToken,
 	}
 }

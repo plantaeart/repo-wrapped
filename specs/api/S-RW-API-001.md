@@ -23,6 +23,8 @@ tests:
   - T-RW-GO-015
   - T-RW-GO-016
   - T-RW-GO-017
+  - T-RW-GO-316
+  - T-RW-GO-317
 ---
 
 ## Intent
@@ -38,6 +40,7 @@ The smallest complete HTTP server: one real route, the error shape every later r
 - R5 When a response is written, the system shall set `X-Request-Id`: the client value when it is a valid id (letters, digits, dashes, at most 64), else a new one.
 - R6 When the process receives SIGINT or SIGTERM, the system shall stop accepting connections, let in-flight requests finish for at most the shutdown timeout, then exit 0.
 - R7 If an environment variable has an invalid value (address, log level), the system shall refuse to start and name the variable.
+- R8 When `RW_DATA_DIR` is unset, the system shall use the directory `data` for its local files, created on first use if missing; if it names an existing file, the system shall refuse to start and name the variable.
 
 ## Invariants
 
@@ -53,6 +56,7 @@ The smallest complete HTTP server: one real route, the error shape every later r
 - A6 (R6) Given a server with a slow request in flight, When the context is cancelled, Then the request completes, new connections are refused and Run returns nil. [T-RW-GO-015]
 - A7 (R7) Given `RW_LOG_LEVEL=loud`, When the configuration loads, Then it fails with an error naming `RW_LOG_LEVEL`. [T-RW-GO-016]
 - A8 (I1) Given a request carrying both headers and a body, When it is logged, Then the log output contains neither value. [T-RW-GO-017]
+- A9 (R8) Given `RW_DATA_DIR` unset and then set to a missing directory, When the configuration loads, Then the first uses the default `data` and the second is accepted; set to a path that is a file, it fails with an error naming `RW_DATA_DIR`. [T-RW-GO-316, T-RW-GO-317]
 
 ## Out of scope
 

@@ -58,7 +58,7 @@ func (s *SpyJobStore) Append(id domain.JobID, event domain.JobEvent) error {
 	if j.job.Status.IsTerminal() {
 		return nil
 	}
-	j.job.Status, j.job.Stage, j.job.Count = domain.JobStatusRunning, event.Stage, event.Count
+	j.job.Status, j.job.Stage, j.job.Count, j.job.Total = domain.JobStatusRunning, event.Stage, event.Count, event.Total
 	j.publish(event)
 	return nil
 }

@@ -25,6 +25,7 @@ type harness struct {
 	clock    *testdoubles.FixedClock
 	store    *memory.JobStore
 	cache    *memory.ResultCache
+	history  *testdoubles.MemoryHistoryStore
 	runner   *app.JobRunner
 	start    *app.StartWrapped
 	cancel   *app.CancelJob
@@ -38,8 +39,8 @@ func newHarness(t *testing.T, capacity int, provider *testdoubles.StubProvider) 
 	if err != nil {
 		t.Fatal(err)
 	}
-	store, cache := memory.NewJobStore(clock), memory.NewResultCache(clock)
-	runner := app.NewJobRunner(store, cache, analysis.NewDefaultRegistry(clock), slog.New(slog.DiscardHandler), capacity)
+	store, cache, history := memory.NewJobStore(clock), memory.NewResultCache(clock), testdoubles.NewMemoryHistoryStore()
+	runner := app.NewJobRunner(store, cache, history, analysis.NewDefaultRegistry(clock), slog.New(slog.DiscardHandler), capacity)
 	t.Cleanup(func() {
 		ctx, cancel := context.WithTimeout(context.Background(), shutdownWait)
 		defer cancel()
@@ -48,7 +49,7 @@ func newHarness(t *testing.T, capacity int, provider *testdoubles.StubProvider) 
 		}
 	})
 	return &harness{
-		clock: clock, store: store, cache: cache, runner: runner, provider: provider,
+		clock: clock, store: store, cache: cache, history: history, runner: runner, provider: provider,
 		start:  app.NewStartWrapped(registry, idgen.RandomIDGenerator{}, clock, store, cache, runner),
 		cancel: app.NewCancelJob(store, runner),
 	}

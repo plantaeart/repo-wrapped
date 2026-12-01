@@ -12,15 +12,15 @@ title). The rules are in `specs/spec-template.yaml`; the method is in the `rw-sp
 | Type | draft | approved | implemented | deprecated | removed | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | API | 0 | 0 | 6 | 0 | 0 | 6 |
-| DOMAIN | 0 | 0 | 2 | 0 | 0 | 2 |
-| PROVIDER | 0 | 0 | 7 | 0 | 0 | 7 |
+| DOMAIN | 0 | 0 | 4 | 0 | 0 | 4 |
+| PROVIDER | 0 | 0 | 9 | 0 | 0 | 9 |
 | ANALYSIS | 0 | 0 | 5 | 0 | 0 | 5 |
-| JOB | 0 | 0 | 4 | 0 | 0 | 4 |
-| WEB | 0 | 0 | 7 | 0 | 0 | 7 |
+| JOB | 0 | 0 | 6 | 0 | 0 | 6 |
+| WEB | 0 | 0 | 8 | 0 | 0 | 8 |
 | UI | 0 | 0 | 20 | 0 | 0 | 20 |
 | DEV | 0 | 0 | 6 | 0 | 0 | 6 |
 
-Test codes in titles: GO 140, WEB 144, DEV 15. Test files carrying at least one: 118 of 133.
+Test codes in titles: GO 211, WEB 177, DEV 15. Test files carrying at least one: 130 of 145.
 
 ## API
 
@@ -29,7 +29,7 @@ HTTP endpoints and event streams (SSE) - shapes, status codes, validation, error
 | Code | Title | Status | Summary |
 | --- | --- | --- | --- |
 | `S-RW-API-001` | The server answers health, shapes errors and shuts down cleanly | implemented | GET /api/v1/health, problem+json errors with a stable code, a request id on every response, graceful shutdown, config validated at start. |
-| `S-RW-API-002` | POST /api/v1/wrapped validates the request and starts a job | implemented | A valid body gives 202 with the job id and a Location; invalid JSON, a bad URL, a bad login or a big body get a stable problem code. |
+| `S-RW-API-002` | POST /api/v1/wrapped validates the request and starts a job | implemented | A valid body gives 202 with the job id and a Location; invalid JSON, a bad URL, login or period, or a big body get a stable problem code. |
 | `S-RW-API-003` | GET /api/v1/repos/contributors lists the top contributors of a repo | implemented | Takes a repo URL, returns the most active contributors, and maps every provider failure to a stable status and code. |
 | `S-RW-API-004` | The OpenAPI contract matches the routes and carries every error code | implemented | backend/api/openapi.yaml lists exactly the registered routes; a Go test fails on a missing, extra or undocumented-code route. |
 | `S-RW-API-005` | The server serves the built frontend with a single-page fallback | implemented | With RW_STATIC_DIR set, the server serves the built SPA: assets cached long, index.html never, unknown non-API paths get index.html. |
@@ -43,6 +43,8 @@ Domain entities and enums - repo references, providers, URL parsing, value rules
 | --- | --- | --- | --- |
 | `S-RW-DOMAIN-001` | A repo reference is validated and has a stable key | implemented | RepoRef holds provider, owner and name; invalid parts are refused and Key() gives one lowercase identity used by caches and jobs. |
 | `S-RW-DOMAIN-002` | Domain enums parse strictly and list their values | implemented | Provider (and the enums added later) is a string type with a const block, a Parse that refuses unknown text and a Values list. |
+| `S-RW-DOMAIN-003` | A period is a [from, until) range of UTC days, open on either side | implemented | A request may carry a from and a to day; the filter turns them into [From, Until), refuses a reversed, future or pre-1970 period. |
+| `S-RW-DOMAIN-004` | A repository commit history is kept locally between runs | implemented | A SQLite store behind the HistoryStore port keeps each repository's commits newest first, and survives a restart. |
 
 ## PROVIDER
 
@@ -57,6 +59,8 @@ Repository providers (GitHub first) - what is fetched, auth, rate limits, error 
 | `S-RW-PROVIDER-005` | The GitHub adapter reads pull requests and languages | implemented | PullRequests() maps author, dates and state with a cap and a truncated flag; Languages() gives share by size, largest first. |
 | `S-RW-PROVIDER-006` | GitHub failures become domain errors | implemented | Not found, unauthorised, rate limited and unavailable GitHub answers map to four domain errors the API turns into status codes. |
 | `S-RW-PROVIDER-007` | A token authenticates GitHub calls, from the request or the server | implemented | The request token wins over the server default; GitHub GraphQL needs one, so without any the adapter returns ErrUnauthorized before calling. |
+| `S-RW-PROVIDER-008` | The GitHub adapter reads commits in parallel windows over a period | implemented | Commits are counted, cut into windows and fetched by a worker queue within [Since, Until), total first, inside the GraphQL points budget. |
+| `S-RW-PROVIDER-009` | GitHub failures are retried, rate limits pause all requests, load adapts | implemented | Transient failures are retried up to five times; a Retry-After pauses every request; parallelism adapts; the log never shows the token. |
 
 ## ANALYSIS
 
@@ -68,7 +72,7 @@ Highlights - each computation of the Wrapped, the user filter, the partial-data 
 | `S-RW-ANALYSIS-002` | The overview and top-contributors highlights, global and per user | implemented | Overview gives totals, first commit and age; TopContributors ranks by commits globally and gives rank and share for one user. |
 | `S-RW-ANALYSIS-003` | Time highlights: busiest day, longest streak, activity clock | implemented | Busiest day, longest daily streak and the hour histogram with a chronotype, all in UTC, global or for one user. |
 | `S-RW-ANALYSIS-004` | Commit and pull-request highlights: biggest commit and pull requests | implemented | BiggestCommit finds the largest change by lines; PullRequests counts opened and merged and gives the median time to merge. |
-| `S-RW-ANALYSIS-005` | Languages highlight and the user filter | implemented | Languages is repository-wide and left out for a user; an unknown user is refused with ErrContributorNotFound. |
+| `S-RW-ANALYSIS-005` | Languages highlight and the user filter | implemented | Languages are left out for a user or a period; a period keeps only its own commits and pull requests; an unknown user is refused. |
 
 ## JOB
 
@@ -80,6 +84,8 @@ Wrapped jobs - lifecycle, progress events, cancellation, the in-memory store.
 | `S-RW-JOB-002` | Job events stream over SSE and a late client replays them | implemented | GET /api/v1/wrapped/{id}/events sends progress, result, failed and cancelled events, replays history, heartbeats, ends after the last. |
 | `S-RW-JOB-003` | Cancelling a job stops its work, and shutdown cancels all jobs | implemented | Cancelling a job cancels its context; a finished job is left untouched; server shutdown cancels every running job and waits for them. |
 | `S-RW-JOB-004` | Results are cached per repository and user, never for token requests | implemented | An identical anonymous request within the cache time returns the cached Wrapped at once; requests carrying a token bypass the cache. |
+| `S-RW-JOB-005` | Progress events carry the announced total and are throttled | implemented | A progress event holds a count and, once the provider knows it, the expected total; events inside a short interval are dropped. |
+| `S-RW-JOB-006` | Commits come from a local history store kept in sync with the provider | implemented | Without a token the store keeps a covered span of the history and fetches only what is newer or older; token requests read the provider. |
 
 ## WEB
 
@@ -94,6 +100,7 @@ Frontend flows - home form, contributor picker, story player, data fetching.
 | `S-RW-WEB-005` | The contributor select chooses global or one user, then starts the job | implemented | Global is the default choice; a contributor can be searched and picked; Start posts the job and opens its page. |
 | `S-RW-WEB-006` | An optional GitHub token is kept for the session only | implemented | A token field in a modal sends the token with the API calls that start work; it lives in sessionStorage and can be cleared. |
 | `S-RW-WEB-007` | The wrapped page shows loading, failure and the story | implemented | The page follows the job: stage progress while it runs, a mapped message and a way back on failure, the story player on success. |
+| `S-RW-WEB-008` | The period choice expands to from and to days | implemented | All time, a year, a month or a custom range become optional from/to days, never after today, or are rejected when invalid. |
 
 ## UI
 

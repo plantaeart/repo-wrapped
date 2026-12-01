@@ -5,6 +5,11 @@ import type { JobStage } from '@/shared/enums/jobStage';
 
 export type JobStreamState =
 	| { status: typeof JobStreamStatus.CONNECTING }
-	| { status: typeof JobStreamStatus.RUNNING; stage: JobStage | undefined; current: number }
+	| {
+			status: typeof JobStreamStatus.RUNNING;
+			stage: JobStage | undefined;
+			current: number;
+			total: number;
+	  }
 	| { status: typeof JobStreamStatus.DONE; wrapped: Wrapped }
 	| { status: typeof JobStreamStatus.FAILED; code: ErrorCode };

@@ -5,12 +5,15 @@ const CENTER_Y = 0.4;
 const FULL_PERCENT = 100;
 const REGION = 0.22;
 const MAX_ASPECT = 1.2;
-const OVERLAP = 0.9;
+// Blob centers sit where the visible discs just touch: closer and a small blob would sink into the big one; the soft tails still fuse them.
+const OVERLAP = 1;
+// A share so small its blob would vanish is lifted to this radius, as a fraction of the unit.
+const MIN_RADIUS = 0.06;
 const FIRST_ANGLE = -0.6;
 const GOLDEN_ANGLE = 2.399963;
 
 /**
- * A blob per language, radius^2 proportional to its percent. The biggest sits at the center and the others
+ * A blob per language, radius^2 proportional to its percent (a floor keeps tiny shares visible). The biggest sits at the center and the others
  * around it, each overlapping it a little so the blobs read as one drop.
  */
 export function buildMetaballs(
@@ -19,8 +22,8 @@ export function buildMetaballs(
 	height: number
 ): MetaBlob[] {
 	const unit = REGION * Math.min(width, height * MAX_ASPECT);
-	const radii = languages.map(
-		({ percent }) => unit * Math.sqrt(Math.max(percent, 0) / FULL_PERCENT)
+	const radii = languages.map(({ percent }) =>
+		Math.max(unit * Math.sqrt(Math.max(percent, 0) / FULL_PERCENT), unit * MIN_RADIUS)
 	);
 	const ranked = languages
 		.map((_, index) => index)

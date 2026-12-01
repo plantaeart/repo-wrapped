@@ -20,6 +20,7 @@ export function OutroSlide({ context, recap }: SlideTextProps<null>) {
 			<p className={text.caption}>
 				{login === undefined ? t('slides.outro.global') : t('slides.outro.user', { login })}
 			</p>
+			{context.period && <p className={text.caption}>{context.period}</p>}
 			{recap.length > 0 && <RecapGrid entries={recap} label={t('slides.outro.recapTitle')} />}
 			<BaseLinkButton to={AppRoute.HOME}>{t('slides.outro.again')}</BaseLinkButton>
 		</SlideFrame>

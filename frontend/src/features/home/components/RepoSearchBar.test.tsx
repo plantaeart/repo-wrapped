@@ -18,6 +18,8 @@ function stubFetch(...responses: Array<Response | Promise<Response>>) {
 const load = () => screen.getByRole('button', { name: messages.home.submit });
 const select = () =>
 	screen.getByRole('button', { name: new RegExp(messages.home.contributorLabel) });
+const periodSelect = () =>
+	screen.getByRole('button', { name: new RegExp(messages.home.period.label) });
 const wrapIt = () => screen.getByRole('button', { name: messages.home.start });
 
 async function submit(url: string) {
@@ -85,6 +87,47 @@ describe('RepoSearchBar', () => {
 		expect(select()).toHaveTextContent('octocat');
 		await submit(`${REPO_URL}-2`);
 		await waitFor(() => expect(select()).toHaveTextContent(messages.home.global));
+	});
+
+	it('T-RW-WEB-213 sends the chosen period with the job and resets it for a new repository', async () => {
+		const fetchMock = stubFetch(
+			json(contributorsFixture),
+			json({ id: 'job1' }, { status: 202 }),
+			json(contributorsFixture)
+		);
+		renderWithProviders(<RepoSearchBar />);
+		const user = userEvent.setup();
+		const period = () =>
+			screen.getByRole('button', { name: new RegExp(messages.home.period.label) });
+		await submit(REPO_URL);
+		await waitFor(() => expect(wrapIt()).toBeEnabled());
+		await user.click(period());
+		await user.click(screen.getByRole('option', { name: messages.home.period.custom }));
+		await user.type(screen.getByLabelText(messages.home.period.from), '2024-01-05');
+		await user.type(screen.getByLabelText(messages.home.period.to), '2024-03-01');
+		await user.click(wrapIt());
+		await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+		expect(JSON.parse(fetchMock.mock.calls[1]?.[1].body)).toEqual({
+			url: REPO_URL,
+			from: '2024-01-05',
+			to: '2024-03-01'
+		});
+		await submit(`${REPO_URL}-2`);
+		await waitFor(() => expect(period()).toHaveTextContent(messages.home.period.all));
+	});
+
+	it('T-RW-WEB-214 flags a start after the end and disables Wrap it', async () => {
+		stubFetch(json(contributorsFixture));
+		renderWithProviders(<RepoSearchBar />);
+		const user = userEvent.setup();
+		await submit(REPO_URL);
+		await waitFor(() => expect(wrapIt()).toBeEnabled());
+		await user.click(screen.getByRole('button', { name: new RegExp(messages.home.period.label) }));
+		await user.click(screen.getByRole('option', { name: messages.home.period.custom }));
+		await user.type(screen.getByLabelText(messages.home.period.from), '2024-03-01');
+		await user.type(screen.getByLabelText(messages.home.period.to), '2024-01-05');
+		expect(screen.getByText(messages.home.period.invalid)).toBeInTheDocument();
+		expect(wrapIt()).toBeDisabled();
 	});
 
 	it('T-RW-WEB-082 disables the contributor select and the Wrap it button until contributors load', () => {
@@ -158,5 +201,31 @@ describe('RepoSearchBar', () => {
 		await submit(REPO_URL);
 		expect(await screen.findByText('acme/rocket')).toBeInTheDocument();
 		expect(screen.queryByText(contributorsFixture.repo.description)).not.toBeInTheDocument();
+	});
+
+	it('T-RW-WEB-220 keeps the period control disabled until contributors load', async () => {
+		stubFetch(json(contributorsFixture));
+		renderWithProviders(<RepoSearchBar />);
+		expect(periodSelect()).toBeDisabled();
+		await userEvent.setup().click(periodSelect());
+		expect(screen.queryByRole('option')).not.toBeInTheDocument();
+		await submit(REPO_URL);
+		await waitFor(() => expect(periodSelect()).toBeEnabled());
+	});
+
+	it('T-RW-WEB-221 disables the period control while another repository loads', async () => {
+		stubFetch(json(contributorsFixture), new Promise<Response>(() => undefined));
+		renderWithProviders(<RepoSearchBar />);
+		const user = userEvent.setup();
+		await submit(REPO_URL);
+		await waitFor(() => expect(periodSelect()).toBeEnabled());
+		await user.click(periodSelect());
+		await user.click(screen.getByRole('option', { name: messages.home.period.custom }));
+		expect(screen.getByLabelText(messages.home.period.from)).toBeEnabled();
+		await submit(`${REPO_URL}-2`);
+		await waitFor(() => expect(periodSelect()).toBeDisabled());
+		expect(periodSelect()).toHaveTextContent(messages.home.period.all);
+		await user.click(periodSelect());
+		expect(screen.queryByRole('option')).not.toBeInTheDocument();
 	});
 });

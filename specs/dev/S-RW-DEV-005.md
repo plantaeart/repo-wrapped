@@ -9,6 +9,7 @@ refs:
 related:
   - S-RW-API-005
   - S-RW-API-001
+  - S-RW-DOMAIN-004
 tests:
   - T-RW-GO-136
   - T-RW-GO-137
@@ -28,14 +29,14 @@ tests:
 
 ## Invariants
 
-- I1 The final image stage is distroless, runs as a non-root user, runs no command and copies only the binary and the static files.
+- I1 The final image stage is distroless, runs as a non-root user, runs no command and copies only the binary, the static files and an empty data directory (`/data`, the `RW_DATA_DIR` of the image, where the local history lives).
 
 ## Acceptance
 
 - A1 (R1) Given a running test server, When the health check runs against it, Then the exit code is 0. [T-RW-GO-136]
 - A2 (R2) Given a closed port and a server answering 500, When the health check runs, Then both exit 1. [T-RW-GO-137]
 - A3 (R3) Given each of the three addresses, When the target URL is built, Then it is `http://127.0.0.1:8080/api/v1/health`. [T-RW-GO-138]
-- A4 (I1) Given the Dockerfile, When its last stage is parsed, Then the base is distroless, a non-root USER is set, there is no RUN and the only COPY lines target `/app/server` and `/app/static`. [T-RW-DEV-009]
+- A4 (I1) Given the Dockerfile, When its last stage is parsed, Then the base is distroless, a non-root USER is set, there is no RUN and the only COPY lines target `/app/server`, `/app/static` and `/data`. [T-RW-DEV-009]
 
 ## Out of scope
 

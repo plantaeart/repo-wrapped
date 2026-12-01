@@ -17,6 +17,7 @@ tests:
   - T-RW-GO-069
   - T-RW-GO-070
   - T-RW-GO-139
+  - T-RW-GO-205
 ---
 
 ## Intent
@@ -32,6 +33,7 @@ The two opening slides. Global mode describes the repository and its leaders; us
 - R5 When a user is selected, TopContributors shall report that user's rank among all contributors and the number of contributors.
 - R6 When commits of one person appear under several author ids sharing the same login, the system shall count them once.
 - R7 When a contributor is ranked, the entry shall carry the author's login when the provider linked one, so a client can show the profile picture.
+- R8 When the filter has a period, Overview shall total only the commits inside it (commits, contributors, share, first commit date), whatever the user selection.
 
 ## Acceptance
 
@@ -42,3 +44,4 @@ The two opening slides. Global mode describes the repository and its leaders; us
 - A5 (R5) Given the user is third of seven, When it runs, Then rank is 3 and the total is 7. [T-RW-GO-069]
 - A6 (R6) Given commits authored as `Octo` and `octo`, When counted, Then they are one contributor. [T-RW-GO-070]
 - A7 (R7) Given linked authors and one author without a login, When the ranking is built, Then each linked entry carries its login and the unlinked one has none. [T-RW-GO-139]
+- A8 (R8) Given a history of four commits and a period holding two of them by two authors, When Overview runs for the period, Then commits is 2, contributors 2, the share 100 and the first commit date is the first one inside the period. [T-RW-GO-205]

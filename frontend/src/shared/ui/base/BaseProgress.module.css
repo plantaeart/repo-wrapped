@@ -41,3 +41,25 @@
 		animation: none;
 	}
 }
+
+/* Indeterminate: one wave period of the gradient travels per loop, so the loop has no seam. */
+.wave {
+	height: 100%;
+	border-radius: var(--radius-pill);
+	background: linear-gradient(90deg, transparent, var(--color-accent), transparent) 0 0 /
+		var(--size-progress-wave) 100% repeat-x;
+}
+
+[data-animation='running'] .wave {
+	animation: wave var(--motion-progress-wave) linear infinite;
+}
+
+[data-animation='paused'] .wave {
+	animation: wave var(--motion-progress-wave) linear infinite paused;
+}
+
+@keyframes wave {
+	to {
+		background-position-x: var(--size-progress-wave);
+	}
+}

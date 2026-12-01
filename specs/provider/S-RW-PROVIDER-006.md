@@ -6,9 +6,10 @@ status: implemented
 summary: "Not found, unauthorised, rate limited and unavailable GitHub answers map to four domain errors the API turns into status codes."
 refs:
   - backend/internal/adapter/github/translate_error.go
-  - backend/internal/adapter/github/send.go
+  - backend/internal/adapter/github/sender.go
 related:
   - S-RW-PROVIDER-003
+  - S-RW-PROVIDER-009
 tests:
   - T-RW-GO-049
   - T-RW-GO-050

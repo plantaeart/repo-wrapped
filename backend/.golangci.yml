@@ -54,6 +54,8 @@ linters:
               desc: adapters never import each other
             - pkg: repowrapped/internal/adapter/httpapi
               desc: adapters never import each other
+            - pkg: repowrapped/internal/adapter/sqlite
+              desc: adapters never import each other
         adapter-memory:
           files: ["**/internal/adapter/memory/**"]
           deny:
@@ -61,12 +63,25 @@ linters:
               desc: adapters never import each other
             - pkg: repowrapped/internal/adapter/httpapi
               desc: adapters never import each other
+            - pkg: repowrapped/internal/adapter/sqlite
+              desc: adapters never import each other
         adapter-httpapi:
           files: ["**/internal/adapter/httpapi/**"]
           deny:
             - pkg: repowrapped/internal/adapter/github
               desc: adapters never import each other
             - pkg: repowrapped/internal/adapter/memory
+              desc: adapters never import each other
+            - pkg: repowrapped/internal/adapter/sqlite
+              desc: adapters never import each other
+        adapter-sqlite:
+          files: ["**/internal/adapter/sqlite/**"]
+          deny:
+            - pkg: repowrapped/internal/adapter/github
+              desc: adapters never import each other
+            - pkg: repowrapped/internal/adapter/memory
+              desc: adapters never import each other
+            - pkg: repowrapped/internal/adapter/httpapi
               desc: adapters never import each other
   exclusions:
     presets: [comments, std-error-handling, common-false-positives]

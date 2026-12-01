@@ -92,3 +92,44 @@ func TestStartWrappedHandler(t *testing.T) {
 		}
 	})
 }
+
+func TestStartWrappedPeriodHandler(t *testing.T) {
+	const path = "/api/v1/wrapped"
+	body := func(from, to string) string {
+		return fmt.Sprintf(`{"url":%q,"from":%q,"to":%q}`, repoURL, from, to)
+	}
+
+	t.Run("T-RW-GO-251 refuses an unparsable, reversed or future period with request.invalidPeriod", func(t *testing.T) {
+		a := newAPI(t, 1)
+		for name, b := range map[string]string{
+			"bad format":    body("05/01/2026", ""),
+			"not a date":    body("", "2026-13-40"),
+			"from after to": body("2026-01-06", "2026-01-05"),
+			"future to":     body("", "2999-01-01"),
+		} {
+			rec := a.do(t, http.MethodPost, path, b)
+			if rec.Code != http.StatusUnprocessableEntity || problemCode(t, rec) != domain.ErrorCodeRequestInvalidPeriod {
+				t.Errorf("%s: code=%d", name, rec.Code)
+			}
+		}
+	})
+
+	t.Run("T-RW-GO-331 refuses a period day before 1970-01-01 with request.invalidPeriod", func(t *testing.T) {
+		a := newAPI(t, 1)
+		for name, b := range map[string]string{"from": body("0001-01-01", ""), "to": body("", "1969-12-31")} {
+			rec := a.do(t, http.MethodPost, path, b)
+			if rec.Code != http.StatusUnprocessableEntity || problemCode(t, rec) != domain.ErrorCodeRequestInvalidPeriod {
+				t.Errorf("%s: code=%d", name, rec.Code)
+			}
+		}
+	})
+
+	t.Run("T-RW-GO-252 accepts a valid period or only one bound", func(t *testing.T) {
+		a := newAPI(t, 3)
+		for _, b := range []string{body("2026-01-01", "2026-01-02"), body("2026-01-01", ""), body("", "2026-01-02")} {
+			if rec := a.do(t, http.MethodPost, path, b); rec.Code != http.StatusAccepted {
+				t.Errorf("%s: code=%d", b, rec.Code)
+			}
+		}
+	})
+}

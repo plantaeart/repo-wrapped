@@ -34,6 +34,10 @@ tests:
   - T-RW-WEB-144
   - T-RW-WEB-145
   - T-RW-WEB-146
+  - T-RW-WEB-240
+  - T-RW-WEB-241
+  - T-RW-WEB-242
+  - T-RW-WEB-243
 ---
 
 ## Intent
@@ -51,7 +55,7 @@ A scene is the picture of a slide. It never invents data: the shapes and labels 
 - R7 When the activity clock scene is built, there shall be one radial bar and one numeral per hour at equal angles, each bar as long as its share of the busiest hour, and the peak hour shall be flagged; the quarter hours shall be marked as major numerals.
 - R8 When the biggest commit scene is built, the debris count shall grow with the lines changed up to a limit and the same seed shall give the same debris; the added and removed numbers shall be ejected as two flying figures, the added one to the right and the removed one to the left.
 - R9 When the pull requests scene is built, the warp streaks shall radiate at distinct angles, and the same seed shall give the same streaks.
-- R10 When the languages scene is built, each blob's area shall be proportional to its language percent.
+- R10 When the languages scene is built, each blob's area shall be proportional to its language percent, except that a share too small to see is lifted to a minimum radius (never above a larger share's blob, order kept), and each smaller blob shall sit outside the biggest one so it stays distinct.
 - R11 When the pull requests speed profile is read over time, it shall never increase, shall start at full speed and shall end at the resting speed.
 - R12 When a scene builds a background field (embers, stars, dust), the particles shall be spread over depth layers, nearer layers larger and faster, and the same seed shall give the same field.
 - R13 When the pull requests scene builds its stream of minute counters, the figures shall strictly increase up to the median time in minutes, never exceed it, end on it, and the same seed shall give the same stream.
@@ -72,13 +76,15 @@ A scene is the picture of a slide. It never invents data: the shapes and labels 
 - A9 (R8) Given lines changed and a seed, When the debris is built twice, Then both are equal and a larger change never yields fewer pieces. [T-RW-WEB-123]
 - A10 (R8) Given 900 additions and 100 deletions, When the ejected figures are built, Then there are two, with those values, the added one launched rightward and the removed one leftward. [T-RW-WEB-138]
 - A11 (R9) Given a count and a seed, When the warp streaks are built twice, Then both are equal and no two streaks share an angle. [T-RW-WEB-124]
-- A12 (R10) Given languages with percents, When the blobs are built, Then the area ratio of any two blobs equals their percent ratio. [T-RW-WEB-125]
+- A12 (R10) Given languages with percents, When the blobs are built, Then the area ratio of any two blobs equals their percent ratio. [T-RW-WEB-125, T-RW-WEB-240]
 - A13 (R11) Given progress samples from 0 to 1, When the speed profile is read, Then it starts at full speed, never increases and ends at the resting speed. [T-RW-WEB-126]
 - A14 (R12) Given a count, a number of layers and a seed, When the field is built twice, Then both are equal and nearer layers are larger and faster on average. [T-RW-WEB-140]
 - A15 (R13) Given a median of 240 minutes and a seed, When the minute stream is built twice, Then both are equal, the figures strictly increase, none exceeds the median and the last is the median. [T-RW-WEB-141]
 - A16 (R14) Given a name and progress samples, When the decode frame is built, Then locked letters are the name's prefix, the rest are scrambled glyphs, the length and separator are constant, and progress 1 returns the name. [T-RW-WEB-144]
 - A17 (R15) Given times across one period, When the shockwave is read, Then the opacity is 0 at the period's ends, positive inside and its steps stay small. [T-RW-WEB-145]
 - A18 (R16) Given times from before the ignite to after it, When the ignite level is read, Then it is 0 before, 1 after, never decreases, and its slope is 0 at both ends. [T-RW-WEB-146]
+- A19 (R10) Given shares of 67, 28.8, 3.3, 0.2, 0.2 and 0.6, When the blobs are built, Then the order is kept, the 0.2 blob has at least the minimum radius and is smaller than the 3.3 one. [T-RW-WEB-241]
+- A20 (R10) Given a huge and a tiny language, When the blobs are built, Then the tiny blob's center is outside the huge one, and a single language keeps the full radius. [T-RW-WEB-242, T-RW-WEB-243]
 
 ## Decisions
 

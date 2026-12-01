@@ -17,6 +17,7 @@ tests:
   - T-RW-GO-127
   - T-RW-GO-128
   - T-RW-GO-129
+  - T-RW-GO-253
 ---
 
 ## Intent
@@ -29,6 +30,7 @@ The two job routes next to POST: polling a job without SSE, and stopping one. Bo
 - R2 If the job id does not exist, GET shall answer 404 problem+json with code `job.notFound`.
 - R3 When `DELETE /api/v1/wrapped/{id}` is called for a known job, the system shall answer 204, whether the job was running or already finished.
 - R4 If the job id does not exist, DELETE shall answer 404 problem+json with code `job.notFound`.
+- R5 When the job has reported a total, `GET /api/v1/wrapped/{id}` shall carry it next to the counter (zero while unknown).
 
 ## Acceptance
 
@@ -36,3 +38,4 @@ The two job routes next to POST: polling a job without SSE, and stopping one. Bo
 - A2 (R2) Given an unknown id, When it is read, Then the status is 404 and the code is `job.notFound`. [T-RW-GO-127]
 - A3 (R3) Given a running job and a succeeded job, When each is deleted, Then both answers are 204. [T-RW-GO-128]
 - A4 (R4) Given an unknown id, When DELETE is called, Then the status is 404 and the code is `job.notFound`. [T-RW-GO-129]
+- A5 (R5) Given a job with a progress event of count 2 and total 8, When it is read, Then its answer carries count 2 and total 8. [T-RW-GO-253]

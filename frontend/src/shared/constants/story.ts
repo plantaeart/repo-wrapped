@@ -18,3 +18,7 @@ export const MS_PER_SECOND = 1000;
 /** The speed-effect figure counts up a little longer, braking toward its value. */
 export const SPEED_COUNT_UP_MS = 1800;
 export const INITIALS_MAX = 2;
+/** Time constant of the progress count easing toward the latest reported count: about 63% of the gap closes in this time. */
+export const SMOOTH_NUMBER_TAU_MS = 400;
+/** Within this distance of its target the eased count lands on it, so it ends exactly there. */
+export const SMOOTH_NUMBER_SNAP = 0.5;

@@ -18,6 +18,7 @@ tests:
   - T-RW-WEB-094
   - T-RW-WEB-107
   - T-RW-WEB-137
+  - T-RW-WEB-225
 ---
 
 ## Intent
@@ -35,6 +36,7 @@ The smallest reusable controls of the UI kit. Every screen builds on them instea
 - R7 When a BaseInput is given a trailing control, it shall render that control inside the field, after the input.
 - R8 When a BaseProgress renders, it shall be a `progressbar` named by its label, exposing its minimum, maximum and current value.
 - R9 When a BaseLinkButton renders, it shall be a link to its target with the look of a button variant.
+- R10 When a BaseProgress is given no value, it shall be a `progressbar` without a current value and show a looping fill that is still on reduced motion and paused while the tab is hidden.
 
 ## Acceptance
 
@@ -47,6 +49,7 @@ The smallest reusable controls of the UI kit. Every screen builds on them instea
 - A7 (R7) Given a BaseInput with a trailing control, When rendered, Then the control is found next to the input and the input keeps its label. [T-RW-WEB-094]
 - A8 (R8) Given a progress of 2 out of 6, When rendered, Then a progressbar with the given name exposes the min, max and current values. [T-RW-WEB-107]
 - A9 (R9) Given a BaseLinkButton to a path, When rendered, Then it is a link to that path with the visible text, and it is not a `button` element. [T-RW-WEB-137]
+- A10 (R10) Given a BaseProgress without a value, When rendered, Then the progressbar has no `aria-valuenow` and animates; with reduced motion it is still; with the tab hidden it is paused. [T-RW-WEB-225]
 
 ## Decisions
 

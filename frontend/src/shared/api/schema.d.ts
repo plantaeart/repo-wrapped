@@ -104,7 +104,7 @@ export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
         /** @enum {string} */
-        ErrorCode: "route.notFound" | "route.methodNotAllowed" | "server.internal" | "repo.url.invalid" | "repo.url.unsupported" | "repo.notFound" | "provider.authRequired" | "provider.rateLimited" | "provider.unavailable" | "request.invalidBody" | "request.tooLarge" | "request.invalidLogin" | "contributor.notFound" | "wrapped.empty" | "job.notFound" | "job.capacity";
+        ErrorCode: "route.notFound" | "route.methodNotAllowed" | "server.internal" | "repo.url.invalid" | "repo.url.unsupported" | "repo.notFound" | "provider.authRequired" | "provider.rateLimited" | "provider.unavailable" | "request.invalidBody" | "request.tooLarge" | "request.invalidLogin" | "request.invalidPeriod" | "contributor.notFound" | "wrapped.empty" | "job.notFound" | "job.capacity";
         Problem: {
             type: string;
             title: string;
@@ -116,6 +116,16 @@ export interface components {
             url: string;
             /** @description Restricts the story to one contributor; empty for the whole repository. */
             login?: string;
+            /**
+             * Format: date
+             * @description First day of the period (UTC, inclusive); absent for no lower bound. Never before 1970-01-01, never in the future.
+             */
+            from?: string;
+            /**
+             * Format: date
+             * @description Last day of the period (UTC, inclusive); absent for no upper bound. Never before from or 1970-01-01, never in the future.
+             */
+            to?: string;
         };
         StartWrappedResponse: {
             id: string;
@@ -136,6 +146,8 @@ export interface components {
             stage?: components["schemas"]["JobStage"];
             /** @description Items fetched so far in the stage. */
             count: number;
+            /** @description Items expected in the stage; 0 when unknown. */
+            total?: number;
             result?: components["schemas"]["Wrapped"];
             failure?: components["schemas"]["Failure"];
             /** Format: date-time */
@@ -146,6 +158,8 @@ export interface components {
             type: components["schemas"]["JobEventType"];
             stage?: components["schemas"]["JobStage"];
             count?: number;
+            /** @description Items expected in the stage; 0 when unknown. */
+            total?: number;
             result?: components["schemas"]["Wrapped"];
             failure?: components["schemas"]["Failure"];
         };
@@ -178,6 +192,16 @@ export interface components {
         };
         Filter: {
             login?: string;
+            /**
+             * Format: date-time
+             * @description Start of the period (inclusive).
+             */
+            from?: string;
+            /**
+             * Format: date-time
+             * @description End of the period (exclusive).
+             */
+            until?: string;
         };
         Wrapped: {
             repo: components["schemas"]["Repository"];
@@ -484,7 +508,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description repo.url.invalid, repo.url.unsupported, request.invalidLogin */
+            /** @description repo.url.invalid, repo.url.unsupported, request.invalidLogin, request.invalidPeriod */
             422: {
                 headers: {
                     [name: string]: unknown;

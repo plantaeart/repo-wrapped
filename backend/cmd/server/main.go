@@ -15,6 +15,7 @@ import (
 	"repowrapped/internal/adapter/httpapi"
 	"repowrapped/internal/adapter/idgen"
 	"repowrapped/internal/adapter/memory"
+	"repowrapped/internal/adapter/sqlite"
 	"repowrapped/internal/analysis"
 	"repowrapped/internal/app"
 	"repowrapped/internal/config"
@@ -44,7 +45,7 @@ func run(ctx context.Context, getenv func(string) string, stderr io.Writer) erro
 	logger := logging.NewLogger(stderr, cfg.LogLevel, cfg.LogFormat)
 
 	client := &http.Client{Timeout: constants.ProviderClientTimeout}
-	registry, err := app.NewProviderRegistry(github.NewProvider(github.ProviderConfig{DefaultToken: cfg.GitHubToken}, client))
+	registry, err := app.NewProviderRegistry(github.NewProvider(github.ProviderConfig{DefaultToken: cfg.GitHubToken, Logger: logger}, client))
 	if err != nil {
 		return err
 	}
@@ -52,7 +53,16 @@ func run(ctx context.Context, getenv func(string) string, stderr io.Writer) erro
 
 	clk := clock.SystemClock{}
 	store, cache := memory.NewJobStore(clk), memory.NewResultCache(clk)
-	runner := app.NewJobRunner(store, cache, analysis.NewDefaultRegistry(clk), logger, constants.MaxConcurrentJobs)
+	history, err := sqlite.Open(ctx, cfg.DataDir)
+	if err != nil {
+		return err
+	}
+	defer func() { // runs after the jobs stopped, so none reads a closed database
+		if err := history.Close(); err != nil {
+			logger.Warn("history store close failed", "err", err)
+		}
+	}()
+	runner := app.NewJobRunner(store, cache, history, analysis.NewDefaultRegistry(clk), logger, constants.MaxConcurrentJobs)
 	routes := httpapi.Routes(httpapi.Deps{
 		Providers: registry,
 		Start:     app.NewStartWrapped(registry, idgen.RandomIDGenerator{}, clk, store, cache, runner),

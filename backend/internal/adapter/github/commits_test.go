@@ -3,16 +3,17 @@ package github
 import (
 	"context"
 	"errors"
+	"sync"
 	"testing"
 	"time"
 
 	"repowrapped/internal/port"
 )
 
+func newestCommit() time.Time { return time.Date(2024, 6, 1, 12, 0, 0, 0, time.UTC) }
+
 func TestCommits(t *testing.T) {
-	paged := func(fake *fakeGitHub, total int) {
-		fake.onGraphQL("Commits", pagedAnswer(total, 100, commitItem, commitsWrapper))
-	}
+	paged := func(fake *fakeGitHub, total int) { fake.serveHistory(hourlyHistory(total, newestCommit())) }
 
 	t.Run("T-RW-GO-040 follows the cursor and keeps answer order", func(t *testing.T) {
 		fake := newFakeGitHub(t)
@@ -26,7 +27,7 @@ func TestCommits(t *testing.T) {
 				t.Fatalf("commit %d is %s", i, c.SHA)
 			}
 		}
-		if n := fake.count("Commits"); n != 3 {
+		if n := fake.count("Commits"); n < 5 { // 250 commits in pages of 50
 			t.Errorf("%d pages requested", n)
 		}
 	})
@@ -34,6 +35,7 @@ func TestCommits(t *testing.T) {
 	t.Run("T-RW-GO-041 the author is the login when linked, else the lower-case email", func(t *testing.T) {
 		fake := newFakeGitHub(t)
 		fake.replay("Commits", "commits.json")
+		fake.reply("CommitCount", `{"data":{"repository":{"createdAt":"2011-01-26T19:01:12Z","defaultBranchRef":{"target":{"history":{"totalCount":3}}}}}}`)
 		got, err := fake.provider("").Commits(context.Background(), testRef(), withToken(), port.FetchOptions{})
 		if err != nil || len(got.Commits) != 3 {
 			t.Fatalf("got %d err=%v", len(got.Commits), err)
@@ -46,6 +48,7 @@ func TestCommits(t *testing.T) {
 		}
 
 		fake = newFakeGitHub(t)
+		fake.reply("CommitCount", `{"data":{"repository":{"createdAt":"2011-01-26T19:01:12Z","defaultBranchRef":{"target":{"history":{"totalCount":1}}}}}}`)
 		fake.reply("Commits", `{"data":{"repository":{"defaultBranchRef":{"target":{"history":{"pageInfo":{"hasNextPage":false,"endCursor":""},"nodes":[
 			{"oid":"x","messageHeadline":"h","committedDate":"2024-01-02T03:04:05Z","additions":2,"deletions":3,"author":{"name":"Dev","email":"Dev@Example.com","user":null}}]}}}}}}`)
 		got, err = fake.provider("").Commits(context.Background(), testRef(), withToken(), port.FetchOptions{})
@@ -72,17 +75,27 @@ func TestCommits(t *testing.T) {
 		}
 	})
 
-	t.Run("T-RW-GO-043 reports the running total after each page", func(t *testing.T) {
+	t.Run("T-RW-GO-043 reports a running total that never goes backwards and ends at the count", func(t *testing.T) {
 		fake := newFakeGitHub(t)
 		paged(fake, 250)
+		var mu sync.Mutex
 		var seen []int
-		_, err := fake.provider("").Commits(context.Background(), testRef(), withToken(), port.FetchOptions{OnPage: func(n int) { seen = append(seen, n) }})
-		if err != nil || len(seen) != 3 || seen[0] != 100 || seen[1] != 200 || seen[2] != 250 {
+		_, err := fake.provider("").Commits(context.Background(), testRef(), withToken(), port.FetchOptions{OnPage: func(n int) {
+			mu.Lock()
+			defer mu.Unlock()
+			seen = append(seen, n)
+		}})
+		if err != nil || len(seen) < 5 || seen[len(seen)-1] != 250 {
 			t.Fatalf("seen %v err=%v", seen, err)
+		}
+		for i := 1; i < len(seen); i++ {
+			if seen[i] < seen[i-1] {
+				t.Fatalf("went backwards: %v", seen)
+			}
 		}
 	})
 
-	t.Run("T-RW-GO-044 a cancelled context stops before the next page", func(t *testing.T) {
+	t.Run("T-RW-GO-044 a cancelled context stops the read", func(t *testing.T) {
 		fake := newFakeGitHub(t)
 		paged(fake, 250)
 		ctx, cancel := context.WithCancel(context.Background())
@@ -90,9 +103,6 @@ func TestCommits(t *testing.T) {
 		_, err := fake.provider("").Commits(ctx, testRef(), withToken(), port.FetchOptions{OnPage: func(int) { cancel() }})
 		if !errors.Is(err, context.Canceled) {
 			t.Fatalf("err = %v", err)
-		}
-		if n := fake.count("Commits"); n != 1 {
-			t.Errorf("%d pages requested", n)
 		}
 	})
 }

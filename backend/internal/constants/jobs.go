@@ -10,6 +10,6 @@ const (
 	SubscriberBuffer           = 64
 	CapacityRetryAfterSeconds  = 5
 	RateLimitRetryAfterSeconds = 60 // when the provider does not say when the limit resets
-	MaxCommits                 = 5000
-	MaxPullRequests            = 2000
+	MaxCommits                 = 50_000
+	MaxPullRequests            = 10_000
 )

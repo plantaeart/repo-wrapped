@@ -21,6 +21,16 @@ describe('IntroSlide', () => {
 		);
 	});
 
+	it('T-RW-WEB-211 prints the period under the greeting only when there is one', () => {
+		const withPeriod = render(
+			<IntroSlide {...slideProps(null, undefined, [], 'Jan 1, 2025 – Dec 31, 2025')} />
+		);
+		expect(screen.getByText('Jan 1, 2025 – Dec 31, 2025')).toBeInTheDocument();
+		withPeriod.unmount();
+		render(<IntroSlide {...slideProps(null)} />);
+		expect(screen.queryByText(/2025/)).not.toBeInTheDocument();
+	});
+
 	it('T-RW-WEB-147 reads the real name once, decodes it on screen and shows it at once with reduced motion', () => {
 		stubMatchMedia(false);
 		const running = render(<IntroSlide {...slideProps(null)} />);

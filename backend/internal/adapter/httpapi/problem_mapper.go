@@ -65,7 +65,7 @@ func statusOf(code domain.ErrorCode) int {
 		return http.StatusMethodNotAllowed
 	case domain.ErrorCodeRequestTooLarge:
 		return http.StatusRequestEntityTooLarge
-	case domain.ErrorCodeRepoURLInvalid, domain.ErrorCodeRepoURLUnsupported, domain.ErrorCodeRequestInvalidLogin, domain.ErrorCodeWrappedEmpty:
+	case domain.ErrorCodeRepoURLInvalid, domain.ErrorCodeRepoURLUnsupported, domain.ErrorCodeRequestInvalidLogin, domain.ErrorCodeRequestInvalidPeriod, domain.ErrorCodeWrappedEmpty:
 		return http.StatusUnprocessableEntity
 	case domain.ErrorCodeProviderRateLimited:
 		return http.StatusTooManyRequests

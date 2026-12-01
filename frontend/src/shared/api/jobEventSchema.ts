@@ -9,6 +9,7 @@ export const jobEventSchema = z.object({
 	type: z.enum(JobEventType),
 	stage: z.enum(JobStage).optional(),
 	count: z.number().optional(),
+	total: z.number().default(0),
 	result: wrappedSchema.optional(),
 	failure: failureSchema.optional()
 });

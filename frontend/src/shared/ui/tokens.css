@@ -42,6 +42,8 @@
 	--motion-frost-step: 45ms;
 	--motion-shimmer: 4s;
 	--motion-progress: 1.6s;
+	--size-progress-wave: 6rem;
+	--motion-progress-wave: 2.4s; /* one wave period travels per loop */
 	--motion-panel-in: 500ms;
 }
 

@@ -30,6 +30,16 @@ export const messages = {
 		commits: '{count} commits',
 		start: 'Wrap it',
 		starting: 'Starting…',
+		period: {
+			label: 'Period',
+			all: 'All time',
+			year: 'Year',
+			month: 'Month',
+			custom: 'Custom range',
+			from: 'From',
+			to: 'To',
+			invalid: 'Pick a complete period that does not start after it ends.'
+		},
 		token: {
 			label: 'GitHub token (optional)',
 			title: 'GitHub token',
@@ -64,7 +74,8 @@ export const messages = {
 		request: {
 			invalidBody: 'The request was malformed.',
 			tooLarge: 'The request was too large.',
-			invalidLogin: 'That contributor login is not valid.'
+			invalidLogin: 'That contributor login is not valid.',
+			invalidPeriod: 'That period is not valid.'
 		},
 		contributor: { notFound: 'Contributor not found in this repository.' },
 		wrapped: { empty: 'There is nothing to wrap for this selection.' },
@@ -81,6 +92,10 @@ export const messages = {
 	wrapped: {
 		progressTitle: 'Wrapping your repository',
 		progressLabel: 'Progress',
+		countLabel: 'Commits fetched',
+		count: '{current} / {total}',
+		countPercent: '{value}%',
+		counting: { commits: 'Counting commits…', pull_requests: 'Counting pull requests…' },
 		failureTitle: 'We could not wrap this repository',
 		backHome: 'Back to home',
 		partial: 'Only the most recent activity was analysed.'
@@ -108,6 +123,11 @@ export const messages = {
 		intro: {
 			global: 'The story of {repo}',
 			user: '{login}, this is your story in {repo}'
+		},
+		period: {
+			range: '{from} – {to}',
+			since: 'Since {from}',
+			until: 'Until {to}'
 		},
 		outro: {
 			lead: 'That was',

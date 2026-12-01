@@ -20,6 +20,11 @@ just docker-down
 | `RW_LOG_FORMAT` | `text` | `text` or `json` |
 | `GITHUB_TOKEN` | empty | server token for GitHub; a caller can send its own in `X-Provider-Token` |
 | `RW_STATIC_DIR` | empty (image: `/app/static`) | folder of the built web app; empty serves the API only |
+| `RW_DATA_DIR` | `data` (image: `/data`) | folder of the commit history database (`history.db`); created when missing |
+
+## Data volume
+
+The server keeps the commit history of public repositories in `RW_DATA_DIR/history.db`, so a big repository is fetched once and later runs only fetch new commits. The image declares `/data` as a volume owned by the non-root user; `just docker-run` and `just docker-up` mount a named volume there, so the cache survives restarts and the root file system can stay read-only. Without a volume the cache lives as long as the container. Deleting the file is always safe: the next run fetches the history again. Requests that carry their own token never use it.
 
 ## Health check
 
@@ -28,5 +33,5 @@ just docker-down
 ## What the image does not do
 
 - TLS: terminate it in a reverse proxy.
-- Scaling and persistence: jobs and results live in memory of one process.
+- Scaling: jobs and results live in memory of one process, and the history database is a local file of one process.
 - Per-caller rate limiting: the job capacity limit is global, so one client can take every slot and the server token's GitHub budget. Put a rate-limiting reverse proxy in front.

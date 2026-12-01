@@ -1,6 +1,7 @@
 package github
 
 type commitsResponse struct {
+	RateLimit  *rateLimitResponse `json:"rateLimit"`
 	Repository struct {
 		DefaultBranchRef *struct {
 			Target struct {

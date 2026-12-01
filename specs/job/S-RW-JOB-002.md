@@ -11,6 +11,7 @@ refs:
   - backend/internal/domain/job_event_type.go
 related:
   - S-RW-JOB-001
+  - S-RW-JOB-005
 tests:
   - T-RW-GO-102
   - T-RW-GO-103
@@ -20,6 +21,7 @@ tests:
   - T-RW-GO-107
   - T-RW-GO-108
   - T-RW-GO-109
+  - T-RW-GO-253
 ---
 
 ## Intent
@@ -35,6 +37,7 @@ The browser follows a job with `EventSource`. The stream must work for a client 
 - R5 When the client disconnects, the system shall remove its subscription and stop its goroutine.
 - R6 When every event carries an `id` (its sequence number) and the client reconnects with `Last-Event-ID`, the system shall send only the later events.
 - R7 When `JobEventType` is decoded, the system shall apply the strict enum rule of S-RW-DOMAIN-002.
+- R8 When a progress event carries a total, the system shall send it in the event (`total`, omitted or zero while unknown).
 
 ## Invariants
 
@@ -50,3 +53,4 @@ The browser follows a job with `EventSource`. The stream must work for a client 
 - A6 (R6) Given a job with five events, When a client connects with `Last-Event-ID: 3`, Then it receives events 4 and 5 only. [T-RW-GO-107]
 - A7 (R7) Given `progress` and `other`, When parsed, Then the first succeeds and the second fails. [T-RW-GO-108]
 - A8 (I1) Given a server write timeout shorter than the heartbeat times two, When the stream runs, Then it stays open while a normal route past the timeout is cut. [T-RW-GO-109]
+- A9 (R8) Given a job with a progress event of count 2 and total 8, When its events are streamed, Then the event holds `"total":8`. [T-RW-GO-253]
