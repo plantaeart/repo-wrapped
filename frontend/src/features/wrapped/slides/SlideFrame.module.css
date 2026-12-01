@@ -20,3 +20,10 @@
 	text-transform: uppercase;
 	opacity: 0.85;
 }
+
+.centered {
+	align-items: stretch;
+	justify-content: center;
+	padding-bottom: var(--space-5);
+	text-align: center;
+}

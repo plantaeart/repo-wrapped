@@ -1,8 +1,9 @@
 import { Graphics } from 'pixi.js';
 import { buildMonthGrid } from '@/features/wrapped/scenes/buildMonthGrid';
+import { igniteLevel } from '@/features/wrapped/scenes/igniteLevel';
 import { mixColors } from '@/features/wrapped/scenes/mixColors';
-import { overshoot } from '@/features/wrapped/scenes/overshoot';
 import { plainScene } from '@/features/wrapped/scenes/plainScene';
+import { SHOCK_PERIOD, shockwaveAt } from '@/features/wrapped/scenes/shockwaveAt';
 import type { Scene } from '@/features/wrapped/stage/scene';
 import type { SceneContext } from '@/features/wrapped/stage/sceneContext';
 import { SCENE_WEIGHT_NORMAL, sceneText } from '@/features/wrapped/stage/sceneText';
@@ -24,27 +25,27 @@ const CORNER_SHARE = 0.22;
 const WAVE_COLUMN = 0.07;
 const WAVE_ROW = 0.05;
 const POP_TIME = 0.55;
-const IGNITE_AT = 1.5;
-const IGNITE_TIME = 0.5;
 const IGNITE_SWELL = 0.3;
-const SHOCK_START = 2.2;
-const SHOCK_PERIOD = 4.5;
-const SHOCK_SPEED = 5;
 const SHOCK_WIDTH = 1.6;
 const SHOCK_LIFT = 0.55;
-const SHOCK_REACH = 20;
 const SQUARE = 2;
-const SHIMMER_SPEED = 1.3;
+// Every repeating motion divides the shockwave period, so the whole scene loops without a pop.
+const SHIMMER_SPEED = (Math.PI + Math.PI) / SHOCK_PERIOD;
 const SHIMMER = 0.08;
 const BASE_HEAT = 0.12;
 const BASE_ALPHA = 0.22;
 const GAIN_ALPHA = 0.7;
 const RING_WIDTH = 3;
 const RING_ALPHA = 0.8;
-const GLOW_LAYERS = 5;
-const GLOW_ALPHA = 0.08;
+const GLOW_LAYERS = 14;
+const GLOW_ALPHA = 0.03;
 const GLOW_SIZE = 4;
+const BREATHS_PER_LOOP = 2;
+const BREATH_PERIOD = SHOCK_PERIOD / BREATHS_PER_LOOP;
+const BREATH_DEPTH = 0.12;
 const FULL_TURN = Math.PI + Math.PI;
+const CUBIC = 3;
+const WHITE = 0xffffff;
 const HALF = 0.5;
 const TITLE_SIZE = 0.5;
 const WEEKDAY_SIZE = 0.3;
@@ -52,7 +53,8 @@ const DAY_SIZE = 0.38;
 const WEEKDAY_ALPHA = 0.7;
 const TITLE_APPEAR = 0.2;
 const TITLE_FADE = 0.6;
-const MIN_APPEAR = 0.05;
+
+const easeOut = (value: number): number => 1 - (1 - Math.min(1, Math.max(0, value))) ** CUBIC;
 
 /** The scene of the BusiestDay slide: the real month calendar, its busiest date igniting and sending out shockwaves. */
 export function createBusiestDayScene(
@@ -95,7 +97,7 @@ export function createBusiestDayScene(
 	const labels = cells.map((cell) => {
 		const label = sceneText(String(cell.day), {
 			size: pitch * DAY_SIZE,
-			color: cell.selected ? colors.to : colors.text
+			color: cell.selected ? WHITE : colors.text
 		});
 		const p = center(cell.column, cell.row);
 		label.position.set(p.x, p.y);
@@ -110,54 +112,48 @@ export function createBusiestDayScene(
 		weekdays.forEach((label) => {
 			label.alpha = headerFade * WEEKDAY_ALPHA;
 		});
-		const shock = time - SHOCK_START;
-		const radius = shock >= 0 ? (shock % SHOCK_PERIOD) * SHOCK_SPEED : -1;
-		const fade = radius >= 0 ? Math.max(0, 1 - radius / SHOCK_REACH) : 0;
+		const { radius, opacity } = shockwaveAt(time);
+		const lit = igniteLevel(time);
 		cells.forEach((cell, index) => {
 			const label = labels[index];
-			const appear = overshoot((time - cell.column * WAVE_COLUMN - cell.row * WAVE_ROW) / POP_TIME);
-			if (!label || appear <= MIN_APPEAR) {
-				label?.scale.set(0);
-				return;
-			}
+			if (!label) return;
+			const appear = easeOut((time - cell.column * WAVE_COLUMN - cell.row * WAVE_ROW) / POP_TIME);
 			const distance = busiest
 				? Math.hypot(cell.column - busiest.column, cell.row - busiest.row)
 				: 0;
-			const pulse =
-				radius >= 0 ? Math.exp(-(((distance - radius) / SHOCK_WIDTH) ** SQUARE)) * fade : 0;
-			const ignite = cell.selected ? Math.min(1, Math.max(0, (time - IGNITE_AT) / IGNITE_TIME)) : 0;
+			const pulse = Math.exp(-(((distance - radius) / SHOCK_WIDTH) ** SQUARE)) * opacity;
+			const ignite = cell.selected ? lit : 0;
 			// Every other day is neutral: the data only knows the busiest date.
 			const heat = Math.min(1, BASE_HEAT + pulse * SHOCK_LIFT);
 			const shimmer = Math.sin(time * SHIMMER_SPEED + (phases[index] ?? 0)) * SHIMMER;
-			const color = cell.selected
-				? mixColors(colors.accent, colors.text, ignite)
-				: mixColors(colors.muted, colors.accent, heat);
 			const alpha = Math.min(1, BASE_ALPHA + GAIN_ALPHA * heat + shimmer * heat);
+			const color = mixColors(mixColors(colors.muted, colors.accent, heat), colors.text, ignite);
 			const swell = appear * (1 + IGNITE_SWELL * ignite);
 			const edge = size * swell;
 			const p = center(cell.column, cell.row);
 			art
 				.roundRect(p.x - edge * HALF, p.y - edge * HALF, edge, edge, edge * CORNER_SHARE)
-				.fill({ color, alpha: cell.selected ? 1 : alpha });
+				.fill({ color, alpha: alpha + (1 - alpha) * ignite });
 			label.scale.set(swell);
-			label.alpha = Math.min(1, appear);
+			label.alpha = appear;
+			if (cell.selected) label.tint = mixColors(colors.text, colors.to, ignite);
 		});
-		drawBeacon(time, radius, fade);
+		drawBeacon(time, radius, opacity, lit);
 	};
 
-	const drawBeacon = (time: number, radius: number, fade: number) => {
-		const ignite = Math.min(1, Math.max(0, (time - IGNITE_AT) / IGNITE_TIME));
+	const drawBeacon = (time: number, radius: number, opacity: number, lit: number) => {
+		const breath = 1 + BREATH_DEPTH * Math.sin((FULL_TURN * time) / BREATH_PERIOD);
 		for (let i = 1; i <= GLOW_LAYERS; i += 1) {
-			art.circle(origin.x, origin.y, pitch * GLOW_SIZE * (i / GLOW_LAYERS)).fill({
+			art.circle(origin.x, origin.y, pitch * GLOW_SIZE * breath * (i / GLOW_LAYERS)).fill({
 				color: colors.accent,
-				alpha: GLOW_ALPHA * ignite
+				alpha: GLOW_ALPHA * lit
 			});
 		}
-		if (radius >= 0) {
+		if (opacity > 0) {
 			art.circle(origin.x, origin.y, radius * pitch).stroke({
 				width: RING_WIDTH,
 				color: colors.accent,
-				alpha: RING_ALPHA * fade
+				alpha: RING_ALPHA * opacity
 			});
 		}
 	};

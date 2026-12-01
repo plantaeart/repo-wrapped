@@ -299,3 +299,7 @@
 | `T-RW-WEB-141` | `frontend/src/features/wrapped/scenes/buildMinuteStream.test.ts` | `S-RW-UI-016` |
 | `T-RW-WEB-142` | `frontend/src/features/wrapped/slides/languageRows.test.ts` | `S-RW-UI-020` |
 | `T-RW-WEB-143` | `frontend/src/features/wrapped/slides/parts/LanguageShares.test.tsx` | `S-RW-UI-020` |
+| `T-RW-WEB-144` | `frontend/src/features/wrapped/scenes/buildDecodeFrame.test.ts` | `S-RW-UI-016` |
+| `T-RW-WEB-145` | `frontend/src/features/wrapped/scenes/shockwaveAt.test.ts` | `S-RW-UI-016` |
+| `T-RW-WEB-146` | `frontend/src/features/wrapped/scenes/igniteLevel.test.ts` | `S-RW-UI-016` |
+| `T-RW-WEB-147` | `frontend/src/features/wrapped/slides/IntroSlide.test.tsx` | `S-RW-UI-002` |

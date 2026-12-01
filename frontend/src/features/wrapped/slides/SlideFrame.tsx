@@ -6,6 +6,7 @@ import { slideThemeOf } from '@/features/wrapped/slides/slideThemeOf';
 import { useStageActive } from '@/features/wrapped/stage/StageContext';
 import { SLIDE_GRADIENT_ANGLE } from '@/shared/constants/slides';
 import { AnimationState } from '@/shared/ui/animationState';
+import { joinTokens } from '@/shared/ui/base/joinTokens';
 import { useReducedMotion } from '@/shared/ui/useReducedMotion';
 
 const TITLE_STEP = 0;
@@ -13,15 +14,18 @@ const FIRST_CHILD_STEP = 1;
 
 /**
  * A slide's text: a heading and its content, revealed in order, set at the start and the bottom over the scene.
+ * `centered` sets everything on the middle line instead, for the slides that open and close the story.
  * Without a canvas behind it, the frame paints the gradient of its kind itself.
  */
 export function SlideFrame({
 	kind,
 	title,
+	centered = false,
 	children
 }: {
 	kind: SlideKind;
 	title: string;
+	centered?: boolean;
 	children: ReactNode;
 }) {
 	const theme = slideThemeOf(kind);
@@ -29,7 +33,7 @@ export function SlideFrame({
 	const staged = useStageActive();
 	return (
 		<article
-			className={styles.frame}
+			className={joinTokens(styles.frame, centered && styles.centered)}
 			style={
 				staged
 					? undefined

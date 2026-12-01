@@ -7,6 +7,9 @@ summary: "Each slide kind has its own scene; its shapes and labels come from pur
 refs:
   - frontend/src/features/wrapped/scenes/buildPodium.ts
   - frontend/src/features/wrapped/scenes/buildMonthGrid.ts
+  - frontend/src/features/wrapped/scenes/buildDecodeFrame.ts
+  - frontend/src/features/wrapped/scenes/shockwaveAt.ts
+  - frontend/src/features/wrapped/scenes/igniteLevel.ts
 related:
   - S-RW-UI-015
   - S-RW-UI-014
@@ -28,6 +31,9 @@ tests:
   - T-RW-WEB-138
   - T-RW-WEB-140
   - T-RW-WEB-141
+  - T-RW-WEB-144
+  - T-RW-WEB-145
+  - T-RW-WEB-146
 ---
 
 ## Intent
@@ -49,6 +55,9 @@ A scene is the picture of a slide. It never invents data: the shapes and labels 
 - R11 When the pull requests speed profile is read over time, it shall never increase, shall start at full speed and shall end at the resting speed.
 - R12 When a scene builds a background field (embers, stars, dust), the particles shall be spread over depth layers, nearer layers larger and faster, and the same seed shall give the same field.
 - R13 When the pull requests scene builds its stream of minute counters, the figures shall strictly increase up to the median time in minutes, never exceed it, end on it, and the same seed shall give the same stream.
+- R14 When the intro name is decoded at a progress between 0 and 1, the letters already locked shall be the name's own letters in order, every other letter shall be a scrambled glyph, the length and the separator shall never change, and at progress 1 the whole name shall be locked.
+- R15 When the busiest day shockwave is read over one loop period, its opacity shall be 0 at the start and at the end of the period and rise and fall smoothly in between, so that the repeating wave shows no jump.
+- R16 When the busiest day ignite level is read from 0 to 1 over time, it shall never decrease and shall start and end with no sudden change (eased at both ends).
 
 ## Acceptance
 
@@ -67,6 +76,9 @@ A scene is the picture of a slide. It never invents data: the shapes and labels 
 - A13 (R11) Given progress samples from 0 to 1, When the speed profile is read, Then it starts at full speed, never increases and ends at the resting speed. [T-RW-WEB-126]
 - A14 (R12) Given a count, a number of layers and a seed, When the field is built twice, Then both are equal and nearer layers are larger and faster on average. [T-RW-WEB-140]
 - A15 (R13) Given a median of 240 minutes and a seed, When the minute stream is built twice, Then both are equal, the figures strictly increase, none exceeds the median and the last is the median. [T-RW-WEB-141]
+- A16 (R14) Given a name and progress samples, When the decode frame is built, Then locked letters are the name's prefix, the rest are scrambled glyphs, the length and separator are constant, and progress 1 returns the name. [T-RW-WEB-144]
+- A17 (R15) Given times across one period, When the shockwave is read, Then the opacity is 0 at the period's ends, positive inside and its steps stay small. [T-RW-WEB-145]
+- A18 (R16) Given times from before the ignite to after it, When the ignite level is read, Then it is 0 before, 1 after, never decreases, and its slope is 0 at both ends. [T-RW-WEB-146]
 
 ## Decisions
 
@@ -75,6 +87,7 @@ A scene is the picture of a slide. It never invents data: the shapes and labels 
 - D3 Scene text (numerals, names, figures) is decoration: the same values are in the page, hidden from sight but readable by assistive technology.
 - D4 The month grid knows only the busiest date, so every other day is drawn neutral: no day is shown busier than the data says.
 - D5 Background fields (embers, stars, dust) are one shared pure builder, `buildDepthField`, so every scene that wants depth gets the same layered parallax.
+- D6 The busiest day date shines with a soft glow that breathes slowly, in phase at the start, and every loop (shockwave, glow) has a period dividing one shared loop length, so nothing pops at the wrap.
 
 ## Out of scope
 

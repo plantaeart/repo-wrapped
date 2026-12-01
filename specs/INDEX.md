@@ -20,7 +20,7 @@ title). The rules are in `specs/spec-template.yaml`; the method is in the `rw-sp
 | UI | 0 | 0 | 20 | 0 | 0 | 20 |
 | DEV | 0 | 0 | 6 | 0 | 0 | 6 |
 
-Test codes in titles: GO 140, WEB 140, DEV 15. Test files carrying at least one: 115 of 130.
+Test codes in titles: GO 140, WEB 144, DEV 15. Test files carrying at least one: 118 of 133.
 
 ## API
 
@@ -119,7 +119,7 @@ Slides, animation, layout, accessibility, messages.
 | `S-RW-UI-016` | Each wrapped slide scene derives its geometry from its highlight | implemented | Each slide kind has its own scene; its shapes and labels come from pure functions of the highlight data, so the picture matches the numbers. |
 | `S-RW-UI-017` | The contributor badge shows a profile picture next to a name | implemented | One component shows a person as a round picture and a name, falling back to initials when there is no picture or it fails to load. |
 | `S-RW-UI-018` | Slide parts show the figures of a slide as a hero number and chips | implemented | HeroNumber, StatChip, DateBadge and RangeChip are the shared pieces every slide text is built from. |
-| `S-RW-UI-019` | The last slide recaps every highlight and offers another Wrapped | implemented | The outro names the repository again, shows one recap chip per highlight, and offers another Wrapped as a button, over the fireworks. |
+| `S-RW-UI-019` | The last slide recaps every highlight and offers another Wrapped | implemented | The centered outro names the repository, shows one recap card per highlight in a grid, and offers another Wrapped as a button. |
 | `S-RW-UI-020` | The languages slide shows each share as a ranked row with a meter | implemented | The top language is a hero percentage and each language a row with a swatch, a share meter and its percentage; other is last. |
 
 ## DEV

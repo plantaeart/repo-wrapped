@@ -23,12 +23,12 @@ describe('OutroSlide', () => {
 		expect(link.tagName).toBe('A');
 	});
 
-	it('T-RW-WEB-135 shows one recap chip per entry in story order, with its value and label', () => {
+	it('T-RW-WEB-135 shows one recap card per entry in story order, with its value and label', () => {
 		renderWithProviders(<OutroSlide {...slideProps(null, undefined, recap)} />);
-		const chips = within(
+		const cards = within(
 			screen.getByRole('list', { name: messages.slides.outro.recapTitle })
 		).getAllByRole('listitem');
-		expect(chips.map((chip) => chip.textContent)).toEqual([
+		expect(cards.map((card) => card.textContent)).toEqual([
 			'1,234commits',
 			'Mar 5, 2024busiest day',
 			'Gotop language'

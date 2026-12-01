@@ -4,6 +4,8 @@ Paste a repository URL, get an animated "Wrapped" story of its highlights (globa
 
 Start with `just context`, then the skill it routes to (`.agents/skills`). Workflow, validation and commit rules: the user's BEHAVIOR.md (reference check, analysis, plan and STOP, implement, validate with raw output, rebuild, manual test handoff, one-line commit message).
 
+**Questions to the user** (grilling, design choices, spec approval): always ask through the `ask` tool (one form per round, recommended answer preselected), never as a plain-text list in the chat.
+
 ## Stack
 
 Go (latest, pinned by the flake and `backend/go.mod`), stdlib `net/http`, golangci-lint, gopls. React + TypeScript strict, Vite, bun, oxlint, Vitest, TanStack Query, Motion. Nix flake + direnv (`use flake`), `just` for every command.
