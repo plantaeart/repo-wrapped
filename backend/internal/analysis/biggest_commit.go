@@ -29,6 +29,7 @@ func (BiggestCommit) Compute(in Input) (domain.Highlight, error) {
 		SHA:         best.SHA,
 		Headline:    truncateHeadline(best.Headline),
 		Author:      author,
+		AuthorLogin: best.AuthorLogin,
 		Additions:   best.Additions,
 		Deletions:   best.Deletions,
 		CommittedAt: best.CommittedAt.UTC(),

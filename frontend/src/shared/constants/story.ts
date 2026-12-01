@@ -8,3 +8,13 @@ export const TAP_ZONE_SPLIT = 0.5;
 export const HOLD_MS = 200;
 /** How long a figure takes to count up from 0 to its value. */
 export const COUNT_UP_MS = 1200;
+/** Steepness of the count-up deceleration: 1 is linear, higher slows the end more. */
+export const EASE_OUT_POWER = 3;
+/** How long a scene takes to replace the previous one on the canvas. */
+export const TRANSITION_MS = 1000;
+/** Limits of the canvas resolution: sharp on dense screens without drawing more pixels than needed. */
+export const MAX_RESOLUTION = 2;
+export const MS_PER_SECOND = 1000;
+/** The speed-effect figure counts up a little longer, braking toward its value. */
+export const SPEED_COUNT_UP_MS = 1800;
+export const INITIALS_MAX = 2;

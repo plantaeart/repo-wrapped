@@ -105,9 +105,10 @@ A highlight is one slide of the story. Backend:
 Frontend:
 
 5. `frontend/src/shared/enums/highlightKind.ts`: the key (a value outside the generated `kind` union fails the typecheck).
-6. `frontend/src/features/wrapped/slides/<Name>Slide.tsx` (presentational, props only) and its test.
-7. A `case` in `slides/highlightSlide.tsx`, a `SlideKind` value (`slideKind.ts`), its theme (`slideThemes.ts` and the gradient tokens in `shared/ui/tokens.css`).
-8. The texts in `shared/i18n/messages.ts`.
+6. `frontend/src/features/wrapped/slides/<Name>Slide.tsx`: the text, built from the slide parts (`slides/parts/`: `HeroNumber`, `StatChip`, `DateBadge`, `RangeChip`, `ContributorBadge`), props `{ data, context, recap }`, and its test.
+7. `frontend/src/features/wrapped/scenes/<Name>Scene.ts` plus a pure, tested builder for its geometry (`scenes/build<Thing>.ts`): the picture drawn behind the text.
+8. `slides/definitions/<name>Definition.ts`: ONE `SlideDefinition` holding the transition, the scene factory, the text and the recap entry; list it in `slides/slideDefinitions.ts` (an exhaustive record over `HighlightKind`, so a missing line fails the typecheck). Add the `SlideKind` value (`slideKind.ts`) and its gradient variables (`--slide-<kind>-from/-to` in `shared/ui/theme/colors.css`).
+9. The texts in `shared/i18n/messages.ts`.
 
 An unknown `kind` sent by a newer server is skipped by the story, never an error.
 
@@ -119,8 +120,8 @@ frontend/src/shared/{api,constants,enums,format,i18n,ui}   cross-feature code
 ```
 
 - Containers (pages, hooks) own data and state; presentational components take props only.
-- Screens never use a raw `button`, `input`, `dialog` or dropdown: they compose the `Base*` kit in `shared/ui/base/` (`BaseButton`, `BaseInput`, `BaseChip`, `BaseSelect`, `BaseModal`, `BasePanel`), hand-written on native elements, styled by the tokens in `shared/ui/tokens.css`. The kit takes every text as a prop.
-- The home page is a hero over the animated `GitGraphBackground` (a pure seeded graph from `buildGitGraph`, animated with Motion, still on reduced motion) and one floating `RepoSearchBar`: URL, `ContributorSelect`, token modal, Wrap it.
+- Screens never use a raw `button`, `input`, `dialog` or dropdown: they compose the `Base*` kit in `shared/ui/base/` (`BaseButton`, `BaseInput`, `BaseChip`, `BaseSelect`, `BaseModal`, `BasePanel`), hand-written on native elements, styled by `shared/ui/theme/colors.css`, `theme/typography.css` and the layout/motion tokens in `shared/ui/tokens.css`. The kit takes every text as a prop.
+- The home page is a vertically centered column (hero, then the search bar) over the animated `GitGraphBackground` (a pure seeded graph from `buildGitGraph`, animated with Motion, still on reduced motion) and one floating `RepoSearchBar`: URL, `ContributorSelect`, token modal, Wrap it.
 - The wrapped page shows a running or failed job as a `BasePanel` (`role="status"` / `role="alert"`) over the same background; the story player's controls are icon `BaseButton`s.
 - Server state is TanStack Query; the job stream is `features/wrapped/hooks/useJobStream.ts` over `EventSource`; local state stays in components. No global store.
 - Every boundary is parsed: zod schemas in `shared/api/` for the envelopes (problem, job, event, contributors, the Wrapped header); highlight payloads are typed by `schema.d.ts`, generated from the OpenAPI file.

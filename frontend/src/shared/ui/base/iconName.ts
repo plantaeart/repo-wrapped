@@ -2,6 +2,8 @@ export const IconName = {
 	CLOSE: 'close',
 	CHEVRON: 'chevron',
 	KEY: 'key',
+	EYE: 'eye',
+	EYE_OFF: 'eyeOff',
 	FLAME: 'flame',
 	CALENDAR: 'calendar',
 	MOON: 'moon',
@@ -9,6 +11,12 @@ export const IconName = {
 	NEXT: 'next',
 	PAUSE: 'pause',
 	PLAY: 'play',
-	REPLAY: 'replay'
+	REPLAY: 'replay',
+	COMMITS: 'commits',
+	PEOPLE: 'people',
+	CLOCK: 'clock',
+	MERGE: 'merge',
+	CODE: 'code',
+	BOLT: 'bolt'
 } as const;
 export type IconName = (typeof IconName)[keyof typeof IconName];

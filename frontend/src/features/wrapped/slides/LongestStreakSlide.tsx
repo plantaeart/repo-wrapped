@@ -1,23 +1,25 @@
-import { BigNumber } from '@/features/wrapped/slides/BigNumber';
+import { HeroNumber } from '@/features/wrapped/slides/parts/HeroNumber';
+import { RangeChip } from '@/features/wrapped/slides/parts/RangeChip';
+import { SceneDrawn } from '@/features/wrapped/slides/parts/SceneDrawn';
 import { SlideFrame } from '@/features/wrapped/slides/SlideFrame';
 import text from '@/features/wrapped/slides/SlideText.module.css';
 import { SlideKind } from '@/features/wrapped/slides/slideKind';
+import type { SlideTextProps } from '@/features/wrapped/slides/slideTextProps';
 import type { components } from '@/shared/api/schema';
-import { formatDate } from '@/shared/format/formatDate';
 import { useTranslate } from '@/shared/i18n/useTranslate';
 
-export function LongestStreakSlide({ data }: { data: components['schemas']['LongestStreakData'] }) {
+/** The flame draws the number of days; the page names it and gives the range. */
+export function LongestStreakSlide({
+	data
+}: SlideTextProps<components['schemas']['LongestStreakData']>) {
 	const t = useTranslate();
 	return (
 		<SlideFrame kind={SlideKind.LONGEST_STREAK} title={t('slides.longestStreak.title')}>
-			<BigNumber value={data.days} />
+			<SceneDrawn>
+				<HeroNumber value={data.days} />
+			</SceneDrawn>
 			<p className={text.caption}>{t('slides.longestStreak.days')}</p>
-			<p className={text.note}>
-				{t('slides.longestStreak.range', {
-					start: formatDate(data.start),
-					end: formatDate(data.end)
-				})}
-			</p>
+			<RangeChip start={data.start} end={data.end} />
 		</SlideFrame>
 	);
 }

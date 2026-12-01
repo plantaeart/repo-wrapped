@@ -432,6 +432,7 @@ components:
       required: [name, commits, sharePercent]
       properties:
         name: { type: string }
+        login: { type: string }
         commits: { type: integer }
         sharePercent: { type: number }
     TopContributorsData:
@@ -476,6 +477,7 @@ components:
         sha: { type: string }
         headline: { type: string }
         author: { type: string }
+        authorLogin: { type: string }
         additions: { type: integer }
         deletions: { type: integer }
         committedAt: { type: string, format: date-time }

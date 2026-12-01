@@ -20,7 +20,7 @@ const headersOfCall = (fetchMock: ReturnType<typeof stubFetch>, call: number) =>
 	fetchMock.mock.calls[call]?.[1].headers;
 
 const mount = (authRequired = false) =>
-	render(<TokenModal open authRequired={authRequired} onClose={() => {}} />);
+	render(<TokenModal open authRequired={authRequired} onValidate={() => {}} onClose={() => {}} />);
 
 describe('TokenModal', () => {
 	afterEach(() => {
@@ -61,5 +61,18 @@ describe('TokenModal', () => {
 		await userEvent.setup().type(input, TOKEN);
 		expect(input).toHaveAttribute('type', 'password');
 		expect(localStorage.length).toBe(0);
+	});
+
+	it('T-RW-WEB-095 masks the token until the show button is pressed and masks it again on the next press', async () => {
+		mount();
+		const user = userEvent.setup();
+		const input = screen.getByLabelText(messages.home.token.label);
+		expect(input).toHaveAttribute('type', 'password');
+		await user.click(screen.getByRole('button', { name: messages.home.token.show }));
+		expect(input).toHaveAttribute('type', 'text');
+		const hide = screen.getByRole('button', { name: messages.home.token.hide });
+		expect(hide).toHaveAttribute('aria-pressed', 'true');
+		await user.click(hide);
+		expect(input).toHaveAttribute('type', 'password');
 	});
 });

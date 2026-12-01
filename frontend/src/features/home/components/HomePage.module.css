@@ -8,9 +8,11 @@
 .frame {
 	position: relative;
 	z-index: 1;
-	display: grid;
-	grid-template-rows: 1fr auto;
-	gap: var(--space-4);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-5);
 	min-height: calc(100svh - 2 * var(--space-3));
 	box-sizing: border-box;
 	padding: var(--space-4) var(--space-3);
@@ -19,8 +21,6 @@
 }
 
 .hero {
-	align-self: center;
-	justify-self: center;
 	text-align: center;
 	max-width: 56rem;
 }

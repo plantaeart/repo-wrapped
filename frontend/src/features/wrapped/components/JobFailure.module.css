@@ -17,6 +17,6 @@
 	border-radius: var(--radius-pill);
 	background: var(--color-accent);
 	color: var(--color-on-accent);
-	font-weight: 700;
+	font-weight: var(--weight-bold);
 	text-decoration: none;
 }

@@ -82,6 +82,14 @@ describe('WrappedPage', () => {
 		expect(status).toHaveTextContent('200');
 	});
 
+	it('T-RW-WEB-108 shows a progress bar at the position of the current stage', () => {
+		mount();
+		emit(JobEventType.PROGRESS, { stage: 'commits', count: 200 });
+		const bar = screen.getByRole('progressbar', { name: messages.wrapped.progressLabel });
+		expect(bar).toHaveAttribute('aria-valuenow', '3');
+		expect(bar).toHaveAttribute('aria-valuemax', '6');
+	});
+
 	it('T-RW-WEB-091 announces the failure and the way home in an alert panel', () => {
 		mount();
 		emit(JobEventType.FAILED, { failure: { code: ErrorCode.REPO_NOT_FOUND, message: 'gone' } });

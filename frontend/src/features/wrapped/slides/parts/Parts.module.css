@@ -1,0 +1,179 @@
+.hero {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: var(--space-2) var(--space-3);
+	margin: 0;
+}
+
+.figure {
+	display: inline-block;
+	font-size: var(--font-big);
+	font-weight: var(--weight-display);
+	line-height: var(--leading-none);
+	font-variant-numeric: tabular-nums;
+}
+
+.unit {
+	font-size: var(--font-3);
+	font-weight: var(--weight-semibold);
+}
+
+/* Speed: the figure arrives skewed and blurred, as if it had been rushing past, and brakes to a stop. */
+.speed {
+	animation: brake var(--motion-speed-brake) cubic-bezier(0.1, 0.9, 0.2, 1) both;
+	transform-origin: left bottom;
+}
+
+@keyframes brake {
+	from {
+		opacity: 0.3;
+		filter: blur(0.35em);
+		transform: translateX(-0.6em) skewX(-24deg);
+		letter-spacing: var(--tracking-speed);
+	}
+	70% {
+		opacity: 1;
+		filter: blur(0.04em);
+	}
+}
+
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+	margin: 0;
+}
+
+.chip {
+	display: flex;
+	flex-direction: column-reverse;
+	padding: var(--space-2) var(--space-3);
+	border: 1px solid var(--color-glass-border);
+	border-radius: var(--radius-1);
+	background: var(--color-chip);
+	backdrop-filter: blur(0.5rem);
+}
+
+.chip dt {
+	font-size: var(--font-1);
+	opacity: 0.85;
+}
+
+.chip dd {
+	margin: 0;
+	font-size: var(--font-3);
+	font-weight: var(--weight-bold);
+	font-variant-numeric: tabular-nums;
+}
+
+.leaf {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	min-width: 8rem;
+	overflow: hidden;
+	border-radius: var(--radius-1);
+	background: var(--color-text);
+	color: var(--color-on-accent);
+	text-shadow: none;
+	box-shadow: var(--shadow-float);
+}
+
+.leafMonth {
+	align-self: stretch;
+	padding: var(--space-1) var(--space-3);
+	background: var(--color-error);
+	color: var(--color-on-accent);
+	font-size: var(--font-1);
+	font-weight: var(--weight-bold);
+	letter-spacing: var(--tracking-wide);
+	text-align: center;
+	text-transform: uppercase;
+}
+
+.leafDay {
+	padding: var(--space-1) var(--space-3) 0;
+	font-size: var(--font-4);
+	font-weight: var(--weight-display);
+	line-height: var(--leading-none);
+}
+
+.leafWeekday {
+	padding: 0 var(--space-3) var(--space-2);
+	font-size: var(--font-2);
+	font-weight: var(--weight-semibold);
+}
+
+.range {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	margin: 0;
+	padding: var(--space-1) var(--space-3);
+	border: 1px solid var(--color-glass-border);
+	border-radius: var(--radius-pill);
+	background: var(--color-chip);
+	font-size: var(--font-2);
+	font-weight: var(--weight-semibold);
+}
+
+.recap {
+	animation: chip-in var(--motion-reveal) var(--motion-ease) both;
+	animation-delay: calc(
+		var(--motion-reveal-base) + 6 * var(--motion-step) + var(--i) * var(--motion-step)
+	);
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	padding: var(--space-2) var(--space-3);
+	border: 1px solid var(--color-glass-border);
+	border-radius: var(--radius-1);
+	background: var(--color-chip);
+	backdrop-filter: blur(0.5rem);
+}
+
+.recapIcon {
+	display: inline-flex;
+	color: var(--color-accent);
+}
+
+.recapIcon svg {
+	width: var(--size-recap-icon);
+	height: var(--size-recap-icon);
+}
+
+.recapText {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.recapValue {
+	font-size: var(--font-3);
+	font-weight: var(--weight-bold);
+	line-height: var(--leading-tight);
+}
+
+.recapLabel {
+	font-size: var(--font-1);
+	opacity: 0.85;
+}
+
+@keyframes chip-in {
+	from {
+		opacity: 0;
+		transform: translateY(var(--space-4)) scale(0.9);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.recap {
+		animation: none;
+	}
+}
+
+.drawn {
+	display: grid;
+	gap: var(--space-3);
+}

@@ -1,22 +1,33 @@
+/* Above the canvas (it is positioned, so it would paint over a plain list) and on a scrim, so every segment reads on any slide color. */
 .bars {
+	position: relative;
+	z-index: 2;
 	display: flex;
 	gap: var(--space-1);
 	margin: 0;
-	padding: var(--space-2) var(--space-3);
+	padding: var(--space-3) var(--space-3) var(--space-4);
 	list-style: none;
+	background: linear-gradient(to bottom, var(--color-scrim-strong), transparent);
 }
 
 .segment {
+	box-sizing: border-box;
 	flex: 1;
-	height: var(--size-bar);
+	height: var(--size-timeline);
 	overflow: hidden;
-	border-radius: var(--radius-1);
-	background: var(--color-surface);
+	border: 1px solid var(--color-track-edge);
+	border-radius: var(--radius-pill);
+	background: var(--color-track-dark);
+}
+
+.segment[aria-current='step'] {
+	border-color: var(--color-text);
 }
 
 .fill {
 	display: block;
 	height: 100%;
 	background: var(--color-text);
+	box-shadow: 0 0 0.5rem var(--color-text);
 	transform-origin: left;
 }

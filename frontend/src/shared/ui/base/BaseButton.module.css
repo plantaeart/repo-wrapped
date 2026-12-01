@@ -8,8 +8,9 @@
 	border: 1px solid transparent;
 	border-radius: var(--radius-pill);
 	font: inherit;
-	font-weight: 700;
+	font-weight: var(--weight-bold);
 	cursor: pointer;
+	text-decoration: none;
 	transition:
 		transform var(--duration-fast),
 		background var(--duration-fast);

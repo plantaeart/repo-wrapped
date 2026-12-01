@@ -4,8 +4,7 @@ export const messages = {
 		hero: {
 			lead: 'Your Repo,',
 			accent: 'Wrapped',
-			tagline: 'Paste a GitHub repository and watch its story unfold.',
-			stat: 'Up to {count} highlights, one story'
+			tagline: 'Paste a GitHub repository and watch its story unfold.'
 		},
 		pills: {
 			streak: 'Longest streak',
@@ -25,6 +24,7 @@ export const messages = {
 		searchPlaceholder: 'Search by name or login',
 		noMatch: 'No contributor matches.',
 		repoName: '{owner}/{name}',
+		repoSeparator: '/',
 		contributorName: '{name} ({login})',
 		avatarAlt: 'Avatar of {login}',
 		commits: '{count} commits',
@@ -37,7 +37,10 @@ export const messages = {
 			close: 'Close',
 			help: 'Stored for this session only, sent with requests that start work, never shown back.',
 			authRequired: 'GitHub needs a token for this repository.',
-			clear: 'Clear token'
+			clear: 'Clear token',
+			show: 'Show token',
+			hide: 'Hide token',
+			validate: 'Validate'
 		}
 	},
 	problem: {
@@ -77,6 +80,7 @@ export const messages = {
 	},
 	wrapped: {
 		progressTitle: 'Wrapping your repository',
+		progressLabel: 'Progress',
 		failureTitle: 'We could not wrap this repository',
 		backHome: 'Back to home',
 		partial: 'Only the most recent activity was analysed.'
@@ -106,9 +110,23 @@ export const messages = {
 			user: '{login}, this is your story in {repo}'
 		},
 		outro: {
-			global: 'That was {repo}, wrapped.',
-			user: 'That was your Wrapped of {repo}, {login}.',
-			again: 'Wrap another repository'
+			lead: 'That was',
+			global: 'wrapped.',
+			user: 'wrapped for you, {login}.',
+			again: 'Wrap another repository',
+			recapTitle: 'Your Wrapped in numbers'
+		},
+		recap: {
+			commits: 'commits',
+			topContributor: 'top contributor',
+			rank: 'your rank',
+			busiestDay: 'busiest day',
+			streak: 'day streak',
+			peakHour: 'peak hour',
+			biggestCommit: 'lines in the biggest commit',
+			medianMerge: 'median time to merge',
+			mergedRequests: 'pull requests merged',
+			topLanguage: 'top language'
 		},
 		percent: '{value}%',
 		overview: {
@@ -120,6 +138,7 @@ export const messages = {
 		},
 		topContributors: {
 			title: 'Top contributors',
+			total: 'contributors',
 			entry: '{name}: {count} commits',
 			rank: 'You rank {rank} of {total} contributors'
 		},
@@ -131,12 +150,17 @@ export const messages = {
 		},
 		activityClock: {
 			title: 'Around the clock',
+			peakLabel: 'peak hour',
+			peakValue: '{hour}:00 UTC',
 			peak: 'Most active at {hour}:00 UTC',
 			bar: '{hour}:00 UTC, {count} commits',
 			chronotype: { early_bird: 'Early bird', day_walker: 'Day walker', night_owl: 'Night owl' }
 		},
 		biggestCommit: {
 			title: 'The biggest commit',
+			added: 'lines added',
+			removed: 'lines removed',
+			shaLabel: 'commit',
 			author: 'by {author}',
 			lines: '{additions} added, {deletions} removed',
 			sha: 'Commit {sha}'
@@ -145,14 +169,20 @@ export const messages = {
 			title: 'Pull requests',
 			opened: 'opened',
 			merged: 'merged',
-			median: 'Median time to merge: {duration}'
+			median: 'Median time to merge: {duration}',
+			medianLabel: 'median time to merge'
 		},
-		languages: { title: 'Languages', other: 'Other', entry: '{name}: {percent}%' }
+		languages: { title: 'Languages', other: 'Other', top: '% {name}' }
 	},
 	duration: {
 		minutes: { one: '{count} minute', other: '{count} minutes' },
 		hours: { one: '{count} hour', other: '{count} hours' },
 		days: { one: '{count} day', other: '{count} days' }
+	},
+	durationUnit: {
+		minutes: { one: 'minute', other: 'minutes' },
+		hours: { one: 'hour', other: 'hours' },
+		days: { one: 'day', other: 'days' }
 	},
 	notFound: {
 		title: 'Page not found',

@@ -15,6 +15,9 @@ tests:
   - T-RW-WEB-060
   - T-RW-WEB-061
   - T-RW-WEB-062
+  - T-RW-WEB-094
+  - T-RW-WEB-107
+  - T-RW-WEB-137
 ---
 
 ## Intent
@@ -29,6 +32,9 @@ The smallest reusable controls of the UI kit. Every screen builds on them instea
 - R4 When a BaseInput renders with a label, the label shall name the input, and a hint or an error text shall be linked to it with `aria-describedby`; an error also sets `aria-invalid`.
 - R5 When the user types in a BaseInput, it shall call `onChange` with the new string value.
 - R6 When a BaseChip renders, it shall show its text, and its icon, if any, shall be hidden from assistive technology.
+- R7 When a BaseInput is given a trailing control, it shall render that control inside the field, after the input.
+- R8 When a BaseProgress renders, it shall be a `progressbar` named by its label, exposing its minimum, maximum and current value.
+- R9 When a BaseLinkButton renders, it shall be a link to its target with the look of a button variant.
 
 ## Acceptance
 
@@ -38,6 +44,9 @@ The smallest reusable controls of the UI kit. Every screen builds on them instea
 - A4 (R4) Given a label, a hint and an error, When rendered, Then the input is found by its label, `aria-describedby` lists the hint and the error, and `aria-invalid` is true. [T-RW-WEB-060]
 - A5 (R5) Given a BaseInput, When `abc` is typed, Then `onChange` received `abc`. [T-RW-WEB-061]
 - A6 (R6) Given a chip with text and icon, When rendered, Then the text shows and the icon has `aria-hidden`. [T-RW-WEB-062]
+- A7 (R7) Given a BaseInput with a trailing control, When rendered, Then the control is found next to the input and the input keeps its label. [T-RW-WEB-094]
+- A8 (R8) Given a progress of 2 out of 6, When rendered, Then a progressbar with the given name exposes the min, max and current values. [T-RW-WEB-107]
+- A9 (R9) Given a BaseLinkButton to a path, When rendered, Then it is a link to that path with the visible text, and it is not a `button` element. [T-RW-WEB-137]
 
 ## Decisions
 

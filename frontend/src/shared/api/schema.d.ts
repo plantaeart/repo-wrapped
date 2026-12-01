@@ -265,6 +265,7 @@ export interface components {
         };
         RankedContributor: {
             name: string;
+            login?: string;
             commits: number;
             sharePercent: number;
         };
@@ -298,6 +299,7 @@ export interface components {
             sha: string;
             headline: string;
             author: string;
+            authorLogin?: string;
             additions: number;
             deletions: number;
             /** Format: date-time */

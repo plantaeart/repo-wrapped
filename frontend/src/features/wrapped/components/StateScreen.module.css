@@ -19,6 +19,6 @@
 .brand {
 	margin: 0;
 	font-size: var(--font-3);
-	font-weight: var(--font-display-weight);
+	font-weight: var(--weight-display);
 	color: var(--color-accent);
 }

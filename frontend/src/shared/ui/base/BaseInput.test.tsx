@@ -19,4 +19,19 @@ describe('BaseInput', () => {
 		await userEvent.setup().type(screen.getByLabelText('Repository'), 'a');
 		expect(onChange).toHaveBeenCalledWith('a');
 	});
+
+	it('T-RW-WEB-094 renders a trailing control after the input and keeps the label', () => {
+		render(
+			<BaseInput
+				label="Token"
+				value=""
+				onChange={() => {}}
+				trailing={<button type="button">Show</button>}
+			/>
+		);
+		const input = screen.getByLabelText('Token');
+		const trailing = screen.getByRole('button', { name: 'Show' });
+		expect(input.compareDocumentPosition(trailing) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+		expect(input.parentElement).toContainElement(trailing);
+	});
 });

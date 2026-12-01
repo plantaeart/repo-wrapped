@@ -3,23 +3,22 @@ import { useId, useMemo } from 'react';
 import {
 	GRAPH_DOT_RADIUS,
 	GRAPH_HEIGHT,
+	GRAPH_FADE_SHARE,
 	GRAPH_SEED,
-	GRAPH_TRAVELER_COUNT,
-	GRAPH_TRAVELER_DELAY_SPREAD_S,
 	GRAPH_TRAVELER_RADIUS,
-	GRAPH_TRIP_MIN_S,
-	GRAPH_TRIP_SPREAD_S,
 	GRAPH_WIDTH
 } from '@/shared/constants/graph';
 import { AnimationState } from '@/shared/ui/animationState';
 import { buildGitGraph } from '@/shared/ui/buildGitGraph';
+import { buildTravelers } from '@/shared/ui/buildTravelers';
 import styles from '@/shared/ui/GitGraphBackground.module.css';
-import { seededRandom } from '@/shared/ui/seededRandom';
 import { BACKGROUND_SVG, BRANCH_LINE, GLOW, GLOW_END, GLOW_START } from '@/shared/ui/svgAttributes';
 import { useDocumentVisibility } from '@/shared/ui/useDocumentVisibility';
 import { useReducedMotion } from '@/shared/ui/useReducedMotion';
 
 const TRAVEL_EASE = 'linear';
+const FADE_TIMES = [0, GRAPH_FADE_SHARE, 1 - GRAPH_FADE_SHARE, 1];
+const FADE_OPACITY = [0, 1, 1, 0];
 
 const pathOf = (points: ReadonlyArray<readonly [number, number]>) =>
 	points.map(([x, y], index) => `${index === 0 ? 'M' : 'L'}${x} ${y}`).join(' ');
@@ -34,18 +33,7 @@ export function GitGraphBackground() {
 	const reduced = useReducedMotion();
 	const visible = useDocumentVisibility();
 	const graph = useMemo(() => buildGitGraph(GRAPH_WIDTH, GRAPH_HEIGHT, GRAPH_SEED), []);
-	const travelers = useMemo(() => {
-		const random = seededRandom(GRAPH_SEED);
-		return Array.from({ length: GRAPH_TRAVELER_COUNT }, (_, index) => {
-			const branch = graph.branches[index % graph.branches.length] ?? [];
-			return {
-				xs: branch.map(([x]) => x),
-				ys: branch.map(([, y]) => y),
-				duration: GRAPH_TRIP_MIN_S + random() * GRAPH_TRIP_SPREAD_S,
-				delay: random() * GRAPH_TRAVELER_DELAY_SPREAD_S
-			};
-		});
-	}, [graph]);
+	const travelers = useMemo(() => buildTravelers(graph, GRAPH_SEED), [graph]);
 
 	const state = reduced
 		? AnimationState.STILL
@@ -81,13 +69,20 @@ export function GitGraphBackground() {
 							key={index}
 							className={styles.traveler}
 							r={GRAPH_TRAVELER_RADIUS}
-							initial={{ cx: traveler.xs[0] ?? 0, cy: traveler.ys[0] ?? 0 }}
-							animate={{ cx: traveler.xs, cy: traveler.ys }}
+							initial={{ cx: traveler.xs[0] ?? 0, cy: traveler.ys[0] ?? 0, opacity: 0 }}
+							animate={{ cx: [...traveler.xs], cy: [...traveler.ys], opacity: FADE_OPACITY }}
 							transition={{
 								duration: traveler.duration,
 								delay: traveler.delay,
 								ease: TRAVEL_EASE,
-								repeat: Infinity
+								repeat: Infinity,
+								opacity: {
+									duration: traveler.duration,
+									delay: traveler.delay,
+									ease: TRAVEL_EASE,
+									times: FADE_TIMES,
+									repeat: Infinity
+								}
 							}}
 						/>
 					))}

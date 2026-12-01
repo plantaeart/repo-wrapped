@@ -2,6 +2,8 @@ import { cleanup, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { RepoSearchBar } from '@/features/home/components/RepoSearchBar';
+import { clearProviderToken } from '@/shared/api/providerToken';
+import { HttpHeader } from '@/shared/constants/httpHeaders';
 import { messages } from '@/shared/i18n/messages';
 import { contributorsFixture, json, REPO_URL } from '@/test_support/contributorsFixture';
 import { renderWithProviders } from '@/test_support/renderWithProviders';
@@ -68,7 +70,7 @@ describe('RepoSearchBar', () => {
 		stubFetch(json(contributorsFixture));
 		renderWithProviders(<RepoSearchBar />);
 		await submit(REPO_URL);
-		expect(await screen.findByRole('region', { name: 'acme/rocket' })).toBeInTheDocument();
+		expect(await screen.findByText('acme/rocket')).toBeInTheDocument();
 		expect(select()).toBeEnabled();
 	});
 
@@ -98,7 +100,7 @@ describe('RepoSearchBar', () => {
 		await waitFor(() => expect(wrapIt()).toBeEnabled());
 		expect(select()).toBeEnabled();
 		expect(select()).toHaveTextContent(messages.home.global);
-		expect(screen.getByRole('region', { name: 'acme/rocket' })).toBeInTheDocument();
+		expect(screen.getByText('acme/rocket')).toBeInTheDocument();
 	});
 
 	it('T-RW-WEB-084 disables Wrap it while the field holds a URL that is not the loaded one', async () => {
@@ -132,5 +134,29 @@ describe('RepoSearchBar', () => {
 		expect(screen.getByText(messages.home.token.authRequired)).toBeVisible();
 		await userEvent.setup().keyboard('{Escape}');
 		expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+	});
+
+	it('T-RW-WEB-096 closes the token modal on Validate and loads the contributors again with the token', async () => {
+		const fetchMock = stubFetch(json(contributorsFixture), json(contributorsFixture));
+		renderWithProviders(<RepoSearchBar />);
+		await submit(REPO_URL);
+		const user = userEvent.setup();
+		await user.click(await screen.findByRole('button', { name: messages.home.token.open }));
+		await user.type(screen.getByLabelText(messages.home.token.label), 'ghp_secret');
+		await user.click(screen.getByRole('button', { name: messages.home.token.validate }));
+		expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+		await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+		expect(fetchMock.mock.calls[1]?.[1].headers).toMatchObject({
+			[HttpHeader.PROVIDER_TOKEN]: 'ghp_secret'
+		});
+		clearProviderToken();
+	});
+
+	it('T-RW-WEB-111 shows the repository name in the panel and not its description', async () => {
+		stubFetch(json(contributorsFixture));
+		renderWithProviders(<RepoSearchBar />);
+		await submit(REPO_URL);
+		expect(await screen.findByText('acme/rocket')).toBeInTheDocument();
+		expect(screen.queryByText(contributorsFixture.repo.description)).not.toBeInTheDocument();
 	});
 });

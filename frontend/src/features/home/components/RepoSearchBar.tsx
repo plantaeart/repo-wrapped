@@ -53,6 +53,11 @@ export function RepoSearchBar() {
 		setDismissedError(contributors.error);
 	}
 
+	function validateToken() {
+		closeToken();
+		if (submitted) void contributors.refetch();
+	}
+
 	return (
 		<div className={styles.dock}>
 			{contributors.data && submitted && <RepoSummaryPanel repo={contributors.data.repo} />}
@@ -98,11 +103,16 @@ export function RepoSearchBar() {
 					</div>
 				</div>
 			</form>
-			<div aria-live={AriaLive.POLITE}>
+			<div className={styles.messages} aria-live={AriaLive.POLITE}>
 				{!invalid && contributors.error && <ProblemMessage error={contributors.error} />}
 				{start.error && <ProblemMessage error={start.error} />}
 			</div>
-			<TokenModal open={modalOpen} authRequired={needsToken} onClose={closeToken} />
+			<TokenModal
+				open={modalOpen}
+				authRequired={needsToken}
+				onValidate={validateToken}
+				onClose={closeToken}
+			/>
 		</div>
 	);
 }

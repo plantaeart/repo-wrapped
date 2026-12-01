@@ -1,17 +1,6 @@
+/* Colors live in theme/colors.css and type in theme/typography.css; this file holds layout and motion tokens. */
 /* Layouts switch at 48rem (hero) and 64rem (the search bar row); media queries cannot read custom properties, so the literals are repeated in the CSS modules. */
 :root {
-	--color-bg: #0f1020;
-	--color-surface: #1b1d36;
-	--color-text: #f4f4fb;
-	--color-muted: #a3a6c8;
-	--color-accent: #f6e27a;
-	--color-on-accent: #17182e;
-	--color-accent-2: #7c5cff;
-	--color-glass: rgb(27 29 54 / 62%);
-	--color-glass-strong: rgb(18 19 40 / 86%);
-	--color-glass-border: rgb(255 255 255 / 16%);
-	--color-backdrop: rgb(6 7 18 / 62%);
-	--color-error: #ff7a8a;
 	--space-1: 0.25rem;
 	--space-2: 0.5rem;
 	--space-3: 1rem;
@@ -21,7 +10,6 @@
 	--radius-round: 50%;
 	--radius-pill: 999px;
 	--radius-frame: 1.75rem;
-	--shadow-float: 0 1.25rem 3rem rgb(0 0 0 / 45%);
 	--duration-fast: 150ms;
 	--z-modal: 10;
 	--size-control: 2.75rem;
@@ -29,58 +17,41 @@
 	--size-avatar: 2rem;
 	--size-bar: 0.25rem;
 	--size-page: 40rem;
-	--font-1: 0.875rem;
-	--font-2: 1rem;
-	--font-3: 2rem;
-	--font-4: clamp(2.5rem, 8vw, 5rem);
-	--font-display-weight: 800;
 	--focus-ring: 2px solid var(--color-accent);
+	--size-bar-chart: 8rem;
+	--size-avatar-large: 6rem;
+	--size-swatch: 0.75rem;
+	--size-control-compact: 1.75rem;
+	--size-timeline: 0.5rem;
+	--size-meter: 0.625rem;
+	--size-badge: 1.75rem;
+	--size-badge-large: 4rem;
+	--size-recap-icon: 1.25rem;
+	--motion-speed-brake: 1.6s;
+	--size-progress: 0.625rem;
+	--motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--motion-step: 140ms;
+	--motion-reveal: 600ms;
+	--motion-reveal-base: 350ms;
+	--motion-slide-enter: 500ms;
+	--motion-slide-shift: 1.5rem;
+	--motion-slide-scale: 0.98;
+	--motion-bar-grow: 700ms;
+	--motion-bar-step: 30ms;
+	--motion-frost: 900ms;
+	--motion-frost-step: 45ms;
+	--motion-shimmer: 4s;
+	--motion-progress: 1.6s;
+	--motion-panel-in: 500ms;
 }
 
 body {
 	margin: 0;
 	background: var(--color-bg);
 	color: var(--color-text);
-	font:
-		var(--font-2) system-ui,
-		sans-serif;
 }
 
 :focus-visible {
 	outline: var(--focus-ring);
 	outline-offset: 2px;
-}
-
-:root {
-	--slide-intro-from: #3a1f9e;
-	--slide-intro-to: #14152b;
-	--slide-overview-from: #2f2a9c;
-	--slide-overview-to: #121a3d;
-	--slide-top_contributors-from: #8a2a6b;
-	--slide-top_contributors-to: #2a1030;
-	--slide-busiest_day-from: #9c3a14;
-	--slide-busiest_day-to: #2e1208;
-	--slide-longest_streak-from: #0f6b4a;
-	--slide-longest_streak-to: #0c2a24;
-	--slide-activity_clock-from: #1d4f9c;
-	--slide-activity_clock-to: #0c1a33;
-	--slide-biggest_commit-from: #7a2230;
-	--slide-biggest_commit-to: #25101a;
-	--slide-pull_requests-from: #1c6a78;
-	--slide-pull_requests-to: #0e2430;
-	--slide-languages-from: #5a3a9c;
-	--slide-languages-to: #1c1233;
-	--slide-outro-from: #14152b;
-	--slide-outro-to: #3a1f9e;
-	--language-1: #ffd166;
-	--language-2: #06d6a0;
-	--language-3: #7bb8ff;
-	--language-4: #ff8fab;
-	--language-5: #c8a2ff;
-	--language-6: #ffa94d;
-	--language-other: #a3a6c8;
-	--size-bar-chart: 8rem;
-	--size-avatar-large: 6rem;
-	--size-swatch: 0.75rem;
-	--font-big: 4.5rem;
 }

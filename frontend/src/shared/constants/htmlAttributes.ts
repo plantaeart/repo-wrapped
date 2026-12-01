@@ -13,6 +13,8 @@ export const Role = {
 	ALERT: 'alert',
 	LISTBOX: 'listbox',
 	OPTION: 'option',
+	METER: 'meter',
+	PROGRESSBAR: 'progressbar',
 	RADIOGROUP: 'radiogroup',
 	STATUS: 'status'
 } as const;

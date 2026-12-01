@@ -1,11 +1,17 @@
 import type { Slide } from '@/features/wrapped/slides/slide';
+import { SlideTransition } from '@/features/wrapped/stage/slideTransition';
 import { SlideKind } from '@/features/wrapped/slides/slideKind';
 import type { Highlight } from '@/shared/api/highlight';
 import type { Wrapped } from '@/shared/api/wrappedSchema';
 import { HighlightKind } from '@/shared/enums/highlightKind';
 import { busiestDayData, languagesData, overviewData } from '@/test_support/highlightFixtures';
 
-const slide = (kind: SlideKind): Slide => ({ kind, node: <h2>{kind}</h2> });
+const slide = (kind: SlideKind): Slide => ({
+	kind,
+	transition: SlideTransition.IRIS,
+	node: <h2>{kind}</h2>,
+	scene: undefined
+});
 
 /** Three labelled slides for the player, which does not care what a slide shows. */
 export const slidesFixture: Slide[] = [

@@ -14,6 +14,7 @@ import (
 type contributorTally struct {
 	key     string
 	name    string
+	login   string
 	commits int
 	first   time.Time
 }
@@ -34,7 +35,7 @@ func tallyContributors(commits []domain.Commit) []contributorTally {
 		}
 		t.commits++
 		if t.first.IsZero() || c.CommittedAt.Before(t.first) {
-			t.first, t.name = c.CommittedAt, name
+			t.first, t.name, t.login = c.CommittedAt, name, c.AuthorLogin
 		}
 	}
 	out := make([]contributorTally, 0, len(byKey))

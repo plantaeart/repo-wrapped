@@ -1,0 +1,21 @@
+/* The type scale: every font family, size, weight, line height and letter spacing is a variable here. */
+:root {
+	--font-family: system-ui, sans-serif;
+	--font-1: 0.875rem;
+	--font-2: 1rem;
+	--font-3: 2rem;
+	--font-4: clamp(2.5rem, 8vw, 5rem);
+	--font-big: clamp(5rem, 20vw, 11rem);
+	--weight-semibold: 600;
+	--weight-bold: 700;
+	--weight-display: 800;
+	--leading-none: 1;
+	--leading-tight: 1.05;
+	--tracking-tight: -0.03em;
+	--tracking-wide: 0.08em;
+	--tracking-speed: 0.25em;
+}
+
+body {
+	font: var(--font-2) var(--font-family);
+}

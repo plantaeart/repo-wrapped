@@ -1,0 +1,40 @@
+.badge {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	min-width: 0;
+}
+
+.picture {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: var(--size-badge);
+	height: var(--size-badge);
+	border-radius: var(--radius-round);
+	border: 2px solid var(--color-glass-border);
+	overflow: hidden;
+	font-size: var(--font-1);
+	font-weight: var(--weight-bold);
+	color: var(--color-on-accent);
+	background: var(--color-accent);
+	object-fit: cover;
+}
+
+.large .picture {
+	width: var(--size-badge-large);
+	height: var(--size-badge-large);
+	font-size: var(--font-3);
+}
+
+.name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-weight: var(--weight-semibold);
+}
+
+.large .name {
+	font-size: var(--font-3);
+}

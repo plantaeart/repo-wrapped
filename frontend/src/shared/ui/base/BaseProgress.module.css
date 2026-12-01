@@ -1,0 +1,43 @@
+.track {
+	height: var(--size-progress);
+	border-radius: var(--radius-pill);
+	background: var(--color-glass-strong);
+	border: 1px solid var(--color-glass-border);
+	overflow: hidden;
+}
+
+.fill {
+	position: relative;
+	height: 100%;
+	border-radius: var(--radius-pill);
+	background: linear-gradient(90deg, var(--color-accent-2), var(--color-accent));
+	transform-origin: left;
+	transition: transform var(--motion-progress) var(--motion-ease);
+	overflow: hidden;
+}
+
+.fill::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(100deg, transparent 30%, var(--color-ice) 50%, transparent 70%);
+	opacity: 0.55;
+	transform: translateX(-100%);
+	animation: sweep var(--motion-shimmer) linear infinite;
+}
+
+@keyframes sweep {
+	to {
+		transform: translateX(100%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fill {
+		transition: none;
+	}
+
+	.fill::after {
+		animation: none;
+	}
+}

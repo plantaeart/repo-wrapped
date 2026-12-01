@@ -17,10 +17,10 @@ title). The rules are in `specs/spec-template.yaml`; the method is in the `rw-sp
 | ANALYSIS | 0 | 0 | 5 | 0 | 0 | 5 |
 | JOB | 0 | 0 | 4 | 0 | 0 | 4 |
 | WEB | 0 | 0 | 7 | 0 | 0 | 7 |
-| UI | 0 | 0 | 12 | 0 | 0 | 12 |
+| UI | 0 | 0 | 20 | 0 | 0 | 20 |
 | DEV | 0 | 0 | 6 | 0 | 0 | 6 |
 
-Test codes in titles: GO 138, WEB 93, DEV 15. Test files carrying at least one: 84 of 96.
+Test codes in titles: GO 140, WEB 140, DEV 15. Test files carrying at least one: 115 of 130.
 
 ## API
 
@@ -104,15 +104,23 @@ Slides, animation, layout, accessibility, messages.
 | `S-RW-UI-001` | The story player plays slides in order with progress, pause and navigation | implemented | Slides advance on a timer with segmented progress bars; click, keys and swipe navigate, space pauses, the last slide offers replay. |
 | `S-RW-UI-002` | The slide registry maps highlight kinds to slides, with intro and outro | implemented | Each HighlightKind has a slide component; unknown kinds are skipped; an intro and an outro frame the story, global or per user. |
 | `S-RW-UI-003` | Overview, contributors and time slides render their highlight | implemented | Slides for Overview, TopContributors, BusiestDay, LongestStreak and ActivityClock show the payload figures with count-up and the chronotype. |
-| `S-RW-UI-004` | Biggest commit, pull request and language slides render their highlight | implemented | Slides for BiggestCommit, PullRequests and Languages show headline and size, opened/merged/median merge time, and a language bar with other. |
+| `S-RW-UI-004` | Biggest commit, pull request and language slides render their highlight | implemented | Slides for BiggestCommit, PullRequests and Languages show headline and size, the median merge time and counts, and the language shares. |
 | `S-RW-UI-005` | Base button, input and chip are accessible building blocks | implemented | BaseButton, BaseInput and BaseChip wrap the native controls with variants, a loading state, linked labels, hints and errors. |
 | `S-RW-UI-006` | BaseSelect is a searchable listbox with keyboard support | implemented | BaseSelect opens a listbox of options with an optional search, arrow keys, Enter, Escape and outside click, following the combobox pattern. |
 | `S-RW-UI-007` | BaseModal and BasePanel give dialogs and surfaces one look | implemented | BaseModal is a native dialog with title, close, Escape, backdrop dismissal and focus return; BasePanel is a labelled surface. |
 | `S-RW-UI-008` | The animated git-graph background is decorative and calm | implemented | Branches and commit dots animate slowly behind the page; hidden from assistive tech, still on reduced motion, paused when hidden. |
-| `S-RW-UI-009` | The home hero presents the product | implemented | The home page opens with one headline whose last word is the accent, three feature pills and a static line of what the story holds. |
+| `S-RW-UI-009` | The home hero presents the product | implemented | The home page opens with one headline whose last word is the accent and three feature pills, centered with the search bar. |
 | `S-RW-UI-010` | The search bar loads a repository, picks a contributor and starts | implemented | One bar holds the URL, the contributor select and the Wrap it button; the token lives in a modal that opens when GitHub needs it. |
 | `S-RW-UI-011` | The player controls are icon buttons with accessible names | implemented | Previous, pause or resume, next, replay and close are icon BaseButtons in a glass bar, each named for assistive technology. |
 | `S-RW-UI-012` | The wrapped loading and failure screens are labelled panels | implemented | Progress and failure screens are labelled BasePanels over the animated background, with no raw job id as title. |
+| `S-RW-UI-013` | Colors and typography live in two shared theme files | implemented | Every color is a variable of theme/colors.css and every font value one of theme/typography.css; no component hardcodes either. |
+| `S-RW-UI-014` | Wrapped slides are declared and laid out by shared primitives | implemented | A slide kind's gradient is named from its kind; the frame lays out its text editorially, reveals it in steps and enters by direction. |
+| `S-RW-UI-015` | The wrapped story draws its slide scenes on one PixiJS canvas | implemented | One canvas behind the story draws each slide scene and its own transition; with no WebGL or reduced motion there is no canvas. |
+| `S-RW-UI-016` | Each wrapped slide scene derives its geometry from its highlight | implemented | Each slide kind has its own scene; its shapes and labels come from pure functions of the highlight data, so the picture matches the numbers. |
+| `S-RW-UI-017` | The contributor badge shows a profile picture next to a name | implemented | One component shows a person as a round picture and a name, falling back to initials when there is no picture or it fails to load. |
+| `S-RW-UI-018` | Slide parts show the figures of a slide as a hero number and chips | implemented | HeroNumber, StatChip, DateBadge and RangeChip are the shared pieces every slide text is built from. |
+| `S-RW-UI-019` | The last slide recaps every highlight and offers another Wrapped | implemented | The outro names the repository again, shows one recap chip per highlight, and offers another Wrapped as a button, over the fireworks. |
+| `S-RW-UI-020` | The languages slide shows each share as a ranked row with a meter | implemented | The top language is a hero percentage and each language a row with a swatch, a share meter and its percentage; other is last. |
 
 ## DEV
 

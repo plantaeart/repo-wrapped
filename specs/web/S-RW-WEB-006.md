@@ -28,7 +28,7 @@ GitHub needs a token. The server may have one; a user may bring theirs (private 
 
 ## Invariants
 
-- I1 The token is rendered as a password field and is never written to `localStorage`, the URL or a log.
+- I1 The token is masked by default, revealed only while the user asks for it, and is never written to `localStorage`, the URL or a log.
 
 ## Acceptance
 

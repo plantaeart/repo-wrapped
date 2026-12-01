@@ -21,6 +21,13 @@ func TestBiggestCommit(t *testing.T) {
 		}
 	})
 
+	t.Run("T-RW-GO-140 carries the login of the author", func(t *testing.T) {
+		h := testdoubles.NewHistory().Commit("ann", day(1), 5, 5)
+		if got := payload[domain.BiggestCommitHighlight](t, BiggestCommit{}, h, ""); got.AuthorLogin != "ann" {
+			t.Errorf("got %+v", got)
+		}
+	})
+
 	t.Run("a headline of exactly 120 characters is kept whole", func(t *testing.T) {
 		headline := strings.Repeat("x", 120)
 		h := testdoubles.NewHistory().Commit("ann", day(1), 1, 1).Headline(headline)

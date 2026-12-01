@@ -7,14 +7,45 @@
 }
 
 .stage {
+	position: relative;
+	z-index: 1;
 	flex: 1;
 	display: flex;
 	min-height: 0;
-	overflow: auto;
+	overflow-x: hidden;
+	overflow-y: auto;
 	user-select: none;
 }
 
 .slide {
 	flex: 1;
 	display: flex;
+}
+
+.slide[data-direction='forward'] {
+	animation: enter-forward var(--motion-slide-enter) var(--motion-ease) both;
+}
+
+.slide[data-direction='back'] {
+	animation: enter-back var(--motion-slide-enter) var(--motion-ease) both;
+}
+
+@keyframes enter-forward {
+	from {
+		opacity: 0;
+		transform: translateX(var(--motion-slide-shift)) scale(var(--motion-slide-scale));
+	}
+}
+
+@keyframes enter-back {
+	from {
+		opacity: 0;
+		transform: translateX(calc(var(--motion-slide-shift) * -1)) scale(var(--motion-slide-scale));
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.slide {
+		animation: none;
+	}
 }

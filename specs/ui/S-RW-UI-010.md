@@ -20,6 +20,10 @@ tests:
   - T-RW-WEB-084
   - T-RW-WEB-085
   - T-RW-WEB-086
+  - T-RW-WEB-095
+  - T-RW-WEB-096
+  - T-RW-WEB-110
+  - T-RW-WEB-111
 ---
 
 ## Intent
@@ -29,10 +33,13 @@ The same product rules as before (URL check, contributors, global by default, to
 ## Rules
 
 - R1 While no contributors are loaded, the contributor select and the Wrap it button shall be disabled.
-- R2 When the contributors of a repository load, the select shall be enabled with the whole repository selected, and the repository summary shall show in a panel above the bar.
+- R2 When the contributors of a repository load, the select shall be enabled with the whole repository selected, and the repository name shall show in a panel above the bar.
 - R3 When the URL field is edited after contributors were loaded, the Wrap it button shall be disabled until the edited URL is loaded.
 - R4 When the token key button is pressed, the bar shall open a modal with the token field, its help and a clear action; closing it shall return the focus to the key button.
 - R5 If the API answers `provider.authRequired`, the bar shall open that modal by itself, with the explanation.
+- R6 When the token modal opens, the field shall be masked and a show/hide button shall toggle it, exposing its state with `aria-pressed`.
+- R7 When the Validate button of the token modal is pressed, the bar shall close the modal and, if a repository URL was submitted, load its contributors again.
+- R8 When the repository name shows, it shall be a component that dims the owner and stresses the name, appears letter by letter with a frost effect, and sits centered in a panel that fits the name.
 
 ## Acceptance
 
@@ -41,6 +48,10 @@ The same product rules as before (URL check, contributors, global by default, to
 - A3 (R3) Given loaded contributors, When the URL text changes, Then the button is disabled; When the new URL loads, Then it is enabled. [T-RW-WEB-084]
 - A4 (R4) Given the bar, When the key button is pressed, Then the modal with the token field shows; When it closes, Then the key button has the focus. [T-RW-WEB-085]
 - A5 (R5) Given a `provider.authRequired` problem, When the load fails, Then the modal is open with the explanation. [T-RW-WEB-086]
+- A6 (R6) Given the token modal, When the show button is pressed, Then the field is readable and the button reports pressed; When it is pressed again, Then the field is masked. [T-RW-WEB-095]
+- A7 (R7) Given a typed token and the loaded repository, When Validate is pressed, Then the modal closes and the contributors are requested again with the token. [T-RW-WEB-096]
+- A8 (R2, R8) Given a loaded repository with a description, When the panel shows, Then it holds the repository name as one readable text and not the description. [T-RW-WEB-111]
+- A9 (R8) Given the name, When it renders, Then every letter is hidden from assistive technology while the whole name has one accessible text; with reduced motion no letter animates. [T-RW-WEB-110]
 
 ## Decisions
 

@@ -23,6 +23,7 @@ func (TopContributors) Compute(in Input) (domain.Highlight, error) {
 		for _, t := range tally[:min(constants.TopContributorsCount, len(tally))] {
 			p.Top = append(p.Top, domain.RankedContributor{
 				Name:         t.name,
+				Login:        t.login,
 				Commits:      t.commits,
 				SharePercent: float64(t.commits) * constants.PercentScale / float64(len(in.AllCommits)),
 			})

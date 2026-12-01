@@ -1,10 +1,12 @@
 .dock {
+	width: 100%;
 	display: grid;
 	gap: var(--space-3);
 	justify-items: center;
 }
 
-.dock > * {
+.bar,
+.messages {
 	width: 100%;
 	max-width: 44rem;
 	box-sizing: border-box;

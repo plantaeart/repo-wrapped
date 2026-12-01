@@ -1,5 +1,4 @@
 import { HeroPills } from '@/features/home/components/HeroPills';
-import { HeroStat } from '@/features/home/components/HeroStat';
 import { HeroTitle } from '@/features/home/components/HeroTitle';
 import styles from '@/features/home/components/HomePage.module.css';
 import { RepoSearchBar } from '@/features/home/components/RepoSearchBar';
@@ -13,7 +12,6 @@ export function HomePage() {
 				<div className={styles.hero}>
 					<HeroTitle />
 					<HeroPills />
-					<HeroStat />
 				</div>
 				<RepoSearchBar />
 			</div>

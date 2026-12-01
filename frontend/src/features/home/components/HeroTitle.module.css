@@ -1,9 +1,9 @@
 .title {
 	margin: 0;
 	font-size: var(--font-4);
-	font-weight: var(--font-display-weight);
-	line-height: 1.05;
-	letter-spacing: -0.03em;
+	font-weight: var(--weight-display);
+	line-height: var(--leading-tight);
+	letter-spacing: var(--tracking-tight);
 }
 
 .accent {

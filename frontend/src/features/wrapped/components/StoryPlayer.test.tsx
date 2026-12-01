@@ -62,4 +62,14 @@ describe('StoryPlayer', () => {
 		expect(slide()).toHaveTextContent('overview');
 		vi.useRealTimers();
 	});
+
+	it('T-RW-WEB-104 marks the slide as entering forward, then back, after next and previous', () => {
+		const { container } = mount();
+		const direction = () =>
+			container.querySelector('[data-direction]')?.getAttribute('data-direction');
+		next();
+		expect(direction()).toBe('forward');
+		fireEvent.click(screen.getByRole('button', { name: messages.player.previous }));
+		expect(direction()).toBe('back');
+	});
 });

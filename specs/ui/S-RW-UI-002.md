@@ -5,8 +5,8 @@ type: UI
 status: implemented
 summary: "Each HighlightKind has a slide component; unknown kinds are skipped; an intro and an outro frame the story, global or per user."
 refs:
-  - frontend/src/features/wrapped/slides/buildSlides.tsx
-  - frontend/src/features/wrapped/slides/highlightSlide.tsx
+  - frontend/src/features/wrapped/slides/buildSlides.ts
+  - frontend/src/features/wrapped/slides/slideDefinitions.ts
   - frontend/src/features/wrapped/slides/IntroSlide.tsx
   - frontend/src/features/wrapped/slides/OutroSlide.tsx
   - frontend/src/features/wrapped/slides/slideKind.ts
@@ -17,7 +17,8 @@ tests:
   - T-RW-WEB-040
   - T-RW-WEB-041
   - T-RW-WEB-042
-  - T-RW-WEB-043
+  - T-RW-WEB-136
+  - T-RW-WEB-139
 ---
 
 ## Intent
@@ -29,11 +30,13 @@ How a `Wrapped` becomes a list of slides.
 - R1 When a Wrapped is received, the registry shall build one slide per highlight, in the order received, between the intro and the outro.
 - R2 If a highlight kind has no slide, the registry shall skip it.
 - R3 When the Wrapped is for one user, the intro shall greet that user by name and avatar; when global, it shall name the repository.
-- R4 When the outro renders, it shall show the repository, the mode and a link to start another Wrapped.
+- R4 When the outro renders, it shall show the repository and a link to start another Wrapped (S-RW-UI-019).
+- R5 When a slide kind exists, it shall be declared once, in one definition holding its theme, its transition, its scene, its text and its recap entry, listed in a registry that has an entry for every highlight kind.
 
 ## Acceptance
 
 - A1 (R1) Given three highlights, When slides are built, Then the list is intro, three slides, outro. [T-RW-WEB-040]
 - A2 (R2) Given a highlight of an unknown kind, When slides are built, Then it is absent and the others remain. [T-RW-WEB-041]
 - A3 (R3) Given each mode, When the intro renders, Then the matching text shows. [T-RW-WEB-042]
-- A4 (R4) Given the outro, When rendered, Then the link to the home page shows. [T-RW-WEB-043]
+- A4 (R4) Given the outro, When rendered, Then the link to the home page shows. [T-RW-WEB-136]
+- A5 (R5) Given every highlight kind, When the definitions are read, Then each is declared once with its theme, its transition, its scene, its text and its recap entry. [T-RW-WEB-139]

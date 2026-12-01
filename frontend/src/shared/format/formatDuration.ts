@@ -13,6 +13,13 @@ function inUnit(hours: number): { unit: 'minutes' | 'hours' | 'days'; count: num
 	return { unit: 'days', count: Math.round(hours / HOURS_PER_DAY) };
 }
 
+/** A span in hours as a count and the name of the unit (`4`, `hours`): the figure and the unit of a hero number. */
+export function durationParts(hours: number): { count: number; unit: string } {
+	const { unit, count } = inUnit(hours);
+	const rule = plurals.select(count) === 'one' ? 'one' : 'other';
+	return { count, unit: t(`durationUnit.${unit}.${rule}`) };
+}
+
 /** A span in hours as the largest whole unit that fits: minutes, hours or days. */
 export function formatDuration(hours: number): string {
 	const { unit, count } = inUnit(hours);

@@ -33,11 +33,11 @@
 }
 
 [data-animation='running'] .scene {
-	animation: drift 40s ease-in-out infinite alternate;
+	animation: drift 40s ease-in-out infinite alternate; /* half of the 80 s loop */
 }
 
 [data-animation='running'] .commit {
-	animation: pulse 5s ease-in-out infinite;
+	animation: pulse 8s ease-in-out infinite; /* divides the 80 s loop */
 }
 
 @keyframes drift {

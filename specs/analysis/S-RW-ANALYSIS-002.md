@@ -16,6 +16,7 @@ tests:
   - T-RW-GO-068
   - T-RW-GO-069
   - T-RW-GO-070
+  - T-RW-GO-139
 ---
 
 ## Intent
@@ -30,6 +31,7 @@ The two opening slides. Global mode describes the repository and its leaders; us
 - R4 When no user is selected, TopContributors shall list at most 5 contributors by commit count descending, each with commits and share; ties break by earliest first commit.
 - R5 When a user is selected, TopContributors shall report that user's rank among all contributors and the number of contributors.
 - R6 When commits of one person appear under several author ids sharing the same login, the system shall count them once.
+- R7 When a contributor is ranked, the entry shall carry the author's login when the provider linked one, so a client can show the profile picture.
 
 ## Acceptance
 
@@ -39,3 +41,4 @@ The two opening slides. Global mode describes the repository and its leaders; us
 - A4 (R4) Given 7 contributors with a tie, When it runs, Then 5 are listed in the expected order. [T-RW-GO-068]
 - A5 (R5) Given the user is third of seven, When it runs, Then rank is 3 and the total is 7. [T-RW-GO-069]
 - A6 (R6) Given commits authored as `Octo` and `octo`, When counted, Then they are one contributor. [T-RW-GO-070]
+- A7 (R7) Given linked authors and one author without a login, When the ranking is built, Then each linked entry carries its login and the unlinked one has none. [T-RW-GO-139]

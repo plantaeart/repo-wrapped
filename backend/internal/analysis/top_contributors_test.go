@@ -47,6 +47,21 @@ func TestTopContributors(t *testing.T) {
 		}
 	})
 
+	t.Run("T-RW-GO-139 each ranked contributor carries its login, empty when the author is not linked", func(t *testing.T) {
+		got := payload[domain.TopContributorsHighlight](t, TopContributors{}, sevenContributors(), "")
+		if got.Top[0].Login != "a" || got.Top[1].Login != "b" {
+			t.Errorf("got %+v", got.Top[:2])
+		}
+		commits := []domain.Commit{{AuthorID: "ann@example.com", AuthorName: "Ann Lee", CommittedAt: day(1)}}
+		unlinked, err := TopContributors{}.Compute(Input{AllCommits: commits, Commits: commits})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if login := unlinked.Payload.(domain.TopContributorsHighlight).Top[0].Login; login != "" {
+			t.Errorf("got %q", login)
+		}
+	})
+
 	t.Run("a user with pull requests only has no rank", func(t *testing.T) {
 		h := testdoubles.NewHistory().Commit("bob", day(1), 1, 1).OpenPullRequest("ann", day(1))
 		if _, err := (TopContributors{}).Compute(inputOf(t, h, "ann")); !errors.Is(err, domain.ErrNotEnoughData) {

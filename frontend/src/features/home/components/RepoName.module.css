@@ -1,0 +1,65 @@
+.name {
+	display: inline-block;
+	font-size: var(--font-3);
+	font-weight: var(--weight-display);
+	line-height: var(--leading-tight);
+	letter-spacing: var(--tracking-tight);
+	color: var(--color-text);
+}
+
+.large {
+	font-size: var(--font-4);
+}
+
+.owner {
+	opacity: 0.6;
+	font-weight: var(--weight-semibold);
+}
+
+.letter {
+	display: inline-block;
+	white-space: pre;
+}
+
+/* Each letter freezes in, then an ice-blue wave runs along the name; the color is solid so it never turns invisible. */
+.letter[data-animated] {
+	animation:
+		frost var(--motion-frost) var(--motion-ease) both,
+		wave var(--motion-shimmer) ease-in-out infinite;
+	animation-delay:
+		calc(var(--i) * var(--motion-frost-step)),
+		calc(var(--motion-frost) + var(--i) * var(--motion-frost-step));
+}
+
+@keyframes frost {
+	from {
+		opacity: 0;
+		filter: blur(0.5rem);
+		transform: translateY(0.35em) scale(1.35);
+		color: var(--color-ice-deep);
+	}
+	60% {
+		opacity: 1;
+		filter: blur(0.08rem);
+		color: var(--color-ice);
+	}
+}
+
+@keyframes wave {
+	0%,
+	70%,
+	100% {
+		color: var(--color-text);
+		text-shadow: none;
+	}
+	85% {
+		color: var(--color-ice);
+		text-shadow: 0 0 0.6rem var(--color-ice-deep);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.letter[data-animated] {
+		animation: none;
+	}
+}

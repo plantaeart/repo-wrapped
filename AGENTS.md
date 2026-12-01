@@ -26,6 +26,14 @@ Go (latest, pinned by the flake and `backend/go.mod`), stdlib `net/http`, golang
 - Version agnostic: specs, docs and comments never name a library version.
 - Never commit unasked: finish with a hand-over (changes, verification, risks, the one-line commit message); the commit itself goes through `rw-commit` on the user's request.
 
+## Frontend UI conventions
+
+- **Theme in two shared files**: `frontend/src/shared/ui/theme/colors.css` (every color, glass, shadow, slide gradient, language palette) and `theme/typography.css` (font family, sizes, weights, line-height, letter-spacing). No hex/`rgb()` literal and no raw `font-*`/`letter-spacing` value in a CSS module or TSX: use the variables. Spacing, radius, size and motion tokens stay in `shared/ui/tokens.css`. A Vitest guard enforces it.
+- **Base components first**: `shared/ui/base/Base*` (button, input, modal, panel, chip, select, icon). Extend them (optional slot/prop) instead of re-styling in a feature. New icon = `iconName.ts` + `iconPaths.ts`.
+- **Motion**: every animation honors `useReducedMotion` (still, no loop) and pauses with `useDocumentVisibility`. Looped animations must be seamless: all elements visible and in phase at t=0, no pop at the wrap, and every period divides one shared loop length. Timings, distances and counts are named constants (`shared/constants`).
+- **Wrapped slides are declarative**: a slide is data (kind, theme, reveal steps, illustration) rendered by shared motion primitives (`SlideReveal`, ambient layer, count-up, grow-in), so a slide is added or tuned by editing its definition, not by writing animation code. Per-slide illustrations are SVG components using theme variables.
+- **Home layout**: one vertically centered column (hero, then repo panel). Provider token is stored as typed (sessionStorage); "Validate" closes the modal and refetches contributors; show/hide is a `BaseInput` trailing slot.
+
 ## Commands
 
 `just setup` (first, on a fresh clone), `just context`, `just spec <cmd>`, `just dev` (API + web), `just verify`, `just lint`, `just fmt`, `just test-go`, `just test-web`.
